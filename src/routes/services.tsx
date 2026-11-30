@@ -238,16 +238,16 @@ function ServicesPage() {
                                 </div>
                                 <div>
                                   <div className="text-lg font-bold text-white">{s.title}</div>
-                                  <div className="text-xs font-semibold text-[#27e2c4]">Guaranteed Scope & SLA</div>
+                                  <div className="text-xs font-semibold text-[#27e2c4]">Tailored Scope &amp; Milestones</div>
                                 </div>
                               </div>
 
                               <div className="space-y-3 pt-2 border-t border-slate-800/80">
                                 {[
-                                  { icon: ShieldCheck, title: "100% IP Ownership", detail: "Full copyright & source asset transfer" },
+                                  { icon: ShieldCheck, title: "Clear IP Ownership Terms", detail: "IP rights and handoff terms defined in agreement" },
                                   { icon: FileCode, title: "Clean Documentation", detail: "Comprehensive handoff & code docs" },
-                                  { icon: Clock, title: "1-3 Week Agile Sprints", detail: "Weekly staging demos & Slack updates" },
-                                  { icon: Layers, title: "2 Rounds of Revisions", detail: "Quality assurance guaranteed" },
+                                  { icon: Clock, title: "Structured Agile Sprints", detail: "Regular staging demos & progress updates" },
+                                  { icon: Layers, title: "2 Rounds of Revisions", detail: "Structured QA & revision cycles" },
                                 ].map((g, i) => (
                                   <div key={i} className="flex items-start gap-3">
                                     <g.icon className="w-4 h-4 text-[#27e2c4] shrink-0 mt-1" />

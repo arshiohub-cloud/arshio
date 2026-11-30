@@ -22,9 +22,9 @@ const DIFFERENTIATORS = [
   },
   {
     icon: Lock,
-    title: "100% Commercial IP Ownership",
-    desc: "You legally own every line of source code, Figma design system file, and raw 4K video asset upon milestone delivery. No proprietary lock-in, no ongoing licensing fees.",
-    badge: "Zero Strings Attached",
+    title: "Clear IP Ownership Terms",
+    desc: "Source code, design files, and deliverables are transferred under clear, agreed project terms with no proprietary lock-in.",
+    badge: "Agreement-Backed",
   },
 ];
 
@@ -58,20 +58,20 @@ export function WhyChooseUs() {
 
             <div className="p-5 rounded-2xl bg-[#0b132b] border border-slate-800 space-y-3">
               <div className="text-xs font-mono uppercase tracking-wider text-[#27e2c4] font-bold">
-                Our Operating Guarantee
+                Our Delivery Approach
               </div>
               <div className="space-y-2 text-xs text-slate-300">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
-                  <span>Guaranteed response time under 4 business hours</span>
+                  <span>Prompt response during business hours</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
-                  <span>Direct shared Slack / WhatsApp channel with lead devs</span>
+                  <span>Direct communication channel with lead builders</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
-                  <span>Comprehensive 30-day post-launch code warranty</span>
+                  <span>30-day post-launch support window</span>
                 </div>
               </div>
             </div>

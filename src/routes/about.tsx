@@ -34,13 +34,13 @@ export const Route = createFileRoute("/about")({
 const CORE_VALUES = [
   {
     icon: ShieldCheck,
-    title: "100% Code & IP Ownership",
-    desc: "You retain full legal ownership of all source code, Figma design files, database schemas, and cloud assets. Zero lock-in.",
+    title: "Clear IP Ownership Terms",
+    desc: "Source code, design files, and deliverables are transferred under clear, agreed project terms with no proprietary lock-in.",
   },
   {
     icon: Award,
-    title: "99.2% On-Time SLA Guarantee",
-    desc: "We build in strict 14-day agile sprints with weekly staging previews. No hidden delays or unannounced extension fees.",
+    title: "Milestone-Based Delivery",
+    desc: "We build in structured agile sprints with regular staging previews and transparent milestone reviews.",
   },
   {
     icon: Users,
@@ -108,23 +108,23 @@ function AboutPage() {
                 Arshio is an all-in-one digital agency combining custom ERP software engineering, sub-second web applications, mobile apps, UI/UX design, motion reels, and performance marketing.
               </p>
 
-              {/* Stats Bar */}
+              {/* Capability Focus Bar */}
               <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 bg-[#0b132b] rounded-2xl border border-slate-800 text-left">
                 <div>
-                  <div className="text-3xl font-black text-[#27e2c4]">50+</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Projects Delivered</div>
+                  <div className="text-xl font-black text-[#27e2c4]">AI Automation</div>
+                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Assistants &amp; Workflows</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-white">99.2%</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">On-Time SLA</div>
+                  <div className="text-xl font-black text-white">Business Software</div>
+                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">4 Industry Platforms</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-[#38bdf8]">4.9 / 5.0</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Client Rating</div>
+                  <div className="text-xl font-black text-[#38bdf8]">Digital Growth</div>
+                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">SEO &amp; Lead Pipelines</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-[#27e2c4]">$15M+</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Client Revenue Generated</div>
+                  <div className="text-xl font-black text-[#27e2c4]">Tailored Proposals</div>
+                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Clear Scope &amp; Milestones</div>
                 </div>
               </div>
             </div>

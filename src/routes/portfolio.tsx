@@ -46,15 +46,15 @@ function PortfolioPage() {
                 Explore our portfolio of bespoke ERP platforms, high-converting web stores, cross-platform mobile apps, viral video reels, and performance growth campaigns.
               </p>
 
-              {/* Agency Stats Bar */}
+              {/* Capability Focus Bar */}
               <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 bg-[#0b132b] rounded-2xl border border-slate-800 text-left">
                 <div className="flex items-center gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4] shrink-0">
                     <Award className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xl font-black text-white">50+</div>
-                    <div className="text-xs text-slate-400">Projects Delivered</div>
+                    <div className="text-base font-black text-white">AI Automation</div>
+                    <div className="text-xs text-slate-400">Assistants &amp; Workflows</div>
                   </div>
                 </div>
 
@@ -63,8 +63,8 @@ function PortfolioPage() {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xl font-black text-white">99.2%</div>
-                    <div className="text-xs text-slate-400">On-Time SLA</div>
+                    <div className="text-base font-black text-white">Business Software</div>
+                    <div className="text-xs text-slate-400">4 Industry Platforms</div>
                   </div>
                 </div>
 
@@ -73,8 +73,8 @@ function PortfolioPage() {
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xl font-black text-white">4.9 / 5.0</div>
-                    <div className="text-xs text-slate-400">Client Rating</div>
+                    <div className="text-base font-black text-white">Custom Engineering</div>
+                    <div className="text-xs text-slate-400">Web, Mobile &amp; ERP</div>
                   </div>
                 </div>
 
@@ -83,8 +83,8 @@ function PortfolioPage() {
                     <TrendingUp className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xl font-black text-white">$15M+</div>
-                    <div className="text-xs text-slate-400">Client Revenue Impact</div>
+                    <div className="text-base font-black text-white">Sample Blueprints</div>
+                    <div className="text-xs text-slate-400">Capability Showcases</div>
                   </div>
                 </div>
               </div>

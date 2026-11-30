@@ -45,10 +45,10 @@ export function ContactForm() {
 
           <ul className="mt-8 space-y-4">
             {[
-              "Guaranteed response within 24 hours",
-              "Free initial consultation & cost estimate",
-              "Direct access to Senior Creative Director & Engineers",
-              "100% IP ownership & NDA security",
+              "Prompt response to every inquiry",
+              "Free initial consultation & tailored proposal",
+              "Direct access to engineers & product specialists",
+              "IP Rights & Confidentiality Defined in Your Agreement",
             ].map((t) => (
               <li key={t} className="flex items-center gap-3 text-slate-200 text-sm">
                 <span className="w-5 h-5 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
