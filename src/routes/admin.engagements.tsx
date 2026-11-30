@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   Briefcase,
@@ -21,8 +21,10 @@ import {
   toggleEngagementMilestone,
   type Engagement,
 } from "@/lib/admin-api";
+import { requireAdminSession } from "@/lib/admin-auth-guard";
 
 export const Route = createFileRoute("/admin/engagements")({
+  beforeLoad: () => requireAdminSession(),
   head: () => ({
     meta: [
       { title: "Client Projects & Delivery — Arshio Studio Admin" },

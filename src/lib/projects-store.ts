@@ -97,7 +97,9 @@ export function usePortfolioProjects(): [
           const parsed = JSON.parse(e.newValue);
           currentProjects = parsed;
           setProjects(parsed);
-        } catch {}
+        } catch {
+          /* ignore malformed storage JSON */
+        }
       }
     };
 

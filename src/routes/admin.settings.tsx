@@ -5,6 +5,7 @@ import { useSiteSettings, type SiteSettings } from "@/lib/cms-store";
 import { usePortfolioProjects } from "@/lib/projects-store";
 import { supabase } from "@/integrations/supabase/client";
 import { type ProjectItem, type ProjectCategory } from "@/data/projects";
+import { requireAdminSession } from "@/lib/admin-auth-guard";
 import {
   Save,
   CheckCircle2,
@@ -33,6 +34,7 @@ import {
 type SettingsTab = "cms" | "projects" | "contact" | "security" | "database";
 
 export const Route = createFileRoute("/admin/settings")({
+  beforeLoad: () => requireAdminSession(),
   head: () => ({
     meta: [
       { title: "CMS & Projects Manager — Arshio Studio Admin" },

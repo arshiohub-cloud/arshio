@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, Send, Sparkles } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
-import { submitLead } from "@/lib/admin-api";
+import { submitInquiry } from "@/lib/inquiry-client";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const idempotencyKeyRef = useRef<string | null>(null);
   const ref = useFadeIn<HTMLDivElement>();
 
   return (
@@ -64,36 +65,46 @@ export function ContactForm() {
             e.preventDefault();
             if (submitting) return;
             setErrorMsg(null);
-            const fd = new FormData(e.currentTarget);
+            setSent(false);
+
+            const form = e.currentTarget;
+            const fd = new FormData(form);
             if (String(fd.get("website") || "").trim()) {
               setSent(true);
-              (e.target as HTMLFormElement).reset();
+              form.reset();
               return;
             }
+
+            if (!idempotencyKeyRef.current && typeof crypto !== "undefined" && crypto.randomUUID) {
+              idempotencyKeyRef.current = crypto.randomUUID();
+            }
+
             setSubmitting(true);
             const first = String(fd.get("firstName") || "").trim();
             const last = String(fd.get("lastName") || "").trim();
             const email = String(fd.get("email") || "").trim();
             const phone = String(fd.get("phone") || "").trim();
+            const subject = String(fd.get("subject") || "").trim();
             const message = String(fd.get("message") || "").trim();
-            const source =
-              typeof window !== "undefined"
-                ? window.location.pathname
-                : "/contact";
-            
+
             try {
-              await submitLead({
-                name: `${first} ${last}`.trim() || "Anonymous",
+              await submitInquiry({
+                name: `${first} ${last}`.trim(),
                 email,
                 phone: phone || null,
+                subject,
                 message,
-                source_page: source,
-                type: "contact",
+                idempotencyKey: idempotencyKeyRef.current ?? undefined,
               });
+              idempotencyKeyRef.current = null;
               setSent(true);
-              (e.target as HTMLFormElement).reset();
-            } catch {
-              setErrorMsg("Something went wrong. Please try again.");
+              form.reset();
+            } catch (err) {
+              setErrorMsg(
+                err instanceof Error
+                  ? err.message
+                  : "Unable to submit your inquiry right now. Please retry."
+              );
             } finally {
               setSubmitting(false);
             }
@@ -109,6 +120,7 @@ export function ContactForm() {
           </div>
           <Input name="email" type="email" placeholder="Email Address" />
           <Input name="phone" placeholder="Phone Number (Optional)" required={false} />
+          <Input name="subject" placeholder="Subject" />
           
           <input
             type="text"
