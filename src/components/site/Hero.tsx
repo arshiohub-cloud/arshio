@@ -64,17 +64,17 @@ const FEATURED_WORKS = [
   },
 ];
 
-const TRUSTED_CLIENTS = [
-  { name: "Omni Apparel Global", sector: "E-Commerce" },
-  { name: "Apex Supply Chain", sector: "Logistics ERP" },
-  { name: "FitPulse Health", sector: "Mobile App" },
-  { name: "HyperGlow Beverage", sector: "3D Motion" },
-  { name: "MedFlow Clinics", sector: "HealthTech" },
-  { name: "CloudScale Tech", sector: "Infrastructure" },
-  { name: "Nexus Analytics", sector: "B2B SaaS" },
-  { name: "ScribeFlow AI", sector: "AI Workflow" },
-  { name: "VitalSync Telehealth", sector: "Health OS" },
-  { name: "Kestrel Capital", sector: "FinTech" },
+const CAPABILITY_MARQUEE = [
+  { name: "WhatsApp AI Assistant", sector: "Messaging" },
+  { name: "Messenger AI Assistant", sector: "Customer Care" },
+  { name: "AI Lead Qualification", sector: "Sales Pipeline" },
+  { name: "AI Appointment Assistant", sector: "Scheduling" },
+  { name: "Workflow Automation", sector: "Operations" },
+  { name: "E-commerce + POS", sector: "Retail" },
+  { name: "Parlour Management", sector: "Salon & Spa" },
+  { name: "Real Estate ERP", sector: "Property" },
+  { name: "Manufacturing ERP", sector: "Production" },
+  { name: "Digital Growth", sector: "SEO & Ads" },
 ];
 
 export function Hero() {
@@ -337,10 +337,10 @@ export function Hero() {
         >
           {/* Eyebrow Label */}
           <p className="text-center text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-slate-400 mb-6">
-            Trusted by fast-growing startups & visionary brands
+            Core Capabilities &amp; Industry Focus
           </p>
 
-          {/* Infinite Soft Client Marquee */}
+          {/* Infinite Capability Marquee */}
           <div className="relative w-full overflow-hidden py-2 mb-10">
             {/* Edge Fade Masks */}
             <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-36 bg-gradient-to-r from-[#070d1e] to-transparent z-10 pointer-events-none" />
@@ -348,40 +348,40 @@ export function Hero() {
 
             {/* Marquee Track with Pause on Hover */}
             <div className="flex animate-marquee hover:[animation-play-state:paused] gap-4 items-center">
-              {[...TRUSTED_CLIENTS, ...TRUSTED_CLIENTS].map((client, idx) => (
+              {[...CAPABILITY_MARQUEE, ...CAPABILITY_MARQUEE].map((item, idx) => (
                 <div
-                  key={`${client.name}-${idx}`}
+                  key={`${item.name}-${idx}`}
                   className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#0b132b]/80 border border-slate-800/80 hover:border-[#27e2c4]/50 hover:bg-[#131f37] transition-all duration-300 shrink-0 group cursor-default shadow-sm"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#27e2c4] group-hover:scale-125 transition-transform" />
                   <span className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-white font-display whitespace-nowrap">
-                    {client.name}
+                    {item.name}
                   </span>
                   <span className="text-[10px] font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded uppercase">
-                    {client.sector}
+                    {item.sector}
                   </span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Symmetrical 4-Card Stats Grid */}
+          {/* Symmetrical 4-Card Capability Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
             <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-2xl sm:text-3xl font-extrabold text-white font-display">$14M+</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Client GMV Driven</div>
+              <div className="text-lg sm:text-xl font-extrabold text-white font-display">AI Automation</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Conversations &amp; Leads</div>
             </div>
             <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#27e2c4] font-display">50+</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Products Shipped</div>
+              <div className="text-lg sm:text-xl font-extrabold text-[#27e2c4] font-display">Business Software</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Industry-Focused Systems</div>
             </div>
             <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-2xl sm:text-3xl font-extrabold text-sky-400 font-display">4.9 / 5.0</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Average Rating</div>
+              <div className="text-lg sm:text-xl font-extrabold text-sky-400 font-display">Digital Growth</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Targeted Lead Pipelines</div>
             </div>
             <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-2xl sm:text-3xl font-extrabold text-amber-300 font-display">100%</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">IP Ownership</div>
+              <div className="text-lg sm:text-xl font-extrabold text-amber-300 font-display">100% Ownership</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">No Proprietary Lock-In</div>
             </div>
           </div>
         </motion.div>

@@ -151,7 +151,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
       image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80",
       demo_url: "",
       live_url: "",
-      detailsRoute: "/services",
+      detailsRoute: "/products/ecommerce-pos",
     },
     {
       id: "parlour-management",
@@ -162,7 +162,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
       image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80",
       demo_url: "",
       live_url: "",
-      detailsRoute: "/services",
+      detailsRoute: "/products/parlour-management",
     },
     {
       id: "real-estate-erp",
@@ -173,7 +173,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
       image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80",
       demo_url: "",
       live_url: "",
-      detailsRoute: "/services",
+      detailsRoute: "/products/real-estate-erp",
     },
     {
       id: "manufacturing-erp",
@@ -184,7 +184,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
       image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
       demo_url: "",
       live_url: "",
-      detailsRoute: "/services",
+      detailsRoute: "/products/manufacturing-erp",
     },
   ],
 };

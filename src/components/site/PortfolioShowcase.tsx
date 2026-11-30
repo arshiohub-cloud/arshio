@@ -63,16 +63,16 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
-              <Sparkles className="w-3.5 h-3.5" /> Proven Case Studies & Deliverables
+              <Sparkles className="w-3.5 h-3.5" /> Demonstration &amp; Capability Showcases
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Real Work.{" "}
+              Sample Architectures.{" "}
               <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                Measurable Results.
+                Built to Scale.
               </span>
             </h2>
             <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-              Explore how we engineer custom ERP software, high-converting Next.js web applications, mobile apps, viral video reels, and ROI-driven marketing campaigns.
+              Explore representative demonstration builds and technical blueprints across custom ERP software, web applications, mobile apps, and digital growth systems.
             </p>
           </div>
 

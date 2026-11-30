@@ -136,23 +136,19 @@ export function TestimonialsSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 mb-14 text-center">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
-          <ShieldCheck className="w-3.5 h-3.5" /> Client Proof & Verified Outcomes
+          <ShieldCheck className="w-3.5 h-3.5" /> Illustrative Feedback Preview
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-          Trusted by Growth Brands <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">Worldwide.</span>
+          Built for Measurable <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">Client Outcomes.</span>
         </h2>
         <p className="mt-4 text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
-          Over 50+ high-growth startups and established brands rely on Arshio for senior digital execution, high-retention products, and proven business ROI.
+          Sample review showcase below reflects placeholder UI cards while verified client testimonials are being collected.
         </p>
 
-        {/* Live Ratings Banner */}
+        {/* Honest Preview Banner */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-slate-400">
-          <span className="flex items-center gap-1.5 text-amber-300 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
-            <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" /> 4.9 / 5.0 Average Client Score
-          </span>
-          <span className="hidden sm:inline text-slate-600">•</span>
           <span className="text-[#27e2c4] bg-[#27e2c4]/10 px-3 py-1 rounded-full border border-[#27e2c4]/20 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" /> 100% Verified Founder & Exec Reviews
+            <Sparkles className="w-3.5 h-3.5" /> Placeholder Showcase — Verified Reviews Coming Soon
           </span>
         </div>
       </div>

@@ -12,13 +12,13 @@ const DIFFERENTIATORS = [
     icon: Clock,
     title: "1 to 3 Week Agile Sprints",
     desc: "We work in rapid 14-day production cycles with weekly staging previews. You test live deployed builds in real time on staging URLs rather than waiting months for a big reveal.",
-    badge: "99.4% On-Time SLA",
+    badge: "Milestone-Based",
   },
   {
     icon: Award,
-    title: "Fixed Milestone Pricing & Clear SRS",
-    desc: "Before writing a single line of code, we deliver a locked Technical Blueprint with fixed milestones and transparent deliverables. Zero surprise invoices, zero scope-creep billing.",
-    badge: "Locked Budget",
+    title: "Tailored Scope & Clear SRS",
+    desc: "Before writing a single line of code, we deliver a clear Technical Blueprint with transparent deliverables and custom proposal milestones.",
+    badge: "Tailored Proposal",
   },
   {
     icon: Lock,

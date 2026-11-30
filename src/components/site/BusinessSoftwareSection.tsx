@@ -111,7 +111,8 @@ export function BusinessSoftwareSection() {
                   {/* Product CTAs */}
                   <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
                     <Link
-                      to={(product.detailsRoute as "/services") || "/services"}
+                      to="/products/$slug"
+                      params={{ slug: product.id }}
                       className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] px-5 py-2.5 rounded-xl shadow-[0_4px_20px_rgba(39,226,196,0.2)] transition-all"
                     >
                       <span>View Product Details</span>
