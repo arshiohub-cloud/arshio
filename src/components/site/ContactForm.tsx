@@ -1,44 +1,33 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, Send, Sparkles } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
-import { submitLead } from "@/lib/admin-api";
+import { submitInquiry } from "@/lib/inquiry-client";
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const idempotencyKeyRef = useRef<string | null>(null);
   const ref = useFadeIn<HTMLDivElement>();
 
   return (
     <section
       id="contact"
-      className="relative py-24 bg-transparent border-b border-white/5 overflow-hidden"
+      className="section-dark relative py-20 sm:py-24 border-b border-[#1E293B] overflow-hidden"
     >
-      {/* Brand Ambient Glow */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-40"
-        style={{
-          background:
-            "radial-gradient(ellipse at 20% 50%, rgba(39,226,196,0.15), transparent 60%), radial-gradient(ellipse at 80% 60%, rgba(56,189,248,0.12), transparent 60%)",
-        }}
-      />
-
       <div
         ref={ref}
-        className="fade-up relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center"
+        className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center"
       >
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
+          <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" /> Let's Work Together
           </div>
-          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC] leading-tight">
             Ready to Start Your <br />
-            <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-              Next Big Project?
-            </span>
+            <span className="text-[#2DD4BF]">Next Big Project?</span>
           </h2>
-          <p className="mt-4 text-slate-400 text-base leading-relaxed max-w-md">
+          <p className="mt-4 text-[#CBD5E1] text-base leading-relaxed max-w-md">
             Schedule a free consultation call or send us your brief. We'll analyze your requirements and get back within 24 hours.
           </p>
 
@@ -49,9 +38,9 @@ export function ContactForm() {
               "Direct access to Senior Creative Director & Engineers",
               "100% IP ownership & NDA security",
             ].map((t) => (
-              <li key={t} className="flex items-center gap-3 text-slate-200 text-sm">
-                <span className="w-5 h-5 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
-                  <Check className="w-3.5 h-3.5 text-[#27e2c4] stroke-[3]" />
+              <li key={t} className="flex items-center gap-3 text-[#CBD5E1] text-sm">
+                <span className="w-5 h-5 rounded-full bg-[#2DD4BF]/15 border border-[#2DD4BF]/40 flex items-center justify-center shrink-0 p-0.5">
+                  <Check className="w-3.5 h-3.5 text-[#2DD4BF] stroke-[3]" />
                 </span>
                 <span>{t}</span>
               </li>
@@ -64,44 +53,54 @@ export function ContactForm() {
             e.preventDefault();
             if (submitting) return;
             setErrorMsg(null);
-            const fd = new FormData(e.currentTarget);
-            if (String(fd.get("website") || "").trim()) {
-              setSent(true);
-              (e.target as HTMLFormElement).reset();
+            setSubmitted(false);
+
+            const form = e.currentTarget;
+            const fd = new FormData(form);
+            const honeypot = String(fd.get("website") || "").trim();
+            if (honeypot) {
+              setSubmitted(true);
+              form.reset();
               return;
             }
+
+            if (!idempotencyKeyRef.current && typeof crypto !== "undefined" && crypto.randomUUID) {
+              idempotencyKeyRef.current = crypto.randomUUID();
+            }
+
             setSubmitting(true);
             const first = String(fd.get("firstName") || "").trim();
             const last = String(fd.get("lastName") || "").trim();
             const email = String(fd.get("email") || "").trim();
             const phone = String(fd.get("phone") || "").trim();
+            const subject = String(fd.get("subject") || "").trim();
             const message = String(fd.get("message") || "").trim();
-            const source =
-              typeof window !== "undefined"
-                ? window.location.pathname
-                : "/contact";
-            
+
             try {
-              await submitLead({
-                name: `${first} ${last}`.trim() || "Anonymous",
+              await submitInquiry({
+                name: `${first} ${last}`.trim(),
                 email,
                 phone: phone || null,
+                subject,
                 message,
-                source_page: source,
-                type: "contact",
+                idempotencyKey: idempotencyKeyRef.current ?? undefined,
               });
-              setSent(true);
-              (e.target as HTMLFormElement).reset();
-            } catch {
-              setErrorMsg("Something went wrong. Please try again.");
+              idempotencyKeyRef.current = null;
+              setSubmitted(true);
+              form.reset();
+            } catch (err) {
+              setErrorMsg(
+                err instanceof Error
+                  ? err.message
+                  : "Unable to submit your inquiry right now. Please retry."
+              );
             } finally {
               setSubmitting(false);
             }
           }}
-
-          className="relative p-5 sm:p-8 space-y-4 sm:space-y-5 rounded-2xl bg-[#0b132b] border border-slate-800/80 shadow-2xl"
+          className="relative p-6 sm:p-8 space-y-4 sm:space-y-5 rounded-2xl bg-[#111C38] border border-[#1E293B] shadow-lg"
         >
-          <div className="text-lg sm:text-xl font-bold text-white mb-2">Send Us a Message</div>
+          <div className="text-lg sm:text-xl font-bold text-[#F8FAFC] mb-2">Send Us a Message</div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <Input name="firstName" placeholder="First Name" />
@@ -109,7 +108,8 @@ export function ContactForm() {
           </div>
           <Input name="email" type="email" placeholder="Email Address" />
           <Input name="phone" placeholder="Phone Number (Optional)" required={false} />
-          
+          <Input name="subject" placeholder="Subject (e.g., WhatsApp AI Assistant, ERP Demo)" />
+
           <input
             type="text"
             name="website"
@@ -124,24 +124,33 @@ export function ContactForm() {
             name="message"
             rows={4}
             placeholder="Tell us about your project requirements or budget..."
-            className="w-full bg-[#131f37] border border-slate-700/60 rounded-xl px-4 py-3 text-white placeholder:text-slate-400 focus:outline-none focus:border-[#27e2c4] focus:ring-1 focus:ring-[#27e2c4] transition"
+            className="w-full bg-[#091124] border border-[#1E293B] rounded-xl px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF] transition"
           />
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 text-sm font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] py-3.5 rounded-xl shadow-lg shadow-[#27e2c4]/20 transition-all hover:scale-[1.01] disabled:opacity-60"
+            className="arshio-btn-primary w-full py-3.5 text-sm font-bold disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]"
           >
-            {submitting ? "Sending..." : "Submit Inquiry"} <Send className="w-4 h-4" />
+            {submitting ? "Sending..." : errorMsg ? "Retry Submission" : "Submit Inquiry"}{" "}
+            <Send className="w-4 h-4" />
           </button>
 
-          {sent && (
-            <p className="text-sm font-semibold text-[#27e2c4] text-center pt-2">
+          {submitted && (
+            <p
+              role="status"
+              className="text-sm font-semibold text-[#059669] bg-[#059669]/10 border border-[#059669]/30 rounded-lg py-2 px-3 text-center"
+            >
               ✓ Thanks for reaching out! We will be in touch within 24 hours.
             </p>
           )}
           {errorMsg && (
-            <p className="text-sm font-semibold text-red-400 text-center pt-2">{errorMsg}</p>
+            <p
+              role="alert"
+              className="text-sm font-semibold text-[#DC2626] bg-[#DC2626]/10 border border-[#DC2626]/30 rounded-lg py-2 px-3 text-center"
+            >
+              {errorMsg}
+            </p>
           )}
         </form>
       </div>
@@ -154,7 +163,7 @@ function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
     <input
       required
       {...props}
-      className="w-full bg-[#131f37] border border-slate-700/60 rounded-xl px-4 py-3 text-white placeholder:text-slate-400 focus:outline-none focus:border-[#27e2c4] focus:ring-1 focus:ring-[#27e2c4] transition"
+      className="w-full bg-[#091124] border border-[#1E293B] rounded-xl px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF] transition"
     />
   );
 }

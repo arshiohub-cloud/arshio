@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { TopBar } from "@/components/site/TopBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
@@ -79,7 +79,7 @@ const OPEN_POSITIONS = [
     type: "Full-Time",
     location: "Remote (Global)",
     department: "Design",
-    desc: "Designing dark-mode first enterprise software design systems, mobile app UI, and interactive Figma prototypes.",
+    desc: "Designing enterprise software design systems, mobile app UI, and interactive Figma prototypes.",
     requirements: [
       "3+ years of UI/UX design experience for SaaS, web apps, or digital agencies.",
       "Mastery of Figma, auto-layout, component design systems, and responsive wireframes.",
@@ -116,144 +116,136 @@ const OPEN_POSITIONS = [
 
 function CareersPage() {
   return (
-    <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
-      {/* Universal Floating Ambient Mesh Gradient Aurora */}
-      <AmbientBackground />
+    <div className="relative min-h-screen bg-[#091124] overflow-x-hidden">
+      <TopBar />
+      <Navbar />
 
-      <div className="relative z-10">
-        <TopBar />
-        <Navbar />
-
-        <main>
-          {/* Page Hero */}
-          <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> Join Our Engineering & Creative Team
-              </div>
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Build High-Impact Assets. <br />
-                <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                  Shape the Future of Tech.
-                </span>
-              </h1>
-              <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                We are a remote-first collective of full-stack engineers, UI/UX directors, motion artists, and growth marketers building world-class products.
-              </p>
+      <main>
+        {/* Dark Page Hero */}
+        <section className="section-dark relative py-20 md:py-24 border-b border-[#1E293B] overflow-hidden text-center">
+          <AmbientBackground />
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div className="arshio-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-3.5 h-3.5" /> Join Our Engineering & Creative Team
             </div>
-          </section>
+            <h1 className="text-4xl sm:text-6xl font-extrabold text-[#F8FAFC] leading-tight">
+              Build High-Impact Assets. <br />
+              <span className="text-[#2DD4BF]">Shape the Future of Tech.</span>
+            </h1>
+            <p className="mt-5 text-[#CBD5E1] text-lg max-w-2xl mx-auto leading-relaxed">
+              We are a remote-first collective of full-stack engineers, UI/UX directors, motion artists, and growth marketers building world-class products.
+            </p>
+          </div>
+        </section>
 
-          {/* Perks & Benefits Section */}
-          <section className="py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider">
-                  <Zap className="w-3.5 h-3.5" /> Why Work at Arshio
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                  Perks Built for Top-Tier Talent
-                </h2>
+        {/* Light Perks & Benefits Section */}
+        <section className="section-light py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
+              <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <Zap className="w-3.5 h-3.5" /> Why Work at Arshio
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {PERKS.map((p) => {
-                  const Icon = p.icon;
-                  return (
-                    <div
-                      key={p.title}
-                      className="bg-[#0b132b] rounded-3xl border border-slate-800/80 p-8 shadow-xl hover:border-[#27e2c4]/40 transition-all space-y-4 group"
-                    >
-                      <div className="w-14 h-14 rounded-2xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4] group-hover:scale-110 transition-transform">
-                        <Icon className="w-7 h-7" />
-                      </div>
-                      <h3 className="text-2xl font-extrabold text-white group-hover:text-[#27e2c4] transition-colors">
-                        {p.title}
-                      </h3>
-                      <p className="text-slate-300 text-sm leading-relaxed">
-                        {p.desc}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+              <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
+                Perks Built for Top-Tier Talent
+              </h2>
             </div>
-          </section>
 
-          {/* Open Positions Accordion */}
-          <section className="py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
-              <div className="text-center space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider">
-                  <Briefcase className="w-3.5 h-3.5" /> Open Roles
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
-                  Explore Current Opportunities
-                </h2>
-              </div>
-
-              <Accordion type="single" collapsible className="space-y-4">
-                {OPEN_POSITIONS.map((pos) => (
-                  <AccordionItem
-                    key={pos.id}
-                    value={pos.id}
-                    className="bg-[#0b132b]/90 border border-slate-800/80 rounded-2xl sm:rounded-3xl px-4 sm:px-8 py-3 sm:py-4 transition-colors"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {PERKS.map((p) => {
+                const Icon = p.icon;
+                return (
+                  <div
+                    key={p.title}
+                    className="arshio-card p-8 shadow-sm space-y-4 group"
                   >
-                    <AccordionTrigger className="hover:no-underline py-4 text-left">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-3 flex-wrap">
-                          <span className="text-xs font-mono font-bold text-[#27e2c4] bg-[#27e2c4]/10 px-3 py-1 rounded-md border border-[#27e2c4]/30">
-                            {pos.department}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-xs text-slate-400">
-                            <Clock className="w-3 h-3 text-[#27e2c4]" /> {pos.type}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-xs text-slate-400">
-                            <MapPin className="w-3 h-3 text-[#38bdf8]" /> {pos.location}
-                          </span>
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-white hover:text-[#27e2c4] transition-colors">
-                          {pos.title}
-                        </h3>
-                      </div>
-                    </AccordionTrigger>
-
-                    <AccordionContent className="text-slate-300 text-sm leading-relaxed pt-4 space-y-6">
-                      <p>{pos.desc}</p>
-
-                      <div className="space-y-3">
-                        <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider">
-                          Key Requirements:
-                        </div>
-                        <div className="space-y-2">
-                          {pos.requirements.map((req, idx) => (
-                            <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-200">
-                              <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
-                                <CheckCircle2 className="w-3 h-3 text-[#27e2c4]" />
-                              </span>
-                              <span>{req}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-slate-800">
-                        <a
-                          href="mailto:careers@arshio.com?subject=Application%20for%20Open%20Role"
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] shadow-md"
-                        >
-                          Apply for this Position <ArrowRight className="w-4 h-4" />
-                        </a>
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+                    <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-[#0F172A] group-hover:text-[#0F766E] transition-colors">
+                      {p.title}
+                    </h3>
+                    <p className="text-[#475569] text-sm leading-relaxed">
+                      {p.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-          </section>
-        </main>
+          </div>
+        </section>
 
-        <Footer />
-      </div>
+        {/* Light Open Positions Accordion */}
+        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+            <div className="text-center space-y-4">
+              <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <Briefcase className="w-3.5 h-3.5" /> Open Roles
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
+                Explore Current Opportunities
+              </h2>
+            </div>
+
+            <Accordion type="single" collapsible className="space-y-4">
+              {OPEN_POSITIONS.map((pos) => (
+                <AccordionItem
+                  key={pos.id}
+                  value={pos.id}
+                  className="bg-white border border-[#E2E8F0] rounded-2xl px-5 sm:px-8 py-3 shadow-xs"
+                >
+                  <AccordionTrigger className="hover:no-underline py-4 text-left">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <span className="arshio-badge text-xs font-mono font-bold px-3 py-1 rounded-md">
+                          {pos.department}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-[#475569]">
+                          <Clock className="w-3 h-3 text-[#0F766E]" /> {pos.type}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-[#475569]">
+                          <MapPin className="w-3 h-3 text-[#0F766E]" /> {pos.location}
+                        </span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                        {pos.title}
+                      </h3>
+                    </div>
+                  </AccordionTrigger>
+
+                  <AccordionContent className="text-[#475569] text-sm leading-relaxed pt-4 space-y-6">
+                    <p>{pos.desc}</p>
+
+                    <div className="space-y-3">
+                      <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider">
+                        Key Requirements:
+                      </div>
+                      <div className="space-y-2">
+                        {pos.requirements.map((req, idx) => (
+                          <div key={idx} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
+                            <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                            <span>{req}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-[#E2E8F0]">
+                      <a
+                        href="mailto:careers@arshio.com?subject=Application%20for%20Open%20Role"
+                        className="arshio-btn-primary px-6 py-3 text-xs font-bold"
+                      >
+                        Apply for this Position <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
     </div>
   );
 }

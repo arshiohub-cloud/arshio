@@ -12,7 +12,6 @@ import {
   Rocket,
   CheckCircle2,
   Clock,
-  ShieldCheck,
   ArrowRight,
   FileCheck,
   Gift,
@@ -117,174 +116,160 @@ const FAQS = [
 
 function ProcessPage() {
   return (
-    <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
-      {/* Universal Floating Ambient Mesh Gradient Aurora */}
-      <AmbientBackground />
+    <div className="relative min-h-screen bg-[#091124] overflow-x-hidden">
+      <TopBar />
+      <Navbar />
 
-      <div className="relative z-10">
-        <TopBar />
-        <Navbar />
-
-        <main>
-          {/* Page Hero */}
-          <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> Predictable, High-Speed Execution
-              </div>
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Our 4-Step Blueprint to <br />
-                <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                  Flawless Digital Delivery.
-                </span>
-              </h1>
-              <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                From initial architecture audit to interactive Figma prototypes, agile sprint commits, and zero-downtime cloud launches. No surprise fees, no missed deadlines.
-              </p>
-
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link
-                  to="/pricing"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] shadow-lg shadow-[#27e2c4]/20 transition-all hover:scale-105"
-                >
-                  View Pricing & Tiers <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-[#131f37] hover:bg-[#1a2948] border border-slate-800 transition-all"
-                >
-                  Book 30-Min Discovery Call
-                </Link>
-              </div>
+      <main>
+        {/* Dark Page Hero */}
+        <section className="section-dark relative py-20 md:py-24 border-b border-[#1E293B] overflow-hidden text-center">
+          <AmbientBackground />
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div className="arshio-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-3.5 h-3.5" /> Predictable, High-Speed Execution
             </div>
-          </section>
+            <h1 className="text-4xl sm:text-6xl font-extrabold text-[#F8FAFC] leading-tight">
+              Our 4-Step Blueprint to <br />
+              <span className="text-[#2DD4BF]">Flawless Digital Delivery.</span>
+            </h1>
+            <p className="mt-5 text-[#CBD5E1] text-lg max-w-2xl mx-auto leading-relaxed">
+              From initial architecture audit to interactive Figma prototypes, agile sprint commits, and zero-downtime cloud launches. No surprise fees, no missed deadlines.
+            </p>
 
-          {/* Interactive Step-by-Step Process Timeline */}
-          <section className="py-24 bg-transparent border-b border-white/5 relative">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-              {PROCESS_STEPS.map((s, idx) => {
-                const Icon = s.icon;
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Link to="/pricing" className="arshio-btn-primary px-7 py-3.5 text-sm font-bold">
+                View Pricing & Tiers <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-[#F8FAFC] bg-[#111C38] hover:bg-[#111C38]/80 border border-[#1E293B] hover:border-[#2DD4BF]/40 transition-colors"
+              >
+                Book 30-Min Discovery Call
+              </Link>
+            </div>
+          </div>
+        </section>
 
-                return (
-                  <div
-                    key={s.step}
-                    className="relative bg-[#0b132b] rounded-3xl border border-slate-800/80 p-5 sm:p-8 lg:p-12 shadow-2xl overflow-hidden hover:border-[#27e2c4]/40 transition-all duration-300 group"
-                  >
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                      {/* Step Badge & Icon */}
-                      <div className="lg:col-span-4 space-y-4">
-                        <div className="flex items-center gap-3">
-                          <span className="text-3xl font-black font-mono text-[#27e2c4] bg-[#27e2c4]/10 border border-[#27e2c4]/30 px-4 py-1.5 rounded-2xl">
-                            {s.step}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-400 bg-[#131f37] px-3 py-1.5 rounded-full border border-slate-800">
-                            <Clock className="w-3.5 h-3.5 text-[#27e2c4]" /> Timeline: {s.timeline}
-                          </span>
-                        </div>
+        {/* Light Process Timeline */}
+        <section className="section-light py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+            {PROCESS_STEPS.map((s) => {
+              const Icon = s.icon;
 
-                        <div className="w-16 h-16 rounded-2xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4] group-hover:scale-110 transition-transform">
-                          <Icon className="w-8 h-8" />
-                        </div>
-
-                        <h3 className="text-2xl font-extrabold text-white leading-snug group-hover:text-[#27e2c4] transition-colors">
-                          {s.title}
-                        </h3>
-                        <p className="text-xs font-semibold text-[#27e2c4] uppercase tracking-wider">
-                          {s.subtitle}
-                        </p>
+              return (
+                <div
+                  key={s.step}
+                  className="arshio-card p-6 sm:p-8 lg:p-12 shadow-sm group"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div className="lg:col-span-4 space-y-4">
+                      <div className="flex items-center gap-3">
+                        <span className="arshio-badge text-2xl font-extrabold font-mono px-4 py-1.5 rounded-xl">
+                          {s.step}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#475569] bg-[#F1F5F9] px-3 py-1.5 rounded-full border border-[#E2E8F0]">
+                          <Clock className="w-3.5 h-3.5 text-[#0F766E]" /> {s.timeline}
+                        </span>
                       </div>
 
-                      {/* Description & Deliverables */}
-                      <div className="lg:col-span-8 space-y-6">
-                        <p className="text-slate-300 text-base leading-relaxed">
-                          {s.desc}
-                        </p>
+                      <div className="w-14 h-14 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+                        <Icon className="w-7 h-7" />
+                      </div>
 
-                        <div className="pt-4 border-t border-slate-800/80 space-y-3">
-                          <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider flex items-center gap-2">
-                            <FileCheck className="w-4 h-4" /> Guaranteed Deliverables You Receive:
-                          </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            {s.deliverables.map((item) => (
-                              <div key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
-                                <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
-                                  <CheckCircle2 className="w-3 h-3 text-[#27e2c4]" />
-                                </span>
-                                <span>{item}</span>
-                              </div>
-                            ))}
-                          </div>
+                      <h3 className="text-2xl font-bold text-[#0F172A] leading-snug group-hover:text-[#0F766E] transition-colors">
+                        {s.title}
+                      </h3>
+                      <p className="text-xs font-semibold text-[#0F766E] uppercase tracking-wider">
+                        {s.subtitle}
+                      </p>
+                    </div>
+
+                    <div className="lg:col-span-8 space-y-6">
+                      <p className="text-[#475569] text-base leading-relaxed">
+                        {s.desc}
+                      </p>
+
+                      <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
+                        <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider flex items-center gap-2">
+                          <FileCheck className="w-4 h-4" /> Guaranteed Deliverables You Receive:
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {s.deliverables.map((item) => (
+                            <div key={item} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
+                              <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     </div>
                   </div>
-                );
-              })}
-
-              {/* Free 30-Minute Discovery Call Bonus Card */}
-              <div className="bg-gradient-to-r from-[#27e2c4]/15 via-[#0b132b] to-[#38bdf8]/15 rounded-3xl border border-[#27e2c4]/40 p-5 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div className="space-y-2 text-center sm:text-left">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#27e2c4]/20 text-[#27e2c4] text-xs font-bold uppercase tracking-wider">
-                    <Gift className="w-3.5 h-3.5" /> Step 00 — Zero Risk Strategy Session
-                  </div>
-                  <h3 className="text-2xl font-extrabold text-white">
-                    Free 30-Minute Architecture & Scope Audit
-                  </h3>
-                  <p className="text-slate-300 text-sm max-w-xl">
-                    Before any contract is signed, we discuss your goals, outline your product roadmap, and estimate timeline and cost — 100% free with no obligation.
-                  </p>
                 </div>
+              );
+            })}
 
-                <Link
-                  to="/contact"
-                  className="shrink-0 inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] shadow-lg shadow-[#27e2c4]/25 transition-all hover:scale-105"
-                >
-                  Book Free Audit <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* Process FAQ Section */}
-          <section className="py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
-              <div className="text-center space-y-3">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider">
-                  <HelpCircle className="w-3.5 h-3.5" /> Frequently Asked Questions
+            {/* Free Discovery Call Bonus Card */}
+            <div className="bg-[#091124] rounded-2xl border border-[#1E293B] p-6 sm:p-10 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 text-[#F8FAFC]">
+              <div className="space-y-2 text-center sm:text-left">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 text-[#2DD4BF] text-xs font-bold uppercase tracking-wider">
+                  <Gift className="w-3.5 h-3.5" /> Step 00 — Zero Risk Strategy Session
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-                  Got Questions About How We Work?
-                </h2>
-                <p className="text-slate-400 text-sm">
-                  Transparent answers about code ownership, timelines, and post-launch support.
+                <h3 className="text-2xl font-bold text-[#F8FAFC]">
+                  Free 30-Minute Architecture & Scope Audit
+                </h3>
+                <p className="text-[#CBD5E1] text-sm max-w-xl">
+                  Before any contract is signed, we discuss your goals, outline your product roadmap, and estimate timeline and cost — 100% free with no obligation.
                 </p>
               </div>
 
-              <Accordion type="single" collapsible className="space-y-4">
-                {FAQS.map((faq, idx) => (
-                  <AccordionItem
-                    key={idx}
-                    value={`faq-${idx}`}
-                    className="bg-[#0b132b]/80 border border-slate-800/80 rounded-2xl px-6 py-2 transition-colors"
-                  >
-                    <AccordionTrigger className="text-base font-bold text-white hover:text-[#27e2c4] py-4 text-left">
-                      {faq.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-slate-300 text-sm leading-relaxed pb-4">
-                      {faq.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+              <Link
+                to="/contact"
+                className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-[#091124] bg-[#2DD4BF] hover:bg-[#14B8A6] transition-colors"
+              >
+                Book Free Audit <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Cost Estimator Banner CTA */}
-          <EstimatorBannerCTA />
-        </main>
+        {/* Light FAQ Section */}
+        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+            <div className="text-center space-y-3">
+              <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <HelpCircle className="w-3.5 h-3.5" /> Frequently Asked Questions
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
+                Got Questions About How We Work?
+              </h2>
+              <p className="text-[#475569] text-sm">
+                Transparent answers about code ownership, timelines, and post-launch support.
+              </p>
+            </div>
 
-        <Footer />
-      </div>
+            <Accordion type="single" collapsible className="space-y-4">
+              {FAQS.map((faq, idx) => (
+                <AccordionItem
+                  key={idx}
+                  value={`faq-${idx}`}
+                  className="bg-white border border-[#E2E8F0] rounded-2xl px-6 py-2 shadow-xs"
+                >
+                  <AccordionTrigger className="text-base font-bold text-[#0F172A] hover:text-[#0F766E] py-4 text-left">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-[#475569] text-sm leading-relaxed pb-4">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
+        <EstimatorBannerCTA />
+      </main>
+
+      <Footer />
     </div>
   );
 }

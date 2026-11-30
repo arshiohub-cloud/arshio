@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { TopBar } from "@/components/site/TopBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
@@ -11,9 +11,6 @@ import {
   Users,
   Code2,
   TrendingUp,
-  ArrowRight,
-  CheckCircle2,
-  Cpu,
   Palette,
   Terminal,
   Video,
@@ -65,7 +62,7 @@ const TEAM_PILLARS = [
     icon: Palette,
     role: "UI/UX & Product Design Directors",
     skills: ["Figma", "Design Systems", "Mobile UI", "User Research"],
-    desc: "Crafting intuitive dark-mode interfaces, interactive mobile flows, and scalable brand component design systems.",
+    desc: "Crafting intuitive interfaces, interactive mobile flows, and scalable brand component design systems.",
   },
   {
     icon: Code2,
@@ -83,147 +80,143 @@ const TEAM_PILLARS = [
 
 function AboutPage() {
   return (
-    <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
-      {/* Universal Floating Ambient Mesh Gradient Aurora */}
-      <AmbientBackground />
+    <div className="relative min-h-screen bg-[#091124] overflow-x-hidden">
+      <TopBar />
+      <Navbar />
 
-      <div className="relative z-10">
-        <TopBar />
-        <Navbar />
+      <main>
+        {/* Dark Page Hero */}
+        <section className="section-dark relative py-20 md:py-24 border-b border-[#1E293B] overflow-hidden text-center">
+          <AmbientBackground />
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div className="arshio-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-3.5 h-3.5" /> Human Craftsmanship & Precision Engineering
+            </div>
+            <h1 className="text-4xl sm:text-6xl font-extrabold text-[#F8FAFC] leading-tight">
+              We Don't Just Ship Code. <br />
+              <span className="text-[#2DD4BF]">We Build High-Value Digital Assets.</span>
+            </h1>
+            <p className="mt-5 text-[#CBD5E1] text-lg max-w-2xl mx-auto leading-relaxed">
+              Arshio is an all-in-one digital agency combining custom ERP software engineering, sub-second web applications, mobile apps, UI/UX design, motion reels, and performance marketing.
+            </p>
 
-        <main>
-          {/* Page Hero */}
-          <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> Human Craftsmanship & Precision Engineering
+            {/* Stats Bar */}
+            <div className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 bg-[#111C38] rounded-2xl border border-[#1E293B] text-left">
+              <div>
+                <div className="text-3xl font-extrabold text-[#2DD4BF]">50+</div>
+                <div className="text-xs text-[#CBD5E1] font-semibold uppercase mt-1">Projects Delivered</div>
               </div>
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                We Don't Just Ship Code. <br />
-                <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                  We Build High-Value Digital Assets.
-                </span>
-              </h1>
-              <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                Arshio is an all-in-one digital agency combining custom ERP software engineering, sub-second web applications, mobile apps, UI/UX design, motion reels, and performance marketing.
+              <div>
+                <div className="text-3xl font-extrabold text-[#F8FAFC]">99.2%</div>
+                <div className="text-xs text-[#CBD5E1] font-semibold uppercase mt-1">On-Time SLA</div>
+              </div>
+              <div>
+                <div className="text-3xl font-extrabold text-[#06B6D4]">4.9 / 5.0</div>
+                <div className="text-xs text-[#CBD5E1] font-semibold uppercase mt-1">Client Rating</div>
+              </div>
+              <div>
+                <div className="text-3xl font-extrabold text-[#2DD4BF]">$15M+</div>
+                <div className="text-xs text-[#CBD5E1] font-semibold uppercase mt-1">Client Revenue Generated</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Light Core Values Section */}
+        <section className="section-light py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
+              <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <ShieldCheck className="w-3.5 h-3.5" /> Our Operating Principles
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
+                Why High-Growth Brands Choose <span className="text-[#0F766E]">Arshio</span>
+              </h2>
+              <p className="text-[#475569] text-base">
+                We eliminate traditional agency bloat, scope vagueness, and slow communication.
               </p>
-
-              {/* Stats Bar */}
-              <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 bg-[#0b132b] rounded-2xl border border-slate-800 text-left">
-                <div>
-                  <div className="text-3xl font-black text-[#27e2c4]">50+</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Projects Delivered</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-black text-white">99.2%</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">On-Time SLA</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-black text-[#38bdf8]">4.9 / 5.0</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Client Rating</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-black text-[#27e2c4]">$15M+</div>
-                  <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Client Revenue Generated</div>
-                </div>
-              </div>
             </div>
-          </section>
 
-          {/* Core Values Section */}
-          <section className="py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Our Operating Principles
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                  Why High-Growth Brands Choose <span className="text-[#27e2c4]">Arshio</span>
-                </h2>
-                <p className="text-slate-300 text-base">
-                  We eliminate traditional agency bloat, scope vagueness, and slow communication.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {CORE_VALUES.map((v) => {
-                  const Icon = v.icon;
-                  return (
-                    <div
-                      key={v.title}
-                      className="bg-[#0b132b] rounded-3xl border border-slate-800/80 p-8 shadow-xl hover:border-[#27e2c4]/40 transition-all duration-300 space-y-4 group"
-                    >
-                      <div className="w-14 h-14 rounded-2xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4] group-hover:scale-110 transition-transform">
-                        <Icon className="w-7 h-7" />
-                      </div>
-                      <h3 className="text-2xl font-extrabold text-white group-hover:text-[#27e2c4] transition-colors">
-                        {v.title}
-                      </h3>
-                      <p className="text-slate-300 text-sm leading-relaxed">
-                        {v.desc}
-                      </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {CORE_VALUES.map((v) => {
+                const Icon = v.icon;
+                return (
+                  <div
+                    key={v.title}
+                    className="arshio-card p-8 shadow-sm space-y-4 group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+                      <Icon className="w-6 h-6" />
                     </div>
-                  );
-                })}
-              </div>
+                    <h3 className="text-2xl font-bold text-[#0F172A] group-hover:text-[#0F766E] transition-colors">
+                      {v.title}
+                    </h3>
+                    <p className="text-[#475569] text-sm leading-relaxed">
+                      {v.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Core Team & Engineering Capabilities */}
-          <section className="py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider">
-                  <Users className="w-3.5 h-3.5" /> Core Team Pillars
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                  Multidisciplinary Engineering & Creative Talent
-                </h2>
-                <p className="text-slate-300 text-base">
-                  Dedicated specialists focused on delivering pixel perfection and clean architecture.
-                </p>
+        {/* Light Team Pillars Section */}
+        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
+              <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <Users className="w-3.5 h-3.5" /> Core Team Pillars
               </div>
+              <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
+                Multidisciplinary Engineering & Creative Talent
+              </h2>
+              <p className="text-[#475569] text-base">
+                Dedicated specialists focused on delivering pixel perfection and clean architecture.
+              </p>
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {TEAM_PILLARS.map((t) => {
-                  const Icon = t.icon;
-                  return (
-                    <div
-                      key={t.role}
-                      className="bg-[#0b132b] rounded-3xl border border-slate-800/80 p-8 shadow-xl space-y-6 hover:border-[#27e2c4]/40 transition-all"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4]">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <h3 className="text-xl font-bold text-white">{t.role}</h3>
-                          <div className="flex flex-wrap gap-1.5 mt-1">
-                            {t.skills.map((s) => (
-                              <span key={s} className="text-[10px] font-mono bg-[#131f37] text-[#27e2c4] px-2 py-0.5 rounded border border-slate-800">
-                                {s}
-                              </span>
-                            ))}
-                          </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {TEAM_PILLARS.map((t) => {
+                const Icon = t.icon;
+                return (
+                  <div
+                    key={t.role}
+                    className="arshio-card p-8 shadow-sm space-y-5"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] shrink-0">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-[#0F172A]">{t.role}</h3>
+                        <div className="flex flex-wrap gap-1.5 mt-1.5">
+                          {t.skills.map((s) => (
+                            <span
+                              key={s}
+                              className="text-[11px] font-mono bg-[#F1F5F9] text-[#0F766E] px-2 py-0.5 rounded border border-[#E2E8F0]"
+                            >
+                              {s}
+                            </span>
+                          ))}
                         </div>
                       </div>
-
-                      <p className="text-slate-300 text-sm leading-relaxed">
-                        {t.desc}
-                      </p>
                     </div>
-                  );
-                })}
-              </div>
+
+                    <p className="text-[#475569] text-sm leading-relaxed">
+                      {t.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Cost Estimator Banner CTA */}
-          <EstimatorBannerCTA />
-        </main>
+        <EstimatorBannerCTA />
+      </main>
 
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

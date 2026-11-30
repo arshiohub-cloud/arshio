@@ -16,9 +16,10 @@ import {
   CheckCircle2,
   Database,
   ArrowUpRight,
+  Inbox,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { getLeadStats } from "@/lib/admin-api";
+import { getUnreadInquiryCount } from "@/lib/inquiries-api";
 
 export const glassCard = "rounded-2xl border border-white/10 backdrop-blur-xl bg-[#0b132b]/80 shadow-2xl";
 export const glassCardStyle: React.CSSProperties = {
@@ -27,9 +28,14 @@ export const glassCardStyle: React.CSSProperties = {
   backdropFilter: "blur(16px)",
 };
 
-const navItems = [
+const navItems: {
+  to: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  badgeKey?: "unreadInquiries";
+}[] = [
   { to: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
-  { to: "/admin/leads", label: "Leads & CRM", icon: Users, badgeKey: "newLeads" },
+  { to: "/admin/inquiries", label: "Inquiries", icon: Inbox, badgeKey: "unreadInquiries" },
   { to: "/admin/engagements", label: "Client Projects", icon: Briefcase },
   { to: "/admin/email", label: "Email & Follow-Ups", icon: Mail },
   { to: "/admin/settings", label: "Site & CMS Settings", icon: Settings },
@@ -44,41 +50,60 @@ export function AdminShell({
 }) {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [sessionEmail, setSessionEmail] = useState<string>("admin@arshio.agency");
+  const [sessionEmail, setSessionEmail] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [newCount, setNewCount] = useState<number>(0);
+  const [unreadCount, setUnreadCount] = useState<number>(0);
 
   useEffect(() => {
-    // 1. Fetch lead stats for badge
-    getLeadStats().then((s) => setNewCount(s.newLeads));
-
-    // Listen to updates
-    const onLeadsUpdated = () => {
-      getLeadStats().then((s) => setNewCount(s.newLeads));
+    const refreshUnread = () => {
+      getUnreadInquiryCount()
+        .then(setUnreadCount)
+        .catch(() => {
+          /* ignore if unconfigured */
+        });
     };
-    window.addEventListener("arshio_leads_updated", onLeadsUpdated);
+    refreshUnread();
+    window.addEventListener("arshio_inquiries_updated", refreshUnread);
 
-    // 2. Auth check (permissive for local & demo access)
-    supabase.auth.getSession().then(({ data }) => {
-      if (data?.session?.user?.email) {
-        setSessionEmail(data.session.user.email);
+    // Enforce valid Supabase session + admin role; redirect on expiration or sign-out
+    supabase.auth.getUser().then(async ({ data, error }) => {
+      if (error || !data.user) {
+        navigate({ to: "/admin/login", replace: true });
+        return;
+      }
+      const { data: isAdmin } = await supabase.rpc("has_role", {
+        _user_id: data.user.id,
+        _role: "admin",
+      });
+      if (!isAdmin) {
+        await supabase.auth.signOut().catch(() => {
+          /* ignore */
+        });
+        navigate({ to: "/admin/login", replace: true });
+        return;
+      }
+      setSessionEmail(data.user.email ?? "");
+    });
+
+    const { data: authSub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || !session) {
+        navigate({ to: "/admin/login", replace: true });
       } else {
-        const storedDemo = localStorage.getItem("arshio_admin_logged_in");
-        if (storedDemo === "true") {
-          setSessionEmail("admin@arshio.agency");
-        }
+        setSessionEmail(session.user.email ?? "");
       }
     });
 
     return () => {
-      window.removeEventListener("arshio_leads_updated", onLeadsUpdated);
+      window.removeEventListener("arshio_inquiries_updated", refreshUnread);
+      authSub.subscription.unsubscribe();
     };
-  }, []);
+  }, [navigate]);
 
   const logout = async () => {
-    localStorage.removeItem("arshio_admin_logged_in");
-    await supabase.auth.signOut().catch(() => {});
+    await supabase.auth.signOut().catch(() => {
+      /* ignore */
+    });
     navigate({ to: "/admin/login", replace: true });
   };
 
@@ -144,7 +169,7 @@ export function AdminShell({
           {navItems.map((item) => {
             const active = isActive(item.to);
             const Icon = item.icon;
-            const badgeVal = item.badgeKey === "newLeads" ? newCount : 0;
+            const badgeVal = item.badgeKey === "unreadInquiries" ? unreadCount : 0;
 
             return (
               <Link
@@ -162,7 +187,7 @@ export function AdminShell({
                   <span>{item.label}</span>
                 </div>
                 {badgeVal > 0 && (
-                  <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#27e2c4] text-[#070d1e]">
+                  <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#2DD4BF] text-[#091124]">
                     {badgeVal}
                   </span>
                 )}

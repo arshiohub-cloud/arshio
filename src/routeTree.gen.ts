@@ -24,7 +24,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminEmailRouteImport } from './routes/admin.email'
 import { Route as AdminEngagementsRouteImport } from './routes/admin.engagements'
-import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
+import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
@@ -109,9 +109,9 @@ const AdminEngagementsRoute = AdminEngagementsRouteImport.update({
   path: '/admin/engagements',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminLeadsRoute = AdminLeadsRouteImport.update({
-  id: '/admin/leads',
-  path: '/admin/leads',
+const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
+  id: '/admin/inquiries',
+  path: '/admin/inquiries',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -178,7 +178,7 @@ export interface FileRoutesByFullPath {
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
   '/admin/engagements': typeof AdminEngagementsRouteWithChildren
-  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/users': typeof AdminUsersRoute
@@ -204,7 +204,7 @@ export interface FileRoutesByTo {
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
   '/admin/engagements': typeof AdminEngagementsRouteWithChildren
-  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/users': typeof AdminUsersRoute
@@ -232,7 +232,7 @@ export interface FileRoutesById {
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
   '/admin/engagements': typeof AdminEngagementsRouteWithChildren
-  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/users': typeof AdminUsersRoute
@@ -260,7 +260,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard'
     | '/admin/email'
     | '/admin/engagements'
-    | '/admin/leads'
+    | '/admin/inquiries'
     | '/admin/login'
     | '/admin/settings'
     | '/admin/users'
@@ -286,7 +286,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard'
     | '/admin/email'
     | '/admin/engagements'
-    | '/admin/leads'
+    | '/admin/inquiries'
     | '/admin/login'
     | '/admin/settings'
     | '/admin/users'
@@ -313,7 +313,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard'
     | '/admin/email'
     | '/admin/engagements'
-    | '/admin/leads'
+    | '/admin/inquiries'
     | '/admin/login'
     | '/admin/settings'
     | '/admin/users'
@@ -341,7 +341,7 @@ export interface RootRouteChildren {
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminEmailRoute: typeof AdminEmailRoute
   AdminEngagementsRoute: typeof AdminEngagementsRouteWithChildren
-  AdminLeadsRoute: typeof AdminLeadsRoute
+  AdminInquiriesRoute: typeof AdminInquiriesRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminUsersRoute: typeof AdminUsersRoute
@@ -455,11 +455,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEngagementsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/leads': {
-      id: '/admin/leads'
-      path: '/admin/leads'
-      fullPath: '/admin/leads'
-      preLoaderRoute: typeof AdminLeadsRouteImport
+    '/admin/inquiries': {
+      id: '/admin/inquiries'
+      path: '/admin/inquiries'
+      fullPath: '/admin/inquiries'
+      preLoaderRoute: typeof AdminInquiriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/login': {
@@ -573,7 +573,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminDashboardRoute: AdminDashboardRoute,
   AdminEmailRoute: AdminEmailRoute,
   AdminEngagementsRoute: AdminEngagementsRouteWithChildren,
-  AdminLeadsRoute: AdminLeadsRoute,
+  AdminInquiriesRoute: AdminInquiriesRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminUsersRoute: AdminUsersRoute,
@@ -582,13 +582,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -13,10 +13,12 @@ import {
 } from "lucide-react";
 import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
 import { writeEmail, suggestSubjects } from "@/lib/admin-ai.functions";
+import { requireAdminSession } from "@/lib/admin-auth-guard";
 
 type EmailSearch = { to?: string; name?: string; context?: string };
 
 export const Route = createFileRoute("/admin/email")({
+  beforeLoad: () => requireAdminSession(),
   head: () => ({
     meta: [
       { title: "Email & Follow-Ups — Arshio Studio Admin" },

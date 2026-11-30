@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play, Radar, Sparkles } from "lucide-react";
-import { projects } from "@/data/projects";
+import { PROJECTS } from "@/data/projects";
+
+const projects = PROJECTS.map((item) => ({
+  name: item.title,
+  category: item.category,
+  desc: item.description,
+  url: `https://${item.id}.arshio.dev`,
+}));
 
 const ACCENTS = ["#a78bfa", "#67e8f9", "#f472b6", "#fbbf24", "#34d399", "#c084fc"];
 

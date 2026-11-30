@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Sparkles, Check, Clock, ArrowRight, ShieldCheck, Layers, FileCode, Users, Zap } from "lucide-react";
+import { Sparkles, Check, Clock, ArrowRight, ShieldCheck, Layers, Users, Zap } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 type Discipline = {
@@ -124,22 +124,22 @@ export function EstimatorSection() {
   const activeDiscipline = DISCIPLINES.find((d) => d.id === activeId) || DISCIPLINES[0];
 
   return (
-    <section className="py-24 bg-transparent border-b border-white/5 relative overflow-hidden">
+    <section className="section-light py-20 sm:py-24 border-b border-[#E2E8F0] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" /> Transparent Scope & Investment Guide
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Clear, Predictable <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">Investment.</span>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
+            Clear, Predictable <span className="text-[#0F766E]">Investment.</span>
           </h2>
-          <p className="mt-4 text-slate-400 text-base leading-relaxed">
+          <p className="mt-4 text-[#475569] text-base leading-relaxed">
             No confusing multipliers, hourly bloat, or guesswork. Select a discipline below to view typical project scope, timeline, and starting rates.
           </p>
         </div>
 
-        {/* Interactive Discipline Selector Tabs */}
+        {/* Discipline Selector Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
           {DISCIPLINES.map((d) => {
             const isActive = d.id === activeId;
@@ -147,10 +147,10 @@ export function EstimatorSection() {
               <button
                 key={d.id}
                 onClick={() => setActiveId(d.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
                   isActive
-                    ? "bg-[#27e2c4] text-slate-950 shadow-lg shadow-[#27e2c4]/25 scale-105"
-                    : "bg-[#0b132b] text-slate-300 hover:text-white border border-slate-800 hover:border-[#27e2c4]/40"
+                    ? "bg-[#0D9488] text-white shadow-sm"
+                    : "bg-white text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] hover:border-[#0D9488]/40"
                 }`}
               >
                 {d.name}
@@ -160,40 +160,36 @@ export function EstimatorSection() {
         </div>
 
         {/* Focal Scope & Investment Card */}
-        <div className="bg-[#0b132b] rounded-3xl border border-slate-800/80 p-5 sm:p-8 lg:p-12 shadow-2xl relative overflow-hidden group hover:border-[#27e2c4]/40 transition-all duration-300 mb-12">
-          {/* Ambient Glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#27e2c4]/5 blur-[120px] rounded-full pointer-events-none" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
-            {/* Left: Discipline Overview & Deliverables */}
+        <div className="arshio-card p-6 sm:p-8 lg:p-12 shadow-sm mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono font-bold text-[#27e2c4] bg-[#27e2c4]/10 px-3 py-1 rounded-md border border-[#27e2c4]/30">
+                <span className="arshio-badge text-xs font-mono font-bold px-3 py-1 rounded-md">
                   {activeDiscipline.category}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-                  <Clock className="w-3.5 h-3.5 text-[#27e2c4]" /> {activeDiscipline.timeline}
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#475569] font-mono">
+                  <Clock className="w-3.5 h-3.5 text-[#0F766E]" /> {activeDiscipline.timeline}
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
                 {activeDiscipline.name}
               </h3>
 
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
                 {activeDiscipline.idealFor}
               </p>
 
-              {/* Deliverables List */}
               <div className="space-y-3 pt-2">
-                <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider">
+                <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider">
                   Guaranteed Scope & Deliverables:
                 </div>
                 <div className="space-y-2.5">
                   {activeDiscipline.deliverables.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-200">
-                      <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
-                        <Check className="w-3 h-3 text-[#27e2c4] stroke-[3]" />
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
+                      <span className="mt-0.5 w-4 h-4 rounded-full bg-[#0D9488]/10 border border-[#0D9488]/30 flex items-center justify-center shrink-0 p-0.5">
+                        <Check className="w-3 h-3 text-[#0F766E] stroke-[3]" />
                       </span>
                       <span>{item}</span>
                     </div>
@@ -201,16 +197,15 @@ export function EstimatorSection() {
                 </div>
               </div>
 
-              {/* Tech Stack Chips */}
-              <div className="pt-4 border-t border-slate-800/80">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+              <div className="pt-4 border-t border-[#E2E8F0]">
+                <div className="text-xs font-bold text-[#475569] uppercase tracking-wider mb-2">
                   Primary Tech Stack:
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {activeDiscipline.tools.map((t) => (
                     <span
                       key={t}
-                      className="text-xs font-mono bg-[#131f37] text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/80"
+                      className="text-xs font-mono bg-[#F1F5F9] text-[#0F172A] px-2.5 py-1 rounded-md border border-[#E2E8F0]"
                     >
                       {t}
                     </span>
@@ -219,51 +214,49 @@ export function EstimatorSection() {
               </div>
             </div>
 
-            {/* Right: Pricing Box & Fast Action */}
-            <div className="lg:col-span-5 flex flex-col justify-between h-full bg-[#070d1e]/80 rounded-2xl border border-slate-800 p-5 sm:p-8 space-y-6">
+            {/* Right: Pricing Box */}
+            <div className="lg:col-span-5 flex flex-col justify-between h-full bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
               <div className="space-y-4">
-                <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
                   Typical Project Investment
                 </div>
                 <div>
-                  <div className="text-3xl sm:text-4xl font-black text-[#27e2c4]">
+                  <div className="text-3xl sm:text-4xl font-extrabold text-[#0F766E]">
                     {activeDiscipline.startingUSD}
                   </div>
-                  <div className="text-sm font-mono text-slate-400 mt-1">
+                  <div className="text-sm font-mono text-[#475569] mt-1">
                     or {activeDiscipline.startingBDT}
                   </div>
                 </div>
-                <div className="text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-4">
+                <div className="text-xs text-[#475569] leading-relaxed border-t border-[#E2E8F0] pt-4">
                   Final fee is locked based on your confirmed scope document before any work begins. Zero surprise invoices.
                 </div>
               </div>
 
-              {/* Guarantees */}
-              <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div className="space-y-2.5 pt-2 border-t border-[#E2E8F0]">
                 {[
                   "100% Commercial IP & Code Ownership",
                   "Fixed milestone delivery timeline",
                   "Weekly staging demo & Slack channel",
                   "30-day post-launch warranty",
                 ].map((g) => (
-                  <div key={g} className="flex items-center gap-2 text-xs text-slate-300">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
+                  <div key={g} className="flex items-center gap-2 text-xs text-[#0F172A]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#059669] shrink-0" />
                     <span>{g}</span>
                   </div>
                 ))}
               </div>
 
-              {/* Action Buttons */}
               <div className="space-y-3 pt-2">
                 <Link
                   to="/contact"
-                  className="w-full inline-flex items-center justify-center gap-2 text-sm font-extrabold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] py-3.5 px-6 rounded-xl shadow-lg shadow-[#27e2c4]/20 transition-all hover:scale-[1.02]"
+                  className="arshio-btn-primary w-full py-3.5 px-6 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488]"
                 >
                   Request Scoped Proposal <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/pricing"
-                  className="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold text-slate-300 hover:text-white py-2.5 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#475569] hover:text-[#0F766E] py-2 transition-colors"
                 >
                   Compare All Pricing Models &rarr;
                 </Link>
@@ -272,34 +265,34 @@ export function EstimatorSection() {
           </div>
         </div>
 
-        {/* 3 Clear Engagement Models Summary */}
+        {/* 3 Engagement Models Summary */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#0b132b] rounded-2xl border border-slate-800/80 p-6 space-y-3 hover:border-[#27e2c4]/40 transition-all">
-            <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4]">
+          <div className="arshio-card p-6 space-y-3 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
               <Layers className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-white">Fixed-Scope Milestone Project</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <h4 className="text-base font-bold text-[#0F172A]">Fixed-Scope Milestone Project</h4>
+            <p className="text-xs text-[#475569] leading-relaxed">
               Clear deliverables, fixed fee, and rigid deadlines for ERP systems, web stores, and mobile apps.
             </p>
           </div>
 
-          <div className="bg-[#0b132b] rounded-2xl border border-slate-800/80 p-6 space-y-3 hover:border-[#27e2c4]/40 transition-all">
-            <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4]">
+          <div className="arshio-card p-6 space-y-3 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
               <Users className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-white">Dedicated Team Capacity</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <h4 className="text-base font-bold text-[#0F172A]">Dedicated Team Capacity</h4>
+            <p className="text-xs text-[#475569] leading-relaxed">
               Monthly agile sprints with dedicated senior developers and designers embedded into your organization.
             </p>
           </div>
 
-          <div className="bg-[#0b132b] rounded-2xl border border-slate-800/80 p-6 space-y-3 hover:border-[#27e2c4]/40 transition-all">
-            <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4]">
+          <div className="arshio-card p-6 space-y-3 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
               <Zap className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-white">Growth & Performance Retainer</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <h4 className="text-base font-bold text-[#0F172A]">Growth & Performance Retainer</h4>
+            <p className="text-xs text-[#475569] leading-relaxed">
               Ongoing viral motion reels, ad creative variations, and conversion-focused marketing campaigns.
             </p>
           </div>

@@ -203,7 +203,9 @@ export function useSiteSettings(): [SiteSettings, (newSettings: Partial<SiteSett
           const parsed = JSON.parse(e.newValue);
           currentSettings = { ...DEFAULT_SITE_SETTINGS, ...parsed };
           setSettings(currentSettings);
-        } catch {}
+        } catch {
+          /* ignore malformed storage JSON */
+        }
       }
     };
 

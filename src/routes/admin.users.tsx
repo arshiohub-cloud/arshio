@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
-import { UserCircle, ShieldCheck, Mail, Calendar } from "lucide-react";
+import { UserCircle, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { requireAdminSession } from "@/lib/admin-auth-guard";
 
 export const Route = createFileRoute("/admin/users")({
+  beforeLoad: () => requireAdminSession(),
   head: () => ({
     meta: [
       { title: "Users & Accounts — Arshio Studio Admin" },
@@ -22,45 +24,20 @@ type UserAccount = {
   last_sign_in_at: string | null;
 };
 
-const DEFAULT_USERS: UserAccount[] = [
-  {
-    id: "u-admin-1",
-    email: "admin@arshio.agency",
-    role: "Super Administrator",
-    created_at: new Date(Date.now() - 3600000 * 24 * 60).toISOString(),
-    last_sign_in_at: new Date().toISOString(),
-  },
-  {
-    id: "u-client-1",
-    email: "mahmud.h@apexsupply.com",
-    role: "Client (Apex Logistics)",
-    created_at: new Date(Date.now() - 3600000 * 24 * 7).toISOString(),
-    last_sign_in_at: new Date(Date.now() - 3600000 * 4).toISOString(),
-  },
-  {
-    id: "u-client-2",
-    email: "rashed@omniglobal.fashion",
-    role: "Client (Omni Apparel)",
-    created_at: new Date(Date.now() - 3600000 * 24 * 14).toISOString(),
-    last_sign_in_at: new Date(Date.now() - 3600000 * 18).toISOString(),
-  },
-];
-
 function AdminUsers() {
-  const [users, setUsers] = useState<UserAccount[]>(DEFAULT_USERS);
+  const [users, setUsers] = useState<UserAccount[]>([]);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data?.session?.user?.email) {
-        setUsers((prev) => [
+    supabase.auth.getUser().then(({ data }) => {
+      if (data?.user?.email) {
+        setUsers([
           {
-            id: data.session.user.id,
-            email: data.session.user.email!,
-            role: "Current Administrator",
-            created_at: data.session.user.created_at || new Date().toISOString(),
-            last_sign_in_at: new Date().toISOString(),
+            id: data.user.id,
+            email: data.user.email,
+            role: "Administrator",
+            created_at: data.user.created_at || new Date().toISOString(),
+            last_sign_in_at: data.user.last_sign_in_at || new Date().toISOString(),
           },
-          ...prev.filter((u) => u.email !== data.session.user.email),
         ]);
       }
     });

@@ -4,16 +4,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
 import { EstimatorSection } from "@/components/site/EstimatorSection";
-import {
-  Sparkles,
-  CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  Users,
-  Briefcase,
-  HelpCircle,
-} from "lucide-react";
+import { Sparkles, CheckCircle2, ArrowRight, HelpCircle } from "lucide-react";
 import {
   Accordion,
   AccordionItem,
@@ -111,138 +102,129 @@ const PRICING_FAQS = [
 
 function PricingPage() {
   return (
-    <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
-      {/* Universal Floating Ambient Mesh Gradient Aurora */}
-      <AmbientBackground />
+    <div className="relative min-h-screen bg-[#091124] overflow-x-hidden">
+      <TopBar />
+      <Navbar />
 
-      <div className="relative z-10">
-        <TopBar />
-        <Navbar />
-
-        <main>
-          {/* Page Hero */}
-          <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> Transparent & Flexible Engagement Models
-              </div>
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Predictable Investment. <br />
-                <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                  Maximum Enterprise ROI.
-                </span>
-              </h1>
-              <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                Whether you need a fixed-scope custom ERP software build, a dedicated engineering team, or an ongoing video & marketing growth retainer.
-              </p>
+      <main>
+        {/* Dark Page Hero */}
+        <section className="section-dark relative py-20 md:py-24 border-b border-[#1E293B] overflow-hidden text-center">
+          <AmbientBackground />
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div className="arshio-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-3.5 h-3.5" /> Transparent & Flexible Engagement Models
             </div>
-          </section>
+            <h1 className="text-4xl sm:text-6xl font-extrabold text-[#F8FAFC] leading-tight">
+              Predictable Investment. <br />
+              <span className="text-[#2DD4BF]">Maximum Enterprise ROI.</span>
+            </h1>
+            <p className="mt-5 text-[#CBD5E1] text-lg max-w-2xl mx-auto leading-relaxed">
+              Whether you need a fixed-scope custom ERP software build, a dedicated engineering team, or an ongoing video & marketing growth retainer.
+            </p>
+          </div>
+        </section>
 
-          {/* Pricing Models Grid */}
-          <section className="py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-              {ENGAGEMENT_MODELS.map((m) => (
-                <div
-                  key={m.title}
-                  className={`relative rounded-3xl p-6 sm:p-10 flex flex-col justify-between transition-all duration-300 ${
-                    m.highlight
-                      ? "bg-gradient-to-b from-[#0b132b] via-[#070d1e] to-[#070d1e] border-2 border-[#27e2c4] shadow-2xl shadow-[#27e2c4]/15 lg:scale-105"
-                      : "bg-[#0b132b] border border-slate-800/80 hover:border-[#27e2c4]/40"
-                  }`}
-                >
-                  {m.highlight && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#27e2c4] text-slate-950 text-xs font-black px-4 py-1 rounded-full uppercase tracking-wider shadow-md">
+        {/* Light Pricing Models Grid */}
+        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            {ENGAGEMENT_MODELS.map((m) => (
+              <div
+                key={m.title}
+                className={`relative rounded-2xl p-6 sm:p-10 flex flex-col justify-between transition-all bg-white ${
+                  m.highlight
+                    ? "border-2 border-[#0D9488] shadow-lg"
+                    : "border border-[#E2E8F0] shadow-sm hover:border-[#0D9488]/40"
+                }`}
+              >
+                {m.highlight && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#0D9488] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-xs whitespace-nowrap">
+                    {m.tag}
+                  </div>
+                )}
+
+                <div className="space-y-6">
+                  {!m.highlight && (
+                    <span className="arshio-badge inline-block text-xs font-mono font-bold px-3 py-1 rounded-md">
                       {m.tag}
-                    </div>
+                    </span>
                   )}
 
-                  <div className="space-y-6">
-                    {!m.highlight && (
-                      <span className="inline-block text-xs font-mono font-bold text-[#27e2c4] bg-[#27e2c4]/10 px-3 py-1 rounded-md border border-[#27e2c4]/30">
-                        {m.tag}
-                      </span>
-                    )}
+                  <h3 className="text-2xl font-bold text-[#0F172A]">{m.title}</h3>
 
-                    <h3 className="text-2xl font-extrabold text-white">{m.title}</h3>
-
-                    <div className="space-y-1">
-                      <div className="text-2xl sm:text-3xl font-black text-[#27e2c4]">{m.priceUSD}</div>
-                      <div className="text-xs font-mono text-slate-400">{m.priceBDT}</div>
-                    </div>
-
-                    <p className="text-slate-300 text-sm leading-relaxed">{m.desc}</p>
-
-                    <div className="pt-4 border-t border-slate-800 space-y-3">
-                      <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider">
-                        Included Features & SLA:
-                      </div>
-                      <div className="space-y-2.5">
-                        {m.features.map((f) => (
-                          <div key={f} className="flex items-start gap-2.5 text-xs text-slate-200">
-                            <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
-                              <CheckCircle2 className="w-3 h-3 text-[#27e2c4]" />
-                            </span>
-                            <span>{f}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                  <div className="space-y-1">
+                    <div className="text-2xl sm:text-3xl font-extrabold text-[#0F766E]">{m.priceUSD}</div>
+                    <div className="text-xs font-mono text-[#475569]">{m.priceBDT}</div>
                   </div>
 
-                  <div className="mt-8 pt-6">
-                    <Link
-                      to={m.ctaLink}
-                      className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm transition-all ${
-                        m.highlight
-                          ? "bg-[#27e2c4] text-slate-950 hover:bg-[#1fd6b9] shadow-lg shadow-[#27e2c4]/25"
-                          : "bg-[#131f37] text-white hover:bg-[#1a2948] border border-slate-700"
-                      }`}
-                    >
-                      {m.ctaText} <ArrowRight className="w-4 h-4" />
-                    </Link>
+                  <p className="text-[#475569] text-sm leading-relaxed">{m.desc}</p>
+
+                  <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
+                    <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider">
+                      Included Features & SLA:
+                    </div>
+                    <div className="space-y-2.5">
+                      {m.features.map((f) => (
+                        <div key={f} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F172A]">
+                          <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                          <span>{f}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
 
-          {/* Transparent Scope & Investment Guide */}
-          <EstimatorSection />
-
-          {/* Pricing FAQ Section */}
-          <section className="py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
-              <div className="text-center space-y-3">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider">
-                  <HelpCircle className="w-3.5 h-3.5" /> Pricing Questions
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-                  Pricing & Payment Terms FAQ
-                </h2>
-              </div>
-
-              <Accordion type="single" collapsible className="space-y-4">
-                {PRICING_FAQS.map((faq, idx) => (
-                  <AccordionItem
-                    key={idx}
-                    value={`pricing-faq-${idx}`}
-                    className="bg-[#0b132b]/80 border border-slate-800/80 rounded-2xl px-6 py-2"
+                <div className="mt-8 pt-6">
+                  <Link
+                    to={m.ctaLink}
+                    className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm transition-colors ${
+                      m.highlight
+                        ? "bg-[#0D9488] text-white hover:bg-[#0F766E]"
+                        : "bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] border border-[#E2E8F0]"
+                    }`}
                   >
-                    <AccordionTrigger className="text-base font-bold text-white hover:text-[#27e2c4] py-4 text-left">
-                      {faq.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-slate-300 text-sm leading-relaxed pb-4">
-                      {faq.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </section>
-        </main>
+                    {m.ctaText} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <Footer />
-      </div>
+        <EstimatorSection />
+
+        {/* Light Pricing FAQ Section */}
+        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+            <div className="text-center space-y-3">
+              <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <HelpCircle className="w-3.5 h-3.5" /> Pricing Questions
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
+                Pricing & Payment Terms FAQ
+              </h2>
+            </div>
+
+            <Accordion type="single" collapsible className="space-y-4">
+              {PRICING_FAQS.map((faq, idx) => (
+                <AccordionItem
+                  key={idx}
+                  value={`pricing-faq-${idx}`}
+                  className="bg-white border border-[#E2E8F0] rounded-2xl px-6 py-2 shadow-xs"
+                >
+                  <AccordionTrigger className="text-base font-bold text-[#0F172A] hover:text-[#0F766E] py-4 text-left">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-[#475569] text-sm leading-relaxed pb-4">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
     </div>
   );
 }

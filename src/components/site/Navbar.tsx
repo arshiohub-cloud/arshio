@@ -21,7 +21,6 @@ export function Navbar() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  // Prevent background scroll when mobile menu is active
   useEffect(() => {
     if (mobile) {
       document.body.style.overflow = "hidden";
@@ -34,30 +33,38 @@ export function Navbar() {
   }, [mobile]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-[#070d1e]/95 backdrop-blur-xl transition-all">
+    <header className="section-dark sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#091124]/95 backdrop-blur-md transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
         {/* Left: Official Arshio Brand Logo */}
         <div className="flex-1 flex items-center justify-start">
-          <Link to="/" className="flex items-center group py-1.5" aria-label="Arshio Home">
+          <Link
+            to="/"
+            className="flex items-center group py-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]"
+            aria-label="Arshio Home"
+          >
             <img
               src="/arshio-logo.png?v=2"
-              alt="Arshio Creative Agency"
+              alt="Arshio"
               width={160}
               height={50}
-              className="h-10 sm:h-11 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_16px_rgba(39,226,196,0.25)]"
+              className="h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
             />
           </Link>
         </div>
 
-        {/* Center: Desktop Navigation (Single-line Pill, Centered, Never Wraps) */}
-        <nav className="hidden lg:flex shrink-0 items-center gap-1 bg-[#0b132b]/90 p-1.5 rounded-full border border-slate-800 shadow-inner">
+        {/* Center: Desktop Navigation */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex shrink-0 items-center gap-1 bg-[#111C38] p-1.5 rounded-xl border border-[#1E293B]"
+        >
           {links.map((l) => (
             <Link
               key={l.label}
               to={l.to}
-              className="whitespace-nowrap px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white rounded-full transition-all duration-200"
+              className="whitespace-nowrap px-4 py-2 text-sm font-medium text-[#CBD5E1] hover:text-[#F8FAFC] rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]"
               activeProps={{
-                className: "whitespace-nowrap px-4 py-2 text-sm font-bold text-[#27e2c4] bg-[#131f37] border border-[#27e2c4]/40 shadow-sm",
+                className:
+                  "whitespace-nowrap px-4 py-2 text-sm font-semibold text-[#2DD4BF] bg-[#091124] border border-[#2DD4BF]/30 rounded-lg",
               }}
             >
               {l.label}
@@ -65,19 +72,19 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Desktop CTA Action (Right-Aligned, Balanced) */}
+        {/* Right: Desktop CTA */}
         <div className="hidden lg:flex flex-1 items-center justify-end gap-3">
           {signedIn && (
             <Link
               to="/app"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-slate-800 bg-[#0b132b] hover:bg-[#131f37] transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] px-3.5 py-2 rounded-lg border border-[#1E293B] bg-[#111C38] hover:border-[#2DD4BF]/40 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]"
             >
-              <LayoutDashboard className="w-3.5 h-3.5 text-[#27e2c4]" /> Portal
+              <LayoutDashboard className="w-4 h-4 text-[#2DD4BF]" /> Portal
             </Link>
           )}
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center gap-2 text-sm font-extrabold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] px-6 py-2.5 rounded-full shadow-lg shadow-[#27e2c4]/25 transition-all duration-200 hover:scale-105 active:scale-95 whitespace-nowrap"
+            className="arshio-btn-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#091124]"
           >
             Start Project <ArrowRight className="w-4 h-4" />
           </Link>
@@ -86,25 +93,26 @@ export function Navbar() {
         {/* Mobile menu trigger */}
         <div className="lg:hidden">
           <button
-            className="p-2.5 text-slate-300 hover:text-white rounded-xl bg-[#0b132b] border border-slate-800 cursor-pointer"
+            className="p-2.5 text-[#CBD5E1] hover:text-[#F8FAFC] rounded-lg bg-[#111C38] border border-[#1E293B] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]"
             onClick={() => setMobile(!mobile)}
             aria-label={mobile ? "Close Menu" : "Open Menu"}
+            aria-expanded={mobile}
           >
             {mobile ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu with Clean, Focused Experience */}
+      {/* Mobile Menu */}
       {mobile && (
-        <div className="lg:hidden border-t border-slate-800 bg-[#070d1e]/98 backdrop-blur-2xl px-5 sm:px-6 py-5 space-y-3 max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-[#1E293B] bg-[#091124] px-5 sm:px-6 py-5 space-y-2 max-h-[calc(100vh-5rem)] overflow-y-auto">
           {links.map((l) => (
             <Link
               key={l.label}
               to={l.to}
               onClick={() => setMobile(false)}
-              className="block text-base font-semibold text-slate-200 hover:text-[#27e2c4] py-3 border-b border-slate-800/60 transition-colors"
-              activeProps={{ className: "text-[#27e2c4] font-bold" }}
+              className="block text-base font-medium text-[#CBD5E1] hover:text-[#2DD4BF] py-3 border-b border-[#1E293B] transition-colors"
+              activeProps={{ className: "block text-base font-semibold text-[#2DD4BF] py-3 border-b border-[#1E293B]" }}
             >
               {l.label}
             </Link>
@@ -114,15 +122,15 @@ export function Navbar() {
               <Link
                 to="/app"
                 onClick={() => setMobile(false)}
-                className="flex items-center justify-center gap-2 text-sm font-semibold text-white py-3 rounded-xl border border-slate-800 bg-[#0b132b]"
+                className="flex items-center justify-center gap-2 text-sm font-semibold text-[#F8FAFC] py-3 rounded-lg border border-[#1E293B] bg-[#111C38]"
               >
-                <LayoutDashboard className="w-4 h-4 text-[#27e2c4]" /> Client Portal
+                <LayoutDashboard className="w-4 h-4 text-[#2DD4BF]" /> Client Portal
               </Link>
             )}
             <Link
               to="/contact"
               onClick={() => setMobile(false)}
-              className="flex items-center justify-center gap-2 text-sm font-extrabold text-slate-950 bg-[#27e2c4] py-3.5 rounded-xl shadow-lg shadow-[#27e2c4]/25"
+              className="arshio-btn-primary w-full py-3 text-sm font-semibold"
             >
               Start Project <ArrowRight className="w-4 h-4" />
             </Link>

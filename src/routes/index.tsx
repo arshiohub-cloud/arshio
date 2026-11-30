@@ -10,7 +10,6 @@ import { EstimatorSection } from "@/components/site/EstimatorSection";
 import { Process } from "@/components/site/Process";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Footer } from "@/components/site/Footer";
-import { AmbientBackground } from "@/components/site/AmbientBackground";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,26 +27,20 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
-      {/* Universal Floating Ambient Mesh Gradient Aurora */}
-      <AmbientBackground />
-
-      {/* Main Content Wrapper */}
-      <div className="relative z-10">
-        <TopBar />
-        <Navbar />
-        <main>
-          <Hero />
-          <Services />
-          <PortfolioShowcase isPreview={true} />
-          <WhyChooseUs />
-          <TestimonialsSection />
-          <EstimatorSection />
-          <Process />
-          <ContactForm />
-        </main>
-        <Footer />
-      </div>
+    <div className="relative min-h-screen bg-[#091124] overflow-x-hidden">
+      <TopBar />
+      <Navbar />
+      <main>
+        <Hero />
+        <Services />
+        <PortfolioShowcase isPreview={true} />
+        <WhyChooseUs />
+        <TestimonialsSection />
+        <EstimatorSection />
+        <Process />
+        <ContactForm />
+      </main>
+      <Footer />
     </div>
   );
 }

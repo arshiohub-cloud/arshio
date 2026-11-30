@@ -11,8 +11,10 @@ import {
   sendMessage,
 } from "@/lib/engagements.functions";
 import { ArrowLeft, Plus, CheckCircle2, Circle } from "lucide-react";
+import { requireAdminSession } from "@/lib/admin-auth-guard";
 
 export const Route = createFileRoute("/admin/engagements/$id")({
+  beforeLoad: () => requireAdminSession(),
   head: () => ({ meta: [{ title: "Project — Admin" }, { name: "robots", content: "noindex" }] }),
   component: AdminEngagementDetail,
 });

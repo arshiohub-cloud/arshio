@@ -8,9 +8,8 @@ import { EstimatorBannerCTA } from "@/components/site/EstimatorBannerCTA";
 import { ContactForm } from "@/components/site/ContactForm";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
 import { ArrowRight, Check, Sparkles, ShieldCheck, Layers, FileCode, Clock } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
-// Tech stack mappings for each service pillar to eliminate generic AI vibe
 const SERVICE_TECH_STACK: { [key: string]: string[] } = {
   "custom-software-erp-crm": ["Node.js", "Python", "PostgreSQL", "Docker", "AWS / Cloud", "REST / GraphQL APIs"],
   "web-development": ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Shopify", "Vercel"],
@@ -34,12 +33,12 @@ export const Route = createFileRoute("/services")({
 
 function ServicesPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const prefersReduced = useReducedMotion();
 
   const handleFilterSelect = (slug: string, e: React.MouseEvent<HTMLButtonElement>) => {
     setActiveCategory(slug);
-    // Smoothly scroll the clicked button into view horizontally without moving the window vertically
     e.currentTarget.scrollIntoView({
-      behavior: "smooth",
+      behavior: prefersReduced ? "auto" : "smooth",
       inline: "center",
       block: "nearest",
     });
@@ -50,234 +49,210 @@ function ServicesPage() {
   );
 
   return (
-    <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
-      {/* Universal Floating Ambient Mesh Gradient Aurora */}
-      <AmbientBackground />
+    <div className="relative min-h-screen bg-[#091124] overflow-x-hidden">
+      <TopBar />
+      <Navbar />
 
-      <div className="relative z-10">
-        <TopBar />
-        <Navbar />
-
-        <main>
-          {/* Page Hero */}
-          <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> Full-Spectrum Digital Capabilities
-              </div>
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Six Specialized Pillars Built to <br />
-                <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                  Accelerate Your Business.
-                </span>
-              </h1>
-              <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                From bespoke ERP & CRM platforms to pixel-perfect UI/UX, viral video reels, full-stack code, and ROI-driven marketing campaigns.
-              </p>
-
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link
-                  to="/pricing"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] shadow-lg shadow-[#27e2c4]/20 transition-all hover:scale-105"
-                >
-                  View Pricing & Tiers <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-[#131f37] hover:bg-[#1a2948] border border-slate-800 transition-all"
-                >
-                  Book Discovery Call
-                </Link>
-              </div>
+      <main>
+        {/* Dark Page Hero */}
+        <section className="section-dark relative py-20 md:py-24 border-b border-[#1E293B] overflow-hidden text-center">
+          <AmbientBackground />
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <div className="arshio-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+              <Sparkles className="w-3.5 h-3.5" /> Full-Spectrum Digital Capabilities
             </div>
-          </section>
+            <h1 className="text-4xl sm:text-6xl font-extrabold text-[#F8FAFC] leading-tight">
+              Six Specialized Pillars Built to <br />
+              <span className="text-[#2DD4BF]">Accelerate Your Business.</span>
+            </h1>
+            <p className="mt-5 text-[#CBD5E1] text-lg max-w-2xl mx-auto leading-relaxed">
+              From bespoke ERP & CRM platforms to pixel-perfect UI/UX, viral video reels, full-stack code, and ROI-driven marketing campaigns.
+            </p>
 
-          {/* Sticky Quick-Navigation Service Pills — Behaves Smoothly Like Homepage Filter */}
-          <div className="sticky top-20 z-40 bg-[#070d1e]/95 backdrop-blur-xl border-b border-white/5 py-3.5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-              <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-1 -mx-4 px-4 sm:mx-0 sm:px-0">
-                {/* All Services Filter Button */}
-                <button
-                  onClick={(e) => handleFilterSelect("all", e)}
-                  className={`relative px-4 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors duration-200 z-10 shrink-0 cursor-pointer ${
-                    activeCategory === "all"
-                      ? "text-slate-950 font-extrabold"
-                      : "text-slate-300 hover:text-white bg-[#0b132b] border border-slate-800 hover:border-[#27e2c4]/40"
-                  }`}
-                >
-                  {activeCategory === "all" && (
-                    <motion.div
-                      layoutId="activeServicePill"
-                      className="absolute inset-0 bg-[#27e2c4] rounded-full shadow-lg shadow-[#27e2c4]/25 -z-10"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  All Pillars ({SERVICES.length})
-                </button>
-
-                {SERVICES.map((s, idx) => {
-                  const isActive = activeCategory === s.slug;
-                  return (
-                    <button
-                      key={s.slug}
-                      onClick={(e) => handleFilterSelect(s.slug, e)}
-                      className={`relative px-4 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors duration-200 z-10 shrink-0 cursor-pointer ${
-                        isActive
-                          ? "text-slate-950 font-extrabold"
-                          : "text-slate-300 hover:text-white bg-[#0b132b] border border-slate-800 hover:border-[#27e2c4]/40"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.div
-                          layoutId="activeServicePill"
-                          className="absolute inset-0 bg-[#27e2c4] rounded-full shadow-lg shadow-[#27e2c4]/25 -z-10"
-                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        />
-                      )}
-                      0{idx + 1}. {s.title}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Link
+                to="/pricing"
+                className="arshio-btn-primary px-7 py-3.5 text-sm font-bold"
+              >
+                View Pricing & Tiers <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-[#F8FAFC] bg-[#111C38] hover:bg-[#111C38]/80 border border-[#1E293B] hover:border-[#2DD4BF]/40 transition-colors"
+              >
+                Book Discovery Call
+              </Link>
             </div>
           </div>
+        </section>
 
-          {/* Detailed Service Pillars Breakdown with Smooth Framer Motion Transition */}
-          <section className="py-16 sm:py-24 bg-transparent border-b border-white/5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <motion.div layout className="space-y-16 min-h-[500px]">
-                <AnimatePresence mode="popLayout">
-                  {filteredServices.map((s) => {
-                    const idx = SERVICES.findIndex((item) => item.slug === s.slug);
-                    const tools = SERVICE_TECH_STACK[s.slug] || [];
+        {/* Sticky Light Filter Bar */}
+        <div className="sticky top-20 z-40 bg-[#F8FAFC]/95 backdrop-blur-md border-b border-[#E2E8F0] py-3.5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+            <div className="flex items-center lg:flex-wrap lg:justify-center gap-2 overflow-x-auto scrollbar-none py-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+              <button
+                onClick={(e) => handleFilterSelect("all", e)}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
+                  activeCategory === "all"
+                    ? "bg-[#0D9488] text-white shadow-xs"
+                    : "text-[#475569] hover:text-[#0F172A] bg-white border border-[#E2E8F0] hover:border-[#0D9488]/40"
+                }`}
+              >
+                All Pillars ({SERVICES.length})
+              </button>
 
-                    return (
-                      <motion.div
-                        key={s.slug}
-                        layout
-                        initial={{ opacity: 0, scale: 0.98, y: 16 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.98, y: -16 }}
-                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        id={s.slug}
-                        className="bg-[#0b132b] rounded-3xl border border-slate-800/80 p-5 sm:p-8 lg:p-12 shadow-2xl relative overflow-hidden group hover:border-[#27e2c4]/40 transition-colors duration-300 scroll-mt-36"
-                      >
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                          <div className="lg:col-span-7 space-y-6">
-                            <div className="flex items-center gap-3">
-                              <span className="text-xs font-mono font-bold text-[#27e2c4] bg-[#27e2c4]/10 px-3 py-1 rounded-md border border-[#27e2c4]/30">
-                                Pillar 0{idx + 1}
-                              </span>
-                              <div className="flex flex-wrap gap-1.5">
-                                {s.tags.map((t) => (
-                                  <span key={t} className="text-[10px] uppercase font-bold text-slate-400 bg-[#131f37] px-2.5 py-1 rounded-md border border-slate-800">
-                                    {t}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
+              {SERVICES.map((s, idx) => {
+                const isActive = activeCategory === s.slug;
+                return (
+                  <button
+                    key={s.slug}
+                    onClick={(e) => handleFilterSelect(s.slug, e)}
+                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
+                      isActive
+                        ? "bg-[#0D9488] text-white shadow-xs"
+                        : "text-[#475569] hover:text-[#0F172A] bg-white border border-[#E2E8F0] hover:border-[#0D9488]/40"
+                    }`}
+                  >
+                    0{idx + 1}. {s.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
-                            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight group-hover:text-[#27e2c4] transition-colors">
-                              {s.title}
-                            </h2>
+        {/* Light Service Pillars Breakdown */}
+        <section className="section-light py-16 sm:py-24 border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <motion.div layout={!prefersReduced} className="space-y-12 min-h-[500px]">
+              <AnimatePresence mode="popLayout">
+                {filteredServices.map((s) => {
+                  const idx = SERVICES.findIndex((item) => item.slug === s.slug);
+                  const tools = SERVICE_TECH_STACK[s.slug] || [];
 
-                            <p className="text-slate-300 text-base leading-relaxed">
-                              {s.desc}
-                            </p>
-
-                            {/* Deliverables List */}
-                            <div className="space-y-3 pt-2">
-                              <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider">
-                                Key Deliverables & Capabilities:
-                              </div>
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {s.bullets.map((b) => (
-                                  <div key={b} className="flex items-start gap-2.5 text-sm text-slate-200">
-                                    <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
-                                      <Check className="w-3 h-3 text-[#27e2c4] stroke-[3]" />
-                                    </span>
-                                    <span>{b}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-
-                            {/* Professional Tools & Tech Stack Badges */}
-                            <div className="pt-4 border-t border-slate-800/80">
-                              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">
-                                Tools & Tech Stack Used:
-                              </div>
-                              <div className="flex flex-wrap gap-2">
-                                {tools.map((tool) => (
-                                  <span
-                                    key={tool}
-                                    className="text-xs font-semibold bg-[#131f37] text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700/80"
-                                  >
-                                    {tool}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-
-                            <div className="pt-4">
-                              <Link
-                                to="/contact"
-                                className="inline-flex items-center gap-2 text-sm font-extrabold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] px-6 py-3 rounded-xl shadow-lg shadow-[#27e2c4]/20 transition-all hover:scale-105"
-                              >
-                                Start {s.title} Project <ArrowRight className="w-4 h-4" />
-                              </Link>
+                  return (
+                    <motion.div
+                      key={s.slug}
+                      layout={!prefersReduced}
+                      initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReduced ? undefined : { opacity: 0, y: -12 }}
+                      transition={{ duration: 0.25 }}
+                      id={s.slug}
+                      className="arshio-card p-6 sm:p-8 lg:p-12 shadow-sm group scroll-mt-36"
+                    >
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div className="lg:col-span-7 space-y-6">
+                          <div className="flex items-center gap-3 flex-wrap">
+                            <span className="arshio-badge text-xs font-mono font-bold px-3 py-1 rounded-md">
+                              Pillar 0{idx + 1}
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {s.tags.map((t) => (
+                                <span
+                                  key={t}
+                                  className="text-[11px] uppercase font-semibold text-[#475569] bg-[#F1F5F9] px-2.5 py-1 rounded-md border border-[#E2E8F0]"
+                                >
+                                  {t}
+                                </span>
+                              ))}
                             </div>
                           </div>
 
-                          {/* Right Column: Deliverable Guarantees Card */}
-                          <div className="lg:col-span-5 flex justify-center">
-                            <div className="w-full bg-[#0b132b] rounded-2xl border border-slate-800 p-7 shadow-xl space-y-6 group-hover:border-[#27e2c4]/30 transition-all">
-                              <div className="flex items-center gap-4">
-                                <div className="w-14 h-14 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4] shrink-0 shadow-lg shadow-[#27e2c4]/10">
-                                  <s.Icon className="w-7 h-7" />
-                                </div>
-                                <div>
-                                  <div className="text-lg font-bold text-white">{s.title}</div>
-                                  <div className="text-xs font-semibold text-[#27e2c4]">Guaranteed Scope & SLA</div>
-                                </div>
-                              </div>
+                          <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] group-hover:text-[#0F766E] transition-colors">
+                            {s.title}
+                          </h2>
 
-                              <div className="space-y-3 pt-2 border-t border-slate-800/80">
-                                {[
-                                  { icon: ShieldCheck, title: "100% IP Ownership", detail: "Full copyright & source asset transfer" },
-                                  { icon: FileCode, title: "Clean Documentation", detail: "Comprehensive handoff & code docs" },
-                                  { icon: Clock, title: "1-3 Week Agile Sprints", detail: "Weekly staging demos & Slack updates" },
-                                  { icon: Layers, title: "2 Rounds of Revisions", detail: "Quality assurance guaranteed" },
-                                ].map((g, i) => (
-                                  <div key={i} className="flex items-start gap-3">
-                                    <g.icon className="w-4 h-4 text-[#27e2c4] shrink-0 mt-1" />
-                                    <div>
-                                      <div className="text-xs font-bold text-white">{g.title}</div>
-                                      <div className="text-[11px] text-slate-400">{g.detail}</div>
-                                    </div>
-                                  </div>
-                                ))}
+                          <p className="text-[#475569] text-base leading-relaxed">
+                            {s.desc}
+                          </p>
+
+                          <div className="space-y-3 pt-2">
+                            <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider">
+                              Key Deliverables & Capabilities:
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                              {s.bullets.map((b) => (
+                                <div key={b} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
+                                  <span className="mt-0.5 w-4 h-4 rounded-full bg-[#0D9488]/10 border border-[#0D9488]/30 flex items-center justify-center shrink-0 p-0.5">
+                                    <Check className="w-3 h-3 text-[#0F766E] stroke-[3]" />
+                                  </span>
+                                  <span>{b}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="pt-4 border-t border-[#E2E8F0]">
+                            <div className="text-xs font-bold text-[#475569] uppercase tracking-wider mb-2.5">
+                              Tools & Tech Stack Used:
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              {tools.map((tool) => (
+                                <span
+                                  key={tool}
+                                  className="text-xs font-semibold bg-[#F1F5F9] text-[#0F172A] px-3 py-1.5 rounded-lg border border-[#E2E8F0]"
+                                >
+                                  {tool}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="pt-4">
+                            <Link
+                              to="/contact"
+                              className="arshio-btn-primary px-6 py-3 text-sm font-bold"
+                            >
+                              Start {s.title} Project <ArrowRight className="w-4 h-4" />
+                            </Link>
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-5 flex justify-center">
+                          <div className="w-full bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-7 space-y-6">
+                            <div className="flex items-center gap-4">
+                              <div className="w-14 h-14 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] shrink-0">
+                                <s.Icon className="w-7 h-7" />
                               </div>
+                              <div>
+                                <div className="text-lg font-bold text-[#0F172A]">{s.title}</div>
+                                <div className="text-xs font-semibold text-[#0F766E]">Guaranteed Scope & SLA</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3 pt-4 border-t border-[#E2E8F0]">
+                              {[
+                                { icon: ShieldCheck, title: "100% IP Ownership", detail: "Full copyright & source asset transfer" },
+                                { icon: FileCode, title: "Clean Documentation", detail: "Comprehensive handoff & code docs" },
+                                { icon: Clock, title: "1-3 Week Agile Sprints", detail: "Weekly staging demos & Slack updates" },
+                                { icon: Layers, title: "2 Rounds of Revisions", detail: "Quality assurance guaranteed" },
+                              ].map((g, i) => (
+                                <div key={i} className="flex items-start gap-3">
+                                  <g.icon className="w-4 h-4 text-[#0F766E] shrink-0 mt-1" />
+                                  <div>
+                                    <div className="text-xs font-bold text-[#0F172A]">{g.title}</div>
+                                    <div className="text-xs text-[#475569]">{g.detail}</div>
+                                  </div>
+                                </div>
+                              ))}
                             </div>
                           </div>
                         </div>
-                      </motion.div>
-                    );
-                  })}
-                </AnimatePresence>
-              </motion.div>
-            </div>
-          </section>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        </section>
 
-          {/* Interactive Estimator Banner CTA */}
-          <EstimatorBannerCTA />
+        <EstimatorBannerCTA />
+        <ContactForm />
+      </main>
 
-          {/* Contact Form */}
-          <ContactForm />
-        </main>
-
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

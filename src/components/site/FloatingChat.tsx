@@ -52,7 +52,9 @@ function FloatingChatInner() {
         }, 1200);
         return () => clearTimeout(t);
       }
-    } catch {}
+    } catch {
+      /* ignore localStorage error */
+    }
   }, []);
 
   // Allow other components to open the chat via a custom event
