@@ -4,63 +4,63 @@ import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSiteSettings } from "@/lib/cms-store";
 
-// Curated flagship case studies for the cinematic hero showcase
+// Curated AI & Business Software capability previews for the interactive hero showcase
 const FEATURED_WORKS = [
   {
-    id: "omni-ecommerce-web",
-    tabLabel: "Omni E-Commerce",
-    client: "Omni Apparel Global",
-    discipline: "Headless E-Commerce & Web Platform",
-    title: "Sub-Second Global Luxury Storefront",
+    id: "whatsapp-messenger-ai",
+    tabLabel: "WhatsApp & FB AI",
+    client: "Customer Communication",
+    discipline: "WhatsApp & Messenger AI Assistant",
+    title: "Automated Customer Replies & Inquiry Handling",
     description:
-      "Engineered an ultra-fast Next.js 15 headless architecture with server-side rendering, instant cart slide-over, and multi-currency edge routing.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
-    metricValue: "+210%",
-    metricLabel: "Checkout Conversion Lift",
-    secondaryMetric: "0.58s Page Load",
-    techStack: ["Next.js 15", "React 19", "Tailwind CSS", "Shopify API"],
-  },
-  {
-    id: "fitpulse-fitness-app",
-    tabLabel: "FitPulse Mobile",
-    client: "FitPulse Health Tech",
-    discipline: "iOS & Android Mobile App",
-    title: "Live Workout Companion & Biometrics",
-    description:
-      "Crafted a cross-platform mobile suite featuring real-time Bluetooth heart rate telemetry, customizable training regimes, and 60fps gesture physics.",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=85",
-    metricValue: "85K+",
-    metricLabel: "App Store Downloads",
-    secondaryMetric: "4.9 ★ Rating",
-    techStack: ["React Native", "Swift", "Firebase", "BLE Sensors"],
-  },
-  {
-    id: "apex-enterprise-erp",
-    tabLabel: "Apex Cloud ERP",
-    client: "Apex Global Logistics",
-    discipline: "Custom Software & Cloud ERP",
-    title: "Multi-Warehouse Inventory & Dispatch Engine",
-    description:
-      "Replaced disjointed legacy systems with an automated cloud ERP synchronizing 4 regional hubs, barcode scanning, and instant P&L accounting.",
+      "Respond to customer questions automatically on WhatsApp and Messenger, share product and service details, and route conversations to your team when needed.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
-    metricValue: "-68%",
-    metricLabel: "Operational Lag Reduced",
-    secondaryMetric: "99.9% Inventory Accuracy",
-    techStack: ["Node.js", "PostgreSQL", "Docker", "REST Engine"],
+    metricValue: "24/7",
+    metricLabel: "Automated Replies",
+    secondaryMetric: "Human Handoff Ready",
+    techStack: ["WhatsApp", "Messenger", "Product FAQ", "Team Escalation"],
   },
   {
-    id: "hyper-glow-viral-reels",
-    tabLabel: "HyperGlow Motion",
-    client: "HyperGlow Beverage Co.",
-    discipline: "3D Motion & Social Campaign",
-    title: "Scroll-Stopping Viral Social Reels",
+    id: "lead-appointment-ai",
+    tabLabel: "Lead & Booking AI",
+    client: "Lead & Scheduling",
+    discipline: "AI Lead & Appointment Assistant",
+    title: "Capture Inquiries & Qualify Prospects Automatically",
     description:
-      "Storyboarded, modeled, and directed 12 high-energy 3D product motion commercials engineered specifically for Gen-Z TikTok and Reels funnels.",
-    image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1400&q=85",
-    metricValue: "4.2M+",
-    metricLabel: "Organic Video Views",
-    secondaryMetric: "4.5x Campaign ROAS",
-    techStack: ["After Effects", "Cinema 4D", "Sound Design", "4K HDR"],
+      "Qualify incoming inquiries, organize key lead information, and assist customers with appointment requests without manual back-and-forth.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
+    metricValue: "AI",
+    metricLabel: "Lead Qualification",
+    secondaryMetric: "Appointment Assistance",
+    techStack: ["Lead Capture", "Qualification", "Booking Requests", "Organized Leads"],
+  },
+  {
+    id: "workflow-automation",
+    tabLabel: "Workflow AI",
+    client: "Operations Automation",
+    discipline: "Workflow Automation",
+    title: "Reduce Repetitive Tasks Across Daily Operations",
+    description:
+      "Streamline everyday business processes with practical workflow automation tailored to how your team receives inquiries and manages tasks.",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85",
+    metricValue: "Custom",
+    metricLabel: "Process Workflows",
+    secondaryMetric: "Less Manual Work",
+    techStack: ["Process Routing", "Task Automation", "Notifications", "Custom Flows"],
+  },
+  {
+    id: "business-software-suite",
+    tabLabel: "Business Software",
+    client: "4 Independent Platforms",
+    discipline: "Purpose-Built Business Systems",
+    title: "E-commerce + POS, Parlour, Real Estate & Manufacturing ERP",
+    description:
+      "Dedicated software platforms built to simplify daily operations across retail, salons, property development, and manufacturing.",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85",
+    metricValue: "4",
+    metricLabel: "Software Products",
+    secondaryMetric: "Independent Systems",
+    techStack: ["E-commerce + POS", "Parlour / Salon", "Real Estate ERP", "Manufacturing ERP"],
   },
 ];
 
@@ -173,21 +173,21 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto"
         >
-          <Link
-            to={(hero.primaryBtnLink as any) || "/contact"}
+          <a
+            href={hero.primaryBtnLink || "#ai-automation"}
             className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-sm sm:text-base font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#20dcb8] px-8 py-4 rounded-full shadow-[0_0_30px_rgba(39,226,196,0.3)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] overflow-hidden"
           >
             <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-[300%] transition-transform duration-700 pointer-events-none" />
-            <span className="relative z-10">{hero.primaryBtnText || "Start Your Project"}</span>
+            <span className="relative z-10">{hero.primaryBtnText || "Explore AI Solutions"}</span>
             <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          </a>
 
-          <Link
-            to={(hero.secondaryBtnLink as any) || "/portfolio"}
+          <a
+            href={hero.secondaryBtnLink || "#business-software"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-white/90 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#27e2c4]/40 backdrop-blur-xl px-7 py-4 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span>{hero.secondaryBtnText || "Explore Case Studies"}</span>
-          </Link>
+            <span>{hero.secondaryBtnText || "Explore Business Software"}</span>
+          </a>
         </motion.div>
 
         {/* 5. CINEMATIC FLAGSHIP WORK SHOWCASE — Top Agency Style (Clay & MetaLab Inspired) */}
@@ -222,7 +222,7 @@ export function Hero() {
                 <span className="h-3 w-3 rounded-full bg-amber-500/70 inline-block" />
                 <span className="h-3 w-3 rounded-full bg-emerald-500/70 inline-block" />
                 <span className="ml-2 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 hidden sm:inline">
-                  Featured Case Studies
+                  AI &amp; Software Capabilities
                 </span>
               </div>
 

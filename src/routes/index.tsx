@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TopBar } from "@/components/site/TopBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
+import { AIAutomationSection } from "@/components/site/AIAutomationSection";
+import { BusinessSoftwareSection } from "@/components/site/BusinessSoftwareSection";
 import { Services } from "@/components/site/Services";
 import { PortfolioShowcase } from "@/components/site/PortfolioShowcase";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
@@ -15,10 +17,10 @@ import { AmbientBackground } from "@/components/site/AmbientBackground";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Arshio Digital Agency — UI/UX, Video Editing, Custom ERP/Software & Web Apps" },
-      { name: "description", content: "Full-service digital agency specializing in UI/UX Design, Motion Video Reels, Custom Software, ERP/CRM, Web & Mobile Apps, and Performance Marketing." },
-      { property: "og:title", content: "Arshio Digital Agency — All-in-One Creative & Tech Agency" },
-      { property: "og:description", content: "UI/UX, Custom ERP/CRM, Video Editing, Web & Mobile App Development, Digital Marketing." },
+      { title: "Arshio | AI Automation & Business Software" },
+      { name: "description", content: "Arshio helps growing businesses automate customer communication, capture leads, and streamline operations with practical AI automation and business software." },
+      { property: "og:title", content: "Arshio | AI Automation & Business Software" },
+      { property: "og:description", content: "Arshio helps growing businesses automate customer communication, capture leads, and streamline operations with practical AI automation and business software." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -38,6 +40,8 @@ function Index() {
         <Navbar />
         <main>
           <Hero />
+          <AIAutomationSection />
+          <BusinessSoftwareSection />
           <Services />
           <PortfolioShowcase isPreview={true} />
           <WhyChooseUs />

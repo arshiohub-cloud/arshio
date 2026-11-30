@@ -1,5 +1,17 @@
 import { useState, useEffect } from "react";
 
+export type BusinessProductItem = {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  features: string[];
+  image: string;
+  demo_url: string;
+  live_url: string;
+  detailsRoute: string;
+};
+
 export type SiteSettings = {
   companyName: string;
   phone: string;
@@ -62,6 +74,7 @@ export type SiteSettings = {
     titleAccent: string;
     subtitle: string;
   };
+  businessProducts: BusinessProductItem[];
 };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -87,25 +100,25 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     linkUrl: "/contact",
   },
   hero: {
-    badge: "NEXT-GEN TECH & CREATIVE STUDIO",
-    title: "One Dedicated Studio for All Your",
-    titleAccent: "Tech & Marketing Needs.",
+    badge: "AI AUTOMATION & BUSINESS TECHNOLOGY",
+    title: "AI Automation & Business Software",
+    titleAccent: "That Helps Your Business Grow.",
     subtitle:
-      "Transforming ideas into high-performing web platforms, intuitive user interfaces, and scalable marketing funnels. Fast sprints, senior execution, guaranteed momentum.",
-    primaryBtnText: "Start Your Project",
-    primaryBtnLink: "/contact",
-    secondaryBtnText: "Explore Case Studies",
-    secondaryBtnLink: "/portfolio",
+      "We help growing businesses automate customer conversations, capture more leads, and streamline daily operations with practical AI solutions and powerful business software.",
+    primaryBtnText: "Explore AI Solutions",
+    primaryBtnLink: "#ai-automation",
+    secondaryBtnText: "Explore Business Software",
+    secondaryBtnLink: "#business-software",
     mockupUrl: "app.arshio.dev/operations-dashboard",
     mockupStatus: "Live Engine: 99.98%",
     mockupLatency: "0.58s Global Average",
   },
   servicesSection: {
-    badge: "OUR CORE CAPABILITIES",
-    title: "High-Impact Digital Disciplines,",
-    titleAccent: "Built to Scale.",
+    badge: "DIGITAL GROWTH SERVICES",
+    title: "Grow Smarter with",
+    titleAccent: "Data-Driven Digital Growth.",
     subtitle:
-      "From enterprise cloud ERP to high-converting mobile apps and viral motion reels. Every discipline under one roof.",
+      "Supporting growth capabilities—Search Engine Optimization, Paid Advertising, Lead Generation, and Digital Marketing Strategy—built to feed your AI and software systems.",
   },
   whyChooseUsSection: {
     badge: "BUILT FOR DISCERNING FOUNDERS",
@@ -128,9 +141,55 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     titleAccent: "With Zero Hidden Fees.",
     subtitle: "Transparent milestone pricing with fixed deliverables and 100% IP ownership.",
   },
+  businessProducts: [
+    {
+      id: "ecommerce-pos",
+      name: "E-commerce + POS",
+      tagline: "Retail & Online Commerce",
+      description: "Manage online selling and point-of-sale operations.",
+      features: ["Unified Online & In-Store Catalog", "POS Billing & Receipts", "Inventory & Order Tracking"],
+      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80",
+      demo_url: "",
+      live_url: "",
+      detailsRoute: "/services",
+    },
+    {
+      id: "parlour-management",
+      name: "Parlour / Salon Management",
+      tagline: "Salons, Spas & Beauty",
+      description: "Manage appointments, customers, and salon operations.",
+      features: ["Appointment & Staff Scheduling", "Customer Profiles & History", "Service Billing & Packages"],
+      image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80",
+      demo_url: "",
+      live_url: "",
+      detailsRoute: "/services",
+    },
+    {
+      id: "real-estate-erp",
+      name: "Real Estate ERP",
+      tagline: "Property & Developers",
+      description: "Organize real estate business operations and management.",
+      features: ["Project & Unit Inventory", "Client Bookings & Installments", "Payment & Ledger Tracking"],
+      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80",
+      demo_url: "",
+      live_url: "",
+      detailsRoute: "/services",
+    },
+    {
+      id: "manufacturing-erp",
+      name: "Manufacturing ERP",
+      tagline: "Production & Operations",
+      description: "Support manufacturing workflows and operational management.",
+      features: ["Raw Materials & BOM Control", "Production Batch Tracking", "Supplier & Operations Ledger"],
+      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
+      demo_url: "",
+      live_url: "",
+      detailsRoute: "/services",
+    },
+  ],
 };
 
-const STORAGE_KEY = "arshio_site_cms_settings_v3";
+const STORAGE_KEY = "arshio_site_cms_settings_v4";
 
 // In-memory cache + listeners for multi-component reactivity
 let currentSettings: SiteSettings = { ...DEFAULT_SITE_SETTINGS };
@@ -151,6 +210,9 @@ function initSettings() {
         aboutPage: { ...DEFAULT_SITE_SETTINGS.aboutPage, ...(parsed.aboutPage || {}) },
         pricingSection: { ...DEFAULT_SITE_SETTINGS.pricingSection, ...(parsed.pricingSection || {}) },
         stats: { ...DEFAULT_SITE_SETTINGS.stats, ...(parsed.stats || {}) },
+        businessProducts: Array.isArray(parsed.businessProducts)
+          ? parsed.businessProducts
+          : DEFAULT_SITE_SETTINGS.businessProducts,
       };
     }
   } catch (e) {
