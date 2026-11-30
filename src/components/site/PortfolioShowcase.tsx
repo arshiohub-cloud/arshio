@@ -48,7 +48,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
     <section
       ref={sectionRef}
       id="portfolio"
-      className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0] relative overflow-hidden"
+      className="section-light-alt py-20 sm:py-24 border-b border-white/10 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
@@ -57,11 +57,11 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
             <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
               <Sparkles className="w-3.5 h-3.5" /> Proven Case Studies & Deliverables
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A] leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC] leading-tight">
               Real Work.{" "}
-              <span className="text-[#0F766E]">Measurable Results.</span>
+              <span className="text-[#27e2c4]">Measurable Results.</span>
             </h2>
-            <p className="mt-3 text-[#475569] text-base leading-relaxed">
+            <p className="mt-3 text-[#CBD5E1] text-base leading-relaxed">
               Explore how we engineer custom ERP software, high-converting Next.js web applications, mobile apps, viral video reels, and ROI-driven marketing campaigns.
             </p>
           </div>
@@ -90,8 +90,8 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                   onClick={(e) => handleCategorySelect(cat, e)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors duration-150 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
                     isActive
-                      ? "bg-[#0D9488] text-white shadow-xs"
-                      : "text-[#475569] hover:text-[#0F172A] bg-white border border-[#E2E8F0] hover:border-[#0D9488]/40"
+                      ? "bg-[#27e2c4] text-[#070d1e] shadow-xs"
+                      : "text-[#CBD5E1] hover:text-[#F8FAFC] bg-[#0b132b]/85 border border-white/10 hover:border-[#27e2c4]/40"
                   }`}
                 >
                   {cat}
@@ -121,16 +121,16 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                   className="arshio-card group overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between"
                 >
                   {/* Window Header */}
-                  <div className="flex items-center justify-between px-4 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] select-none">
+                  <div className="flex items-center justify-between px-4 py-2.5 bg-[#070d1e] border-b border-white/10 select-none">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] inline-block" />
                       <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] inline-block" />
                       <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] inline-block" />
                     </div>
-                    <span className="text-[11px] font-mono text-[#475569] truncate max-w-[220px]">
+                    <span className="text-[11px] font-mono text-[#CBD5E1] truncate max-w-[220px]">
                       {item.id}.arshio.dev
                     </span>
-                    <span className="text-[10px] font-mono font-semibold text-[#0F766E] bg-[#0D9488]/10 px-2 py-0.5 rounded border border-[#0D9488]/25">
+                    <span className="text-[10px] font-mono font-semibold text-[#27e2c4] bg-[#27e2c4]/10 px-2 py-0.5 rounded border border-[#27e2c4]/25">
                       Production
                     </span>
                   </div>
@@ -146,7 +146,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                           loading="lazy"
                         />
                         <div
-                          className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-[#0D9488] shadow-md"
+                          className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-[#27e2c4] shadow-md"
                           style={{ width: `${sliderVal}%` }}
                         >
                           <img
@@ -174,7 +174,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                           aria-label="Before and after comparison slider"
                         />
                         <div
-                          className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 w-8 h-8 rounded-full bg-[#0D9488] text-white font-bold flex items-center justify-center shadow-md -ml-4"
+                          className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 w-8 h-8 rounded-full bg-[#27e2c4] text-[#070d1e] font-bold flex items-center justify-center shadow-md -ml-4"
                           style={{ left: `${sliderVal}%` }}
                         >
                           ↔
@@ -196,7 +196,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                             className="absolute inset-0 flex items-center justify-center cursor-pointer"
                             aria-label={`Play showcase video for ${item.title}`}
                           >
-                            <div className="w-14 h-14 rounded-full bg-[#0D9488] text-white flex items-center justify-center shadow-lg hover:bg-[#0F766E] transition-colors">
+                            <div className="w-14 h-14 rounded-full bg-[#27e2c4] text-[#070d1e] flex items-center justify-center shadow-lg hover:bg-[#1fd6b9] transition-colors">
                               <Play className="w-6 h-6 fill-white ml-0.5" />
                             </div>
                           </button>
@@ -214,31 +214,31 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                   {/* Content */}
                   <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                     <div>
-                      <div className="text-xs font-mono font-semibold text-[#475569] uppercase tracking-wider mb-2">
-                        Client: <span className="text-[#0F172A]">{item.client}</span>
+                      <div className="text-xs font-mono font-semibold text-[#CBD5E1] uppercase tracking-wider mb-2">
+                        Client: <span className="text-[#F8FAFC]">{item.client}</span>
                       </div>
-                      <h3 className="text-lg sm:text-2xl font-bold text-[#0F172A] group-hover:text-[#0F766E] transition-colors leading-snug">
+                      <h3 className="text-lg sm:text-2xl font-bold text-[#F8FAFC] group-hover:text-[#27e2c4] transition-colors leading-snug">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                      <p className="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="pt-5 border-t border-[#E2E8F0] space-y-4">
+                    <div className="pt-5 border-t border-white/10 space-y-4">
                       <div className="flex items-center justify-between flex-wrap gap-4">
                         <div className="flex items-center gap-5">
                           {item.metrics.map((m, idx) => (
                             <div key={idx} className="flex flex-col">
-                              <span className="text-[11px] text-[#475569] font-medium">{m.label}</span>
-                              <span className="text-lg font-extrabold text-[#0F766E]">{m.value}</span>
+                              <span className="text-[11px] text-[#CBD5E1] font-medium">{m.label}</span>
+                              <span className="text-lg font-extrabold text-[#27e2c4]">{m.value}</span>
                             </div>
                           ))}
                         </div>
 
                         <button
                           onClick={() => setActiveCaseStudy(item)}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D9488] hover:text-[#0F766E] hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#27e2c4] hover:text-[#27e2c4] hover:underline cursor-pointer"
                         >
                           View Case Study <ArrowRight className="w-3.5 h-3.5" />
                         </button>
@@ -248,7 +248,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                         {item.tags.map((t) => (
                           <span
                             key={t}
-                            className="text-[11px] font-mono bg-[#F1F5F9] text-[#475569] px-2.5 py-1 rounded-md border border-[#E2E8F0]"
+                            className="text-[11px] font-mono bg-[#0b132b] text-[#CBD5E1] px-2.5 py-1 rounded-md border border-white/10"
                           >
                             {t}
                           </span>
@@ -282,10 +282,10 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
           aria-label={activeCaseStudy.title}
           className="fixed inset-0 z-50 bg-[#091124]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
         >
-          <div className="relative w-full max-w-3xl bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden my-auto p-6 sm:p-10 space-y-6 max-h-[90vh] overflow-y-auto text-[#0F172A]">
+          <div className="relative w-full max-w-3xl bg-[#0b132b]/85 rounded-2xl border border-white/10 shadow-2xl overflow-hidden my-auto p-6 sm:p-10 space-y-6 max-h-[90vh] overflow-y-auto text-[#F8FAFC]">
             <button
               onClick={() => setActiveCaseStudy(null)}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 text-[#475569] hover:text-[#0F172A] bg-[#F1F5F9] p-2.5 rounded-full border border-[#E2E8F0] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 text-[#CBD5E1] hover:text-[#F8FAFC] bg-[#0b132b] p-2.5 rounded-full border border-white/10 transition-colors cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -295,47 +295,47 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
               <span className="arshio-badge text-xs font-mono font-bold px-3 py-1 rounded-md inline-block">
                 {activeCaseStudy.category}
               </span>
-              <h3 className="text-xl sm:text-3xl font-bold text-[#0F172A] leading-tight">
+              <h3 className="text-xl sm:text-3xl font-bold text-[#F8FAFC] leading-tight">
                 {activeCaseStudy.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#475569]">Client: {activeCaseStudy.client}</p>
+              <p className="text-xs sm:text-sm text-[#CBD5E1]">Client: {activeCaseStudy.client}</p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 p-4 rounded-xl bg-[#070d1e] border border-white/10">
               {activeCaseStudy.metrics.map((m, idx) => (
                 <div key={idx} className="flex flex-col">
-                  <span className="text-xs text-[#475569]">{m.label}</span>
-                  <span className="text-lg sm:text-xl font-extrabold text-[#0F766E]">{m.value}</span>
+                  <span className="text-xs text-[#CBD5E1]">{m.label}</span>
+                  <span className="text-lg sm:text-xl font-extrabold text-[#27e2c4]">{m.value}</span>
                 </div>
               ))}
               <div className="flex flex-col col-span-2 sm:col-span-1">
-                <span className="text-xs text-[#475569]">Tech Stack</span>
-                <span className="text-xs font-mono text-[#0F172A] mt-1 truncate">{activeCaseStudy.tags.join(", ")}</span>
+                <span className="text-xs text-[#CBD5E1]">Tech Stack</span>
+                <span className="text-xs font-mono text-[#F8FAFC] mt-1 truncate">{activeCaseStudy.tags.join(", ")}</span>
               </div>
             </div>
 
             {activeCaseStudy.fullChallenge && (
               <div className="space-y-2">
-                <h4 className="text-xs sm:text-sm font-bold text-[#0F766E] uppercase tracking-wider flex items-center gap-2">
+                <h4 className="text-xs sm:text-sm font-bold text-[#27e2c4] uppercase tracking-wider flex items-center gap-2">
                   <Layers className="w-4 h-4" /> The Challenge:
                 </h4>
-                <p className="text-[#475569] text-sm leading-relaxed">{activeCaseStudy.fullChallenge}</p>
+                <p className="text-[#CBD5E1] text-sm leading-relaxed">{activeCaseStudy.fullChallenge}</p>
               </div>
             )}
 
             {activeCaseStudy.fullSolution && (
               <div className="space-y-2">
-                <h4 className="text-xs sm:text-sm font-bold text-[#0F766E] uppercase tracking-wider flex items-center gap-2">
+                <h4 className="text-xs sm:text-sm font-bold text-[#27e2c4] uppercase tracking-wider flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" /> Our Solution & Engineering:
                 </h4>
-                <p className="text-[#475569] text-sm leading-relaxed">{activeCaseStudy.fullSolution}</p>
+                <p className="text-[#CBD5E1] text-sm leading-relaxed">{activeCaseStudy.fullSolution}</p>
               </div>
             )}
 
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#E2E8F0]">
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10">
               <button
                 onClick={() => setActiveCaseStudy(null)}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-lg text-xs font-semibold text-[#475569] hover:text-[#0F172A] bg-[#F1F5F9] border border-[#E2E8F0] cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-lg text-xs font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] bg-[#0b132b] border border-white/10 cursor-pointer"
               >
                 Close
               </button>

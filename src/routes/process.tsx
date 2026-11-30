@@ -151,7 +151,7 @@ function ProcessPage() {
         </section>
 
         {/* Light Process Timeline */}
-        <section className="section-light py-20 sm:py-24 border-b border-[#E2E8F0]">
+        <section className="section-light py-20 sm:py-24 border-b border-white/10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             {PROCESS_STEPS.map((s) => {
               const Icon = s.icon;
@@ -167,35 +167,35 @@ function ProcessPage() {
                         <span className="arshio-badge text-2xl font-extrabold font-mono px-4 py-1.5 rounded-xl">
                           {s.step}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#475569] bg-[#F1F5F9] px-3 py-1.5 rounded-full border border-[#E2E8F0]">
-                          <Clock className="w-3.5 h-3.5 text-[#0F766E]" /> {s.timeline}
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#CBD5E1] bg-[#0b132b] px-3 py-1.5 rounded-full border border-white/10">
+                          <Clock className="w-3.5 h-3.5 text-[#27e2c4]" /> {s.timeline}
                         </span>
                       </div>
 
-                      <div className="w-14 h-14 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+                      <div className="w-14 h-14 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4]">
                         <Icon className="w-7 h-7" />
                       </div>
 
-                      <h3 className="text-2xl font-bold text-[#0F172A] leading-snug group-hover:text-[#0F766E] transition-colors">
+                      <h3 className="text-2xl font-bold text-[#F8FAFC] leading-snug group-hover:text-[#27e2c4] transition-colors">
                         {s.title}
                       </h3>
-                      <p className="text-xs font-semibold text-[#0F766E] uppercase tracking-wider">
+                      <p className="text-xs font-semibold text-[#27e2c4] uppercase tracking-wider">
                         {s.subtitle}
                       </p>
                     </div>
 
                     <div className="lg:col-span-8 space-y-6">
-                      <p className="text-[#475569] text-base leading-relaxed">
+                      <p className="text-[#CBD5E1] text-base leading-relaxed">
                         {s.desc}
                       </p>
 
-                      <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
-                        <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider flex items-center gap-2">
+                      <div className="pt-4 border-t border-white/10 space-y-3">
+                        <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider flex items-center gap-2">
                           <FileCheck className="w-4 h-4" /> Guaranteed Deliverables You Receive:
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {s.deliverables.map((item) => (
-                            <div key={item} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
+                            <div key={item} className="flex items-start gap-2.5 text-sm text-[#F8FAFC]">
                               <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                               <span>{item}</span>
                             </div>
@@ -233,16 +233,16 @@ function ProcessPage() {
         </section>
 
         {/* Light FAQ Section */}
-        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+        <section className="section-light-alt py-20 sm:py-24 border-b border-white/10">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="text-center space-y-3">
               <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
                 <HelpCircle className="w-3.5 h-3.5" /> Frequently Asked Questions
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                 Got Questions About How We Work?
               </h2>
-              <p className="text-[#475569] text-sm">
+              <p className="text-[#CBD5E1] text-sm">
                 Transparent answers about code ownership, timelines, and post-launch support.
               </p>
             </div>
@@ -252,12 +252,12 @@ function ProcessPage() {
                 <AccordionItem
                   key={idx}
                   value={`faq-${idx}`}
-                  className="bg-white border border-[#E2E8F0] rounded-2xl px-6 py-2 shadow-xs"
+                  className="bg-[#0b132b]/85 border border-white/10 rounded-2xl px-6 py-2 shadow-xs"
                 >
-                  <AccordionTrigger className="text-base font-bold text-[#0F172A] hover:text-[#0F766E] py-4 text-left">
+                  <AccordionTrigger className="text-base font-bold text-[#F8FAFC] hover:text-[#27e2c4] py-4 text-left">
                     {faq.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-[#475569] text-sm leading-relaxed pb-4">
+                  <AccordionContent className="text-[#CBD5E1] text-sm leading-relaxed pb-4">
                     {faq.a}
                   </AccordionContent>
                 </AccordionItem>

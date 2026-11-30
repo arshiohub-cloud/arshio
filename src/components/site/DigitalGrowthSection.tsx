@@ -28,7 +28,7 @@ export function DigitalGrowthSection() {
   return (
     <section
       id="digital-growth"
-      className="section-light relative py-20 sm:py-24 border-b border-[#E2E8F0] overflow-hidden"
+      className="relative py-20 sm:py-24 border-b border-white/10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -36,18 +36,18 @@ export function DigitalGrowthSection() {
             <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
               <TrendingUp className="w-3.5 h-3.5" /> Supporting Growth Services
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A] leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC] leading-tight">
               Digital Growth That{" "}
-              <span className="text-[#0F766E]">Feeds Your AI Pipeline.</span>
+              <span className="text-gradient">Feeds Your AI Pipeline.</span>
             </h2>
-            <p className="mt-3 text-[#475569] text-base leading-relaxed">
+            <p className="mt-3 text-[#CBD5E1] text-base leading-relaxed">
               Need consistent traffic alongside your AI automation and software? We support your growth with focused marketing and conversion optimization.
             </p>
           </div>
 
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#0D9488] hover:text-[#0F766E] shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#27e2c4] hover:text-[#38bdf8] transition-colors shrink-0"
           >
             View All Services <ArrowRight className="w-4 h-4" />
           </Link>
@@ -59,14 +59,14 @@ export function DigitalGrowthSection() {
             return (
               <div
                 key={item.title}
-                className="arshio-card p-6 shadow-xs hover:shadow-md flex flex-col justify-between"
+                className="glass-card p-6 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4] mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-[#0F172A] mb-2">{item.title}</h3>
-                  <p className="text-sm text-[#475569] leading-relaxed">{item.desc}</p>
+                  <h3 className="text-lg font-bold text-[#F8FAFC] group-hover:text-[#27e2c4] transition-colors mb-2">{item.title}</h3>
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             );

@@ -10,20 +10,20 @@ export function Services() {
   return (
     <section
       id="services"
-      className="section-light relative py-20 sm:py-24 border-b border-[#E2E8F0] overflow-hidden"
+      className="section-light relative py-20 sm:py-24 border-b border-white/10 overflow-hidden"
     >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
         <header className="max-w-3xl mb-12 sm:mb-16">
           <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
             <Sparkles className="w-3.5 h-3.5" /> {sec.badge || "Six Specialized Capabilities"}
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A] leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC] leading-tight">
             {sec.title || "High-Impact Engineering & Creative Services"}{" "}
-            <span className="text-[#0F766E]">
+            <span className="text-[#27e2c4]">
               {sec.titleAccent || "Under One Roof."}
             </span>
           </h2>
-          <p className="mt-4 text-[#475569] text-base leading-relaxed max-w-2xl">
+          <p className="mt-4 text-[#CBD5E1] text-base leading-relaxed max-w-2xl">
             {sec.subtitle ||
               "From initial system architecture and Figma prototypes to scalable cloud deployment and algorithm-optimized video reels."}
           </p>
@@ -68,32 +68,32 @@ function BentoServiceCard({
         <div>
           {/* Header Row */}
           <div className="flex items-start justify-between gap-4 mb-6">
-            <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+            <div className="w-12 h-12 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4]">
               <Icon size={24} />
             </div>
 
             <div className="flex items-center gap-2">
               {isLargeERP && (
-                <span className="hidden sm:inline-block text-[11px] font-mono font-semibold uppercase tracking-wider text-[#0F766E] bg-[#0D9488]/10 border border-[#0D9488]/25 px-2.5 py-0.5 rounded-full">
+                <span className="hidden sm:inline-block text-[11px] font-mono font-semibold uppercase tracking-wider text-[#27e2c4] bg-[#27e2c4]/10 border border-[#27e2c4]/25 px-2.5 py-0.5 rounded-full">
                   Flagship Enterprise Architecture
                 </span>
               )}
               {isWideMarketing && (
-                <span className="hidden sm:inline-block text-[11px] font-mono font-semibold uppercase tracking-wider text-[#0F766E] bg-[#0D9488]/10 border border-[#0D9488]/25 px-2.5 py-0.5 rounded-full">
+                <span className="hidden sm:inline-block text-[11px] font-mono font-semibold uppercase tracking-wider text-[#27e2c4] bg-[#27e2c4]/10 border border-[#27e2c4]/25 px-2.5 py-0.5 rounded-full">
                   Full-Funnel Growth
                 </span>
               )}
-              <span className="tabular-nums text-xs font-mono font-bold tracking-widest text-[#0F766E]">
+              <span className="tabular-nums text-xs font-mono font-bold tracking-widest text-[#27e2c4]">
                 {num} / 06
               </span>
             </div>
           </div>
 
           {/* Title & Description */}
-          <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] group-hover:text-[#0F766E] transition-colors">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#F8FAFC] group-hover:text-[#27e2c4] transition-colors">
             {title}
           </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{desc}</p>
+          <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">{desc}</p>
 
           {/* Deliverables List */}
           <ul
@@ -104,9 +104,9 @@ function BentoServiceCard({
             }`}
           >
             {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F172A]">
-                <span className="mt-0.5 flex items-center justify-center rounded-full bg-[#0D9488]/10 border border-[#0D9488]/30 p-0.5 shrink-0">
-                  <Check size={11} className="text-[#0F766E]" strokeWidth={3} />
+              <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F8FAFC]">
+                <span className="mt-0.5 flex items-center justify-center rounded-full bg-[#27e2c4]/10 border border-[#27e2c4]/30 p-0.5 shrink-0">
+                  <Check size={11} className="text-[#27e2c4]" strokeWidth={3} />
                 </span>
                 <span>{b}</span>
               </li>
@@ -115,18 +115,18 @@ function BentoServiceCard({
         </div>
 
         {/* Footer Tags & Link */}
-        <div className="mt-8 pt-5 border-t border-[#E2E8F0] flex items-center justify-between gap-3 flex-wrap">
+        <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex flex-wrap gap-1.5">
             {tags.map((t) => (
               <span
                 key={t}
-                className="text-[11px] font-mono font-medium uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]"
+                className="text-[11px] font-mono font-medium uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#0b132b] text-[#CBD5E1] border border-white/10"
               >
                 {t}
               </span>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0D9488] group-hover:text-[#0F766E] group-hover:translate-x-1 transition-all ml-auto">
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#27e2c4] group-hover:text-[#27e2c4] group-hover:translate-x-1 transition-all ml-auto">
             Explore Capabilities <ArrowRight size={14} />
           </span>
         </div>

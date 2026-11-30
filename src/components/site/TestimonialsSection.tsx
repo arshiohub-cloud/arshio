@@ -129,21 +129,21 @@ export function TestimonialsSection() {
   const marqueeList = [...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
-    <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0] relative overflow-hidden">
+    <section className="section-light-alt py-20 sm:py-24 border-b border-white/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 mb-14 text-center">
         <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
           <ShieldCheck className="w-3.5 h-3.5" /> Client Proof & Verified Outcomes
         </div>
-        <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
-          Trusted by Growth Brands <span className="text-[#0F766E]">Worldwide.</span>
+        <h2 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC]">
+          Trusted by Growth Brands <span className="text-[#27e2c4]">Worldwide.</span>
         </h2>
-        <p className="mt-4 text-[#475569] text-base sm:text-lg max-w-2xl mx-auto">
+        <p className="mt-4 text-[#CBD5E1] text-base sm:text-lg max-w-2xl mx-auto">
           Over 50+ high-growth startups and established brands rely on Arshio for senior digital execution, high-retention products, and proven business ROI.
         </p>
 
         {/* Ratings Banner */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
-          <span className="flex items-center gap-1.5 text-[#0F172A] bg-white px-3.5 py-1.5 rounded-full border border-[#E2E8F0] shadow-xs">
+          <span className="flex items-center gap-1.5 text-[#F8FAFC] bg-[#0b132b]/85 px-3.5 py-1.5 rounded-full border border-white/10 shadow-xs">
             <Star className="w-3.5 h-3.5 fill-[#D97706] text-[#D97706]" /> 4.9 / 5.0 Average Client Score
           </span>
           <span className="arshio-badge px-3.5 py-1.5 rounded-full flex items-center gap-1.5 font-semibold">
@@ -168,40 +168,40 @@ export function TestimonialsSection() {
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <div className="flex items-center gap-1">
                     {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-[#0D9488] text-[#0D9488]" />
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#0D9488] text-[#27e2c4]" />
                     ))}
                   </div>
-                  <span className="text-[11px] font-bold font-mono text-[#0F766E] bg-[#0D9488]/10 px-2.5 py-0.5 rounded-full border border-[#0D9488]/25">
+                  <span className="text-[11px] font-bold font-mono text-[#27e2c4] bg-[#27e2c4]/10 px-2.5 py-0.5 rounded-full border border-[#27e2c4]/25">
                     {t.service}
                   </span>
                 </div>
 
                 {/* Quote */}
-                <p className="text-[#475569] text-sm leading-relaxed mb-5">
+                <p className="text-[#CBD5E1] text-sm leading-relaxed mb-5">
                   &ldquo;{t.content}&rdquo;
                 </p>
 
                 {/* Metric Pill */}
-                <div className="bg-[#F8FAFC] rounded-xl px-3 py-2 border border-[#E2E8F0] mb-5 flex items-center gap-2">
+                <div className="bg-[#070d1e] rounded-xl px-3 py-2 border border-white/10 mb-5 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
-                  <span className="text-xs font-bold text-[#0F172A] font-mono">{t.highlight}</span>
+                  <span className="text-xs font-bold text-[#F8FAFC] font-mono">{t.highlight}</span>
                 </div>
               </div>
 
               {/* Author */}
-              <div className="flex items-center gap-3 pt-4 border-t border-[#E2E8F0]">
+              <div className="flex items-center gap-3 pt-4 border-t border-white/10">
                 <img
                   src={t.avatar}
                   alt={t.name}
-                  className="w-10 h-10 rounded-full object-cover border border-[#E2E8F0]"
+                  className="w-10 h-10 rounded-full object-cover border border-white/10"
                   loading="lazy"
                 />
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-[#0F172A] truncate">
+                  <div className="text-sm font-bold text-[#F8FAFC] truncate">
                     {t.name}
                   </div>
-                  <div className="text-xs text-[#475569] truncate">
-                    {t.role} · <strong className="text-[#0F172A] font-semibold">{t.company}</strong>
+                  <div className="text-xs text-[#CBD5E1] truncate">
+                    {t.role} · <strong className="text-[#F8FAFC] font-semibold">{t.company}</strong>
                   </div>
                 </div>
               </div>
@@ -210,7 +210,7 @@ export function TestimonialsSection() {
         </div>
       </div>
 
-      <div className="mt-8 text-center text-xs font-mono text-[#475569]">
+      <div className="mt-8 text-center text-xs font-mono text-[#CBD5E1]">
         Hover over any client story to pause and inspect metrics.
       </div>
     </section>

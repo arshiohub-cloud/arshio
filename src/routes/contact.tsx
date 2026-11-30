@@ -46,42 +46,42 @@ function ContactPage() {
         </section>
 
         {/* Light Contact Details Cards */}
-        <section className="section-light py-12 border-b border-[#E2E8F0]">
+        <section className="section-light py-12 border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-3 gap-6">
             <div className="arshio-card p-6 flex items-start gap-4 shadow-xs">
-              <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4] shrink-0">
                 <Mail className="w-6 h-6" />
               </div>
               <div>
-                <div className="text-xs font-mono font-bold text-[#475569] uppercase tracking-wider">Email Us Directly</div>
-                <a href={`mailto:${settings.email}`} className="text-base font-bold text-[#0F172A] mt-1 hover:text-[#0F766E] transition block">
+                <div className="text-xs font-mono font-bold text-[#CBD5E1] uppercase tracking-wider">Email Us Directly</div>
+                <a href={`mailto:${settings.email}`} className="text-base font-bold text-[#F8FAFC] mt-1 hover:text-[#27e2c4] transition block">
                   {settings.email}
                 </a>
-                <div className="text-xs text-[#0F766E] font-medium mt-0.5">Response within 4 hours</div>
+                <div className="text-xs text-[#27e2c4] font-medium mt-0.5">Response within 4 hours</div>
               </div>
             </div>
 
             <div className="arshio-card p-6 flex items-start gap-4 shadow-xs">
-              <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4] shrink-0">
                 <Phone className="w-6 h-6" />
               </div>
               <div>
-                <div className="text-xs font-mono font-bold text-[#475569] uppercase tracking-wider">Call or WhatsApp</div>
-                <a href={`tel:${settings.phone}`} className="text-base font-bold text-[#0F172A] mt-1 hover:text-[#0F766E] transition block">
+                <div className="text-xs font-mono font-bold text-[#CBD5E1] uppercase tracking-wider">Call or WhatsApp</div>
+                <a href={`tel:${settings.phone}`} className="text-base font-bold text-[#F8FAFC] mt-1 hover:text-[#27e2c4] transition block">
                   {settings.phone}
                 </a>
-                <div className="text-xs text-[#0F766E] font-medium mt-0.5">Mon–Fri, 9am – 8pm</div>
+                <div className="text-xs text-[#27e2c4] font-medium mt-0.5">Mon–Fri, 9am – 8pm</div>
               </div>
             </div>
 
             <div className="arshio-card p-6 flex items-start gap-4 shadow-xs">
-              <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4] shrink-0">
                 <MapPin className="w-6 h-6" />
               </div>
               <div>
-                <div className="text-xs font-mono font-bold text-[#475569] uppercase tracking-wider">Global Locations</div>
-                <div className="text-base font-bold text-[#0F172A] mt-1">{settings.address}</div>
-                <div className="text-xs text-[#475569] mt-0.5">Remote & In-Person Strategy</div>
+                <div className="text-xs font-mono font-bold text-[#CBD5E1] uppercase tracking-wider">Global Locations</div>
+                <div className="text-base font-bold text-[#F8FAFC] mt-1">{settings.address}</div>
+                <div className="text-xs text-[#CBD5E1] mt-0.5">Remote & In-Person Strategy</div>
               </div>
             </div>
           </div>

@@ -123,16 +123,16 @@ function AboutPage() {
         </section>
 
         {/* Light Core Values Section */}
-        <section className="section-light py-20 sm:py-24 border-b border-[#E2E8F0]">
+        <section className="section-light py-20 sm:py-24 border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
               <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5" /> Our Operating Principles
               </div>
-              <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
-                Why High-Growth Brands Choose <span className="text-[#0F766E]">Arshio</span>
+              <h2 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC]">
+                Why High-Growth Brands Choose <span className="text-[#27e2c4]">Arshio</span>
               </h2>
-              <p className="text-[#475569] text-base">
+              <p className="text-[#CBD5E1] text-base">
                 We eliminate traditional agency bloat, scope vagueness, and slow communication.
               </p>
             </div>
@@ -145,13 +145,13 @@ function AboutPage() {
                     key={v.title}
                     className="arshio-card p-8 shadow-sm space-y-4 group"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+                    <div className="w-12 h-12 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4]">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-2xl font-bold text-[#0F172A] group-hover:text-[#0F766E] transition-colors">
+                    <h3 className="text-2xl font-bold text-[#F8FAFC] group-hover:text-[#27e2c4] transition-colors">
                       {v.title}
                     </h3>
-                    <p className="text-[#475569] text-sm leading-relaxed">
+                    <p className="text-[#CBD5E1] text-sm leading-relaxed">
                       {v.desc}
                     </p>
                   </div>
@@ -162,16 +162,16 @@ function AboutPage() {
         </section>
 
         {/* Light Team Pillars Section */}
-        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+        <section className="section-light-alt py-20 sm:py-24 border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
               <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
                 <Users className="w-3.5 h-3.5" /> Core Team Pillars
               </div>
-              <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
+              <h2 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC]">
                 Multidisciplinary Engineering & Creative Talent
               </h2>
-              <p className="text-[#475569] text-base">
+              <p className="text-[#CBD5E1] text-base">
                 Dedicated specialists focused on delivering pixel perfection and clean architecture.
               </p>
             </div>
@@ -185,16 +185,16 @@ function AboutPage() {
                     className="arshio-card p-8 shadow-sm space-y-5"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4] shrink-0">
                         <Icon className="w-6 h-6" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-[#0F172A]">{t.role}</h3>
+                        <h3 className="text-xl font-bold text-[#F8FAFC]">{t.role}</h3>
                         <div className="flex flex-wrap gap-1.5 mt-1.5">
                           {t.skills.map((s) => (
                             <span
                               key={s}
-                              className="text-[11px] font-mono bg-[#F1F5F9] text-[#0F766E] px-2 py-0.5 rounded border border-[#E2E8F0]"
+                              className="text-[11px] font-mono bg-[#0b132b] text-[#27e2c4] px-2 py-0.5 rounded border border-white/10"
                             >
                               {s}
                             </span>
@@ -203,7 +203,7 @@ function AboutPage() {
                       </div>
                     </div>
 
-                    <p className="text-[#475569] text-sm leading-relaxed">
+                    <p className="text-[#CBD5E1] text-sm leading-relaxed">
                       {t.desc}
                     </p>
                   </div>

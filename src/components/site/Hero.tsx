@@ -56,21 +56,21 @@ export function Hero() {
   const ActiveIcon = activeItem.icon;
 
   return (
-    <section className="section-dark relative overflow-hidden pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-[#1E293B]">
-      {/* Restrained Top Radial Highlight */}
+    <section className="relative overflow-hidden pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-white/10">
+      {/* Futuristic Radial Glow & Grid */}
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(6, 182, 212, 0.1), transparent 70%)",
+            "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(39, 226, 196, 0.14), transparent 70%)",
         }}
       />
 
       {/* Subtle Technical Grid */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_right,#1E293B33_1px,transparent_1px),linear-gradient(to_bottom,#1E293B33_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_60%,transparent_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,#000_60%,transparent_100%)]"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
@@ -97,7 +97,7 @@ export function Hero() {
           className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-[#F8FAFC] max-w-5xl mx-auto font-display"
         >
           {hero.title}{" "}
-          <span className="text-[#2DD4BF]">{hero.titleAccent}</span>
+          <span className="text-gradient">{hero.titleAccent}</span>
         </motion.h1>
 
         {/* Supporting Copy */}

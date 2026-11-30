@@ -125,19 +125,19 @@ function PricingPage() {
         </section>
 
         {/* Light Pricing Models Grid */}
-        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+        <section className="section-light-alt py-20 sm:py-24 border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
             {ENGAGEMENT_MODELS.map((m) => (
               <div
                 key={m.title}
-                className={`relative rounded-2xl p-6 sm:p-10 flex flex-col justify-between transition-all bg-white ${
+                className={`relative rounded-2xl p-6 sm:p-10 flex flex-col justify-between transition-all bg-[#0b132b]/85 ${
                   m.highlight
-                    ? "border-2 border-[#0D9488] shadow-lg"
-                    : "border border-[#E2E8F0] shadow-sm hover:border-[#0D9488]/40"
+                    ? "border-2 border-[#27e2c4] shadow-lg"
+                    : "border border-white/10 shadow-sm hover:border-[#27e2c4]/40"
                 }`}
               >
                 {m.highlight && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#0D9488] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-xs whitespace-nowrap">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#27e2c4] text-[#070d1e] text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-xs whitespace-nowrap">
                     {m.tag}
                   </div>
                 )}
@@ -149,22 +149,22 @@ function PricingPage() {
                     </span>
                   )}
 
-                  <h3 className="text-2xl font-bold text-[#0F172A]">{m.title}</h3>
+                  <h3 className="text-2xl font-bold text-[#F8FAFC]">{m.title}</h3>
 
                   <div className="space-y-1">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#0F766E]">{m.priceUSD}</div>
-                    <div className="text-xs font-mono text-[#475569]">{m.priceBDT}</div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-[#27e2c4]">{m.priceUSD}</div>
+                    <div className="text-xs font-mono text-[#CBD5E1]">{m.priceBDT}</div>
                   </div>
 
-                  <p className="text-[#475569] text-sm leading-relaxed">{m.desc}</p>
+                  <p className="text-[#CBD5E1] text-sm leading-relaxed">{m.desc}</p>
 
-                  <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
-                    <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider">
+                  <div className="pt-4 border-t border-white/10 space-y-3">
+                    <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider">
                       Included Features & SLA:
                     </div>
                     <div className="space-y-2.5">
                       {m.features.map((f) => (
-                        <div key={f} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F172A]">
+                        <div key={f} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F8FAFC]">
                           <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </div>
@@ -178,8 +178,8 @@ function PricingPage() {
                     to={m.ctaLink}
                     className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm transition-colors ${
                       m.highlight
-                        ? "bg-[#0D9488] text-white hover:bg-[#0F766E]"
-                        : "bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] border border-[#E2E8F0]"
+                        ? "bg-[#27e2c4] text-[#070d1e] hover:bg-[#1fd6b9]"
+                        : "bg-[#0b132b] text-[#F8FAFC] hover:bg-[#131f37] border border-white/10"
                     }`}
                   >
                     {m.ctaText} <ArrowRight className="w-4 h-4" />
@@ -193,13 +193,13 @@ function PricingPage() {
         <EstimatorSection />
 
         {/* Light Pricing FAQ Section */}
-        <section className="section-light-alt py-20 sm:py-24 border-b border-[#E2E8F0]">
+        <section className="section-light-alt py-20 sm:py-24 border-b border-white/10">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="text-center space-y-3">
               <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
                 <HelpCircle className="w-3.5 h-3.5" /> Pricing Questions
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
                 Pricing & Payment Terms FAQ
               </h2>
             </div>
@@ -209,12 +209,12 @@ function PricingPage() {
                 <AccordionItem
                   key={idx}
                   value={`pricing-faq-${idx}`}
-                  className="bg-white border border-[#E2E8F0] rounded-2xl px-6 py-2 shadow-xs"
+                  className="bg-[#0b132b]/85 border border-white/10 rounded-2xl px-6 py-2 shadow-xs"
                 >
-                  <AccordionTrigger className="text-base font-bold text-[#0F172A] hover:text-[#0F766E] py-4 text-left">
+                  <AccordionTrigger className="text-base font-bold text-[#F8FAFC] hover:text-[#27e2c4] py-4 text-left">
                     {faq.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-[#475569] text-sm leading-relaxed pb-4">
+                  <AccordionContent className="text-[#CBD5E1] text-sm leading-relaxed pb-4">
                     {faq.a}
                   </AccordionContent>
                 </AccordionItem>

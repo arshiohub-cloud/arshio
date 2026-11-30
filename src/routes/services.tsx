@@ -87,15 +87,15 @@ function ServicesPage() {
         </section>
 
         {/* Sticky Light Filter Bar */}
-        <div className="sticky top-20 z-40 bg-[#F8FAFC]/95 backdrop-blur-md border-b border-[#E2E8F0] py-3.5">
+        <div className="sticky top-20 z-40 bg-[#070d1e]/95 backdrop-blur-md border-b border-white/10 py-3.5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
             <div className="flex items-center lg:flex-wrap lg:justify-center gap-2 overflow-x-auto scrollbar-none py-1 -mx-4 px-4 sm:mx-0 sm:px-0">
               <button
                 onClick={(e) => handleFilterSelect("all", e)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
                   activeCategory === "all"
-                    ? "bg-[#0D9488] text-white shadow-xs"
-                    : "text-[#475569] hover:text-[#0F172A] bg-white border border-[#E2E8F0] hover:border-[#0D9488]/40"
+                    ? "bg-[#27e2c4] text-[#070d1e] shadow-xs"
+                    : "text-[#CBD5E1] hover:text-[#F8FAFC] bg-[#0b132b]/85 border border-white/10 hover:border-[#27e2c4]/40"
                 }`}
               >
                 All Pillars ({SERVICES.length})
@@ -109,8 +109,8 @@ function ServicesPage() {
                     onClick={(e) => handleFilterSelect(s.slug, e)}
                     className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
                       isActive
-                        ? "bg-[#0D9488] text-white shadow-xs"
-                        : "text-[#475569] hover:text-[#0F172A] bg-white border border-[#E2E8F0] hover:border-[#0D9488]/40"
+                        ? "bg-[#27e2c4] text-[#070d1e] shadow-xs"
+                        : "text-[#CBD5E1] hover:text-[#F8FAFC] bg-[#0b132b]/85 border border-white/10 hover:border-[#27e2c4]/40"
                     }`}
                   >
                     0{idx + 1}. {s.title}
@@ -122,7 +122,7 @@ function ServicesPage() {
         </div>
 
         {/* Light Service Pillars Breakdown */}
-        <section className="section-light py-16 sm:py-24 border-b border-[#E2E8F0]">
+        <section className="section-light py-16 sm:py-24 border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <motion.div layout={!prefersReduced} className="space-y-12 min-h-[500px]">
               <AnimatePresence mode="popLayout">
@@ -151,7 +151,7 @@ function ServicesPage() {
                               {s.tags.map((t) => (
                                 <span
                                   key={t}
-                                  className="text-[11px] uppercase font-semibold text-[#475569] bg-[#F1F5F9] px-2.5 py-1 rounded-md border border-[#E2E8F0]"
+                                  className="text-[11px] uppercase font-semibold text-[#CBD5E1] bg-[#0b132b] px-2.5 py-1 rounded-md border border-white/10"
                                 >
                                   {t}
                                 </span>
@@ -159,23 +159,23 @@ function ServicesPage() {
                             </div>
                           </div>
 
-                          <h2 className="text-2xl sm:text-4xl font-bold text-[#0F172A] group-hover:text-[#0F766E] transition-colors">
+                          <h2 className="text-2xl sm:text-4xl font-bold text-[#F8FAFC] group-hover:text-[#27e2c4] transition-colors">
                             {s.title}
                           </h2>
 
-                          <p className="text-[#475569] text-base leading-relaxed">
+                          <p className="text-[#CBD5E1] text-base leading-relaxed">
                             {s.desc}
                           </p>
 
                           <div className="space-y-3 pt-2">
-                            <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider">
+                            <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider">
                               Key Deliverables & Capabilities:
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                               {s.bullets.map((b) => (
-                                <div key={b} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
-                                  <span className="mt-0.5 w-4 h-4 rounded-full bg-[#0D9488]/10 border border-[#0D9488]/30 flex items-center justify-center shrink-0 p-0.5">
-                                    <Check className="w-3 h-3 text-[#0F766E] stroke-[3]" />
+                                <div key={b} className="flex items-start gap-2.5 text-sm text-[#F8FAFC]">
+                                  <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center shrink-0 p-0.5">
+                                    <Check className="w-3 h-3 text-[#27e2c4] stroke-[3]" />
                                   </span>
                                   <span>{b}</span>
                                 </div>
@@ -183,15 +183,15 @@ function ServicesPage() {
                             </div>
                           </div>
 
-                          <div className="pt-4 border-t border-[#E2E8F0]">
-                            <div className="text-xs font-bold text-[#475569] uppercase tracking-wider mb-2.5">
+                          <div className="pt-4 border-t border-white/10">
+                            <div className="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider mb-2.5">
                               Tools & Tech Stack Used:
                             </div>
                             <div className="flex flex-wrap gap-2">
                               {tools.map((tool) => (
                                 <span
                                   key={tool}
-                                  className="text-xs font-semibold bg-[#F1F5F9] text-[#0F172A] px-3 py-1.5 rounded-lg border border-[#E2E8F0]"
+                                  className="text-xs font-semibold bg-[#0b132b] text-[#F8FAFC] px-3 py-1.5 rounded-lg border border-white/10"
                                 >
                                   {tool}
                                 </span>
@@ -210,18 +210,18 @@ function ServicesPage() {
                         </div>
 
                         <div className="lg:col-span-5 flex justify-center">
-                          <div className="w-full bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-7 space-y-6">
+                          <div className="w-full bg-[#070d1e] rounded-2xl border border-white/10 p-7 space-y-6">
                             <div className="flex items-center gap-4">
-                              <div className="w-14 h-14 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E] shrink-0">
+                              <div className="w-14 h-14 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/25 flex items-center justify-center text-[#27e2c4] shrink-0">
                                 <s.Icon className="w-7 h-7" />
                               </div>
                               <div>
-                                <div className="text-lg font-bold text-[#0F172A]">{s.title}</div>
-                                <div className="text-xs font-semibold text-[#0F766E]">Guaranteed Scope & SLA</div>
+                                <div className="text-lg font-bold text-[#F8FAFC]">{s.title}</div>
+                                <div className="text-xs font-semibold text-[#27e2c4]">Guaranteed Scope & SLA</div>
                               </div>
                             </div>
 
-                            <div className="space-y-3 pt-4 border-t border-[#E2E8F0]">
+                            <div className="space-y-3 pt-4 border-t border-white/10">
                               {[
                                 { icon: ShieldCheck, title: "100% IP Ownership", detail: "Full copyright & source asset transfer" },
                                 { icon: FileCode, title: "Clean Documentation", detail: "Comprehensive handoff & code docs" },
@@ -229,10 +229,10 @@ function ServicesPage() {
                                 { icon: Layers, title: "2 Rounds of Revisions", detail: "Quality assurance guaranteed" },
                               ].map((g, i) => (
                                 <div key={i} className="flex items-start gap-3">
-                                  <g.icon className="w-4 h-4 text-[#0F766E] shrink-0 mt-1" />
+                                  <g.icon className="w-4 h-4 text-[#27e2c4] shrink-0 mt-1" />
                                   <div>
-                                    <div className="text-xs font-bold text-[#0F172A]">{g.title}</div>
-                                    <div className="text-xs text-[#475569]">{g.detail}</div>
+                                    <div className="text-xs font-bold text-[#F8FAFC]">{g.title}</div>
+                                    <div className="text-xs text-[#CBD5E1]">{g.detail}</div>
                                   </div>
                                 </div>
                               ))}

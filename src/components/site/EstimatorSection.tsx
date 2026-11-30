@@ -124,17 +124,17 @@ export function EstimatorSection() {
   const activeDiscipline = DISCIPLINES.find((d) => d.id === activeId) || DISCIPLINES[0];
 
   return (
-    <section className="section-light py-20 sm:py-24 border-b border-[#E2E8F0] relative overflow-hidden">
+    <section className="py-20 sm:py-24 border-b border-white/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="arshio-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" /> Transparent Scope & Investment Guide
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#0F172A]">
-            Clear, Predictable <span className="text-[#0F766E]">Investment.</span>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#F8FAFC]">
+            Clear, Predictable <span className="text-gradient">Investment.</span>
           </h2>
-          <p className="mt-4 text-[#475569] text-base leading-relaxed">
+          <p className="mt-4 text-[#CBD5E1] text-base leading-relaxed">
             No confusing multipliers, hourly bloat, or guesswork. Select a discipline below to view typical project scope, timeline, and starting rates.
           </p>
         </div>
@@ -147,10 +147,10 @@ export function EstimatorSection() {
               <button
                 key={d.id}
                 onClick={() => setActiveId(d.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#27e2c4] ${
                   isActive
-                    ? "bg-[#0D9488] text-white shadow-sm"
-                    : "bg-white text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0] hover:border-[#0D9488]/40"
+                    ? "bg-[#27e2c4] text-[#070d1e] shadow-[0_0_20px_rgba(39,226,196,0.35)]"
+                    : "bg-[#0b132b]/80 text-[#CBD5E1] hover:text-[#F8FAFC] border border-white/10 hover:border-[#27e2c4]/40"
                 }`}
               >
                 {d.name}
@@ -160,7 +160,7 @@ export function EstimatorSection() {
         </div>
 
         {/* Focal Scope & Investment Card */}
-        <div className="arshio-card p-6 sm:p-8 lg:p-12 shadow-sm mb-12">
+        <div className="glass-card p-6 sm:p-8 lg:p-12 mb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left */}
             <div className="lg:col-span-7 space-y-6">
@@ -168,28 +168,28 @@ export function EstimatorSection() {
                 <span className="arshio-badge text-xs font-mono font-bold px-3 py-1 rounded-md">
                   {activeDiscipline.category}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#475569] font-mono">
-                  <Clock className="w-3.5 h-3.5 text-[#0F766E]" /> {activeDiscipline.timeline}
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#CBD5E1] font-mono">
+                  <Clock className="w-3.5 h-3.5 text-[#27e2c4]" /> {activeDiscipline.timeline}
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
                 {activeDiscipline.name}
               </h3>
 
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                 {activeDiscipline.idealFor}
               </p>
 
               <div className="space-y-3 pt-2">
-                <div className="text-xs font-bold text-[#0F766E] uppercase tracking-wider">
+                <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider">
                   Guaranteed Scope & Deliverables:
                 </div>
                 <div className="space-y-2.5">
                   {activeDiscipline.deliverables.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
-                      <span className="mt-0.5 w-4 h-4 rounded-full bg-[#0D9488]/10 border border-[#0D9488]/30 flex items-center justify-center shrink-0 p-0.5">
-                        <Check className="w-3 h-3 text-[#0F766E] stroke-[3]" />
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-[#F8FAFC]">
+                      <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center shrink-0 p-0.5">
+                        <Check className="w-3 h-3 text-[#27e2c4] stroke-[3]" />
                       </span>
                       <span>{item}</span>
                     </div>
@@ -197,15 +197,15 @@ export function EstimatorSection() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E2E8F0]">
-                <div className="text-xs font-bold text-[#475569] uppercase tracking-wider mb-2">
+              <div className="pt-4 border-t border-white/10">
+                <div className="text-xs font-bold text-[#94a3b8] uppercase tracking-wider mb-2">
                   Primary Tech Stack:
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {activeDiscipline.tools.map((t) => (
                     <span
                       key={t}
-                      className="text-xs font-mono bg-[#F1F5F9] text-[#0F172A] px-2.5 py-1 rounded-md border border-[#E2E8F0]"
+                      className="text-xs font-mono bg-[#070d1e]/80 text-[#F8FAFC] px-2.5 py-1 rounded-md border border-white/10"
                     >
                       {t}
                     </span>
@@ -215,33 +215,33 @@ export function EstimatorSection() {
             </div>
 
             {/* Right: Pricing Box */}
-            <div className="lg:col-span-5 flex flex-col justify-between h-full bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-5 flex flex-col justify-between h-full bg-[#070d1e]/85 rounded-2xl border border-white/10 p-6 sm:p-8 space-y-6">
               <div className="space-y-4">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#94a3b8]">
                   Typical Project Investment
                 </div>
                 <div>
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#0F766E]">
+                  <div className="text-3xl sm:text-4xl font-extrabold text-[#27e2c4]">
                     {activeDiscipline.startingUSD}
                   </div>
-                  <div className="text-sm font-mono text-[#475569] mt-1">
+                  <div className="text-sm font-mono text-[#CBD5E1] mt-1">
                     or {activeDiscipline.startingBDT}
                   </div>
                 </div>
-                <div className="text-xs text-[#475569] leading-relaxed border-t border-[#E2E8F0] pt-4">
+                <div className="text-xs text-[#CBD5E1] leading-relaxed border-t border-white/10 pt-4">
                   Final fee is locked based on your confirmed scope document before any work begins. Zero surprise invoices.
                 </div>
               </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-[#E2E8F0]">
+              <div className="space-y-2.5 pt-2 border-t border-white/10">
                 {[
                   "100% Commercial IP & Code Ownership",
                   "Fixed milestone delivery timeline",
                   "Weekly staging demo & Slack channel",
                   "30-day post-launch warranty",
                 ].map((g) => (
-                  <div key={g} className="flex items-center gap-2 text-xs text-[#0F172A]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#059669] shrink-0" />
+                  <div key={g} className="flex items-center gap-2 text-xs text-[#F8FAFC]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
                     <span>{g}</span>
                   </div>
                 ))}
@@ -250,13 +250,13 @@ export function EstimatorSection() {
               <div className="space-y-3 pt-2">
                 <Link
                   to="/contact"
-                  className="arshio-btn-primary w-full py-3.5 px-6 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488]"
+                  className="btn-primary w-full py-3.5 px-6 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#27e2c4]"
                 >
                   Request Scoped Proposal <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/pricing"
-                  className="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#475569] hover:text-[#0F766E] py-2 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#CBD5E1] hover:text-[#27e2c4] py-2 transition-colors"
                 >
                   Compare All Pricing Models &rarr;
                 </Link>
@@ -267,32 +267,32 @@ export function EstimatorSection() {
 
         {/* 3 Engagement Models Summary */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="arshio-card p-6 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+          <div className="glass-card p-6 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4]">
               <Layers className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-[#0F172A]">Fixed-Scope Milestone Project</h4>
-            <p className="text-xs text-[#475569] leading-relaxed">
+            <h4 className="text-base font-bold text-[#F8FAFC]">Fixed-Scope Milestone Project</h4>
+            <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Clear deliverables, fixed fee, and rigid deadlines for ERP systems, web stores, and mobile apps.
             </p>
           </div>
 
-          <div className="arshio-card p-6 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+          <div className="glass-card p-6 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4]">
               <Users className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-[#0F172A]">Dedicated Team Capacity</h4>
-            <p className="text-xs text-[#475569] leading-relaxed">
+            <h4 className="text-base font-bold text-[#F8FAFC]">Dedicated Team Capacity</h4>
+            <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Monthly agile sprints with dedicated senior developers and designers embedded into your organization.
             </p>
           </div>
 
-          <div className="arshio-card p-6 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-[#0D9488]/10 border border-[#0D9488]/25 flex items-center justify-center text-[#0F766E]">
+          <div className="glass-card p-6 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#27e2c4]/10 border border-[#27e2c4]/30 flex items-center justify-center text-[#27e2c4]">
               <Zap className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-bold text-[#0F172A]">Growth & Performance Retainer</h4>
-            <p className="text-xs text-[#475569] leading-relaxed">
+            <h4 className="text-base font-bold text-[#F8FAFC]">Growth & Performance Retainer</h4>
+            <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Ongoing viral motion reels, ad creative variations, and conversion-focused marketing campaigns.
             </p>
           </div>

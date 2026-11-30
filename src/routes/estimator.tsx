@@ -16,7 +16,7 @@ export const Route = createFileRoute("/estimator")({
 
 function EstimatorPage() {
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC] overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#070d1e] overflow-x-hidden">
       <TopBar />
       <Navbar />
       <main>
