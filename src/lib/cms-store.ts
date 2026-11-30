@@ -62,6 +62,16 @@ export type SiteSettings = {
     titleAccent: string;
     subtitle: string;
   };
+  businessProducts: {
+    id: string;
+    name: string;
+    tagline: string;
+    description: string;
+    features: string[];
+    demoUrl: string;
+    liveUrl?: string;
+    ctaLabel: string;
+  }[];
 };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -87,18 +97,18 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     linkUrl: "/contact",
   },
   hero: {
-    badge: "NEXT-GEN TECH & CREATIVE STUDIO",
-    title: "One Dedicated Studio for All Your",
-    titleAccent: "Tech & Marketing Needs.",
+    badge: "AI AUTOMATION & BUSINESS SOFTWARE STUDIO",
+    title: "AI Automation & Business Software",
+    titleAccent: "That Helps Your Business Grow.",
     subtitle:
-      "Transforming ideas into high-performing web platforms, intuitive user interfaces, and scalable marketing funnels. Fast sprints, senior execution, guaranteed momentum.",
-    primaryBtnText: "Start Your Project",
+      "Automate customer conversations, capture more leads, and run your business smarter with practical AI solutions and industry-focused software.",
+    primaryBtnText: "Book a Free AI Consultation",
     primaryBtnLink: "/contact",
-    secondaryBtnText: "Explore Case Studies",
-    secondaryBtnLink: "/portfolio",
-    mockupUrl: "app.arshio.dev/operations-dashboard",
-    mockupStatus: "Live Engine: 99.98%",
-    mockupLatency: "0.58s Global Average",
+    secondaryBtnText: "Explore AI Solutions",
+    secondaryBtnLink: "/services",
+    mockupUrl: "arshio.com",
+    mockupStatus: "AI-First Studio",
+    mockupLatency: "BD & International SMEs",
   },
   servicesSection: {
     badge: "OUR CORE CAPABILITIES",
@@ -128,9 +138,55 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     titleAccent: "With Zero Hidden Fees.",
     subtitle: "Transparent milestone pricing with fixed deliverables and 100% IP ownership.",
   },
+  businessProducts: [
+    {
+      id: "ecommerce-pos",
+      name: "E-commerce + POS",
+      tagline: "Retail & Online Store Operations",
+      description:
+        "Unified online storefront, inventory control, and retail point-of-sale billing built for growing commerce brands.",
+      features: ["Online Store & Order Sync", "Barcode & Retail POS Billing", "Multi-Branch Stock Control"],
+      demoUrl: "",
+      liveUrl: "",
+      ctaLabel: "View Live Demo",
+    },
+    {
+      id: "parlour-management",
+      name: "Parlour Management",
+      tagline: "Salon, Spa & Beauty Studios",
+      description:
+        "Manage client appointments, service menus, staff commissions, and daily POS billing from one clean dashboard.",
+      features: ["Appointment Scheduling", "Staff & Commission Tracking", "POS & Client History"],
+      demoUrl: "",
+      liveUrl: "",
+      ctaLabel: "View Live Demo",
+    },
+    {
+      id: "real-estate-erp",
+      name: "Real Estate ERP",
+      tagline: "Developers & Property Agencies",
+      description:
+        "Track land/flat inventory, installment payment schedules, booking money, and client ledgers in real time.",
+      features: ["Unit & Project Inventory", "Installment & Ledger Tracking", "Client Booking Management"],
+      demoUrl: "",
+      liveUrl: "",
+      ctaLabel: "View Live Demo",
+    },
+    {
+      id: "manufacturing-erp",
+      name: "Manufacturing ERP",
+      tagline: "Factories & Production Units",
+      description:
+        "Control raw materials, bills of materials (BOM), production batches, and supplier accounting end to end.",
+      features: ["Raw Material & BOM Control", "Production Batch Tracking", "Accounting & Supplier Ledger"],
+      demoUrl: "",
+      liveUrl: "",
+      ctaLabel: "View Live Demo",
+    },
+  ],
 };
 
-const STORAGE_KEY = "arshio_site_cms_settings_v3";
+const STORAGE_KEY = "arshio_site_cms_settings_v4";
 
 // In-memory cache + listeners for multi-component reactivity
 let currentSettings: SiteSettings = { ...DEFAULT_SITE_SETTINGS };
@@ -151,6 +207,9 @@ function initSettings() {
         aboutPage: { ...DEFAULT_SITE_SETTINGS.aboutPage, ...(parsed.aboutPage || {}) },
         pricingSection: { ...DEFAULT_SITE_SETTINGS.pricingSection, ...(parsed.pricingSection || {}) },
         stats: { ...DEFAULT_SITE_SETTINGS.stats, ...(parsed.stats || {}) },
+        businessProducts: Array.isArray(parsed.businessProducts)
+          ? parsed.businessProducts
+          : DEFAULT_SITE_SETTINGS.businessProducts,
       };
     }
   } catch (e) {

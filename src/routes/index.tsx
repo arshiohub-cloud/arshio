@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TopBar } from "@/components/site/TopBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { Services } from "@/components/site/Services";
-import { PortfolioShowcase } from "@/components/site/PortfolioShowcase";
+import { AIAutomationSection } from "@/components/site/AIAutomationSection";
+import { BusinessSoftwareSection } from "@/components/site/BusinessSoftwareSection";
+import { DigitalGrowthSection } from "@/components/site/DigitalGrowthSection";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
-import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { EstimatorSection } from "@/components/site/EstimatorSection";
 import { Process } from "@/components/site/Process";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -14,10 +14,10 @@ import { Footer } from "@/components/site/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Arshio Digital Agency — UI/UX, Video Editing, Custom ERP/Software & Web Apps" },
-      { name: "description", content: "Full-service digital agency specializing in UI/UX Design, Motion Video Reels, Custom Software, ERP/CRM, Web & Mobile Apps, and Performance Marketing." },
-      { property: "og:title", content: "Arshio Digital Agency — All-in-One Creative & Tech Agency" },
-      { property: "og:description", content: "UI/UX, Custom ERP/CRM, Video Editing, Web & Mobile App Development, Digital Marketing." },
+      { title: "Arshio — AI Automation & Business Software Studio" },
+      { name: "description", content: "Automate customer conversations, capture more leads, and run your business smarter with practical AI solutions and industry-focused software." },
+      { property: "og:title", content: "Arshio — AI Automation & Business Software Studio" },
+      { property: "og:description", content: "Practical AI automation, industry-focused business software, and digital growth systems built for measurable business outcomes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -32,10 +32,10 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-        <Services />
-        <PortfolioShowcase isPreview={true} />
+        <AIAutomationSection />
+        <BusinessSoftwareSection />
+        <DigitalGrowthSection />
         <WhyChooseUs />
-        <TestimonialsSection />
         <EstimatorSection />
         <Process />
         <ContactForm />

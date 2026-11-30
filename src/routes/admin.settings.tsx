@@ -592,6 +592,92 @@ function SettingsAndCMSPage() {
             </div>
           </AdminCard>
 
+          {/* Section 4: Independent Business Software Products */}
+          <AdminCard className="p-6 sm:p-8">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                  <Layers className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white">Independent Business Software Products</h3>
+                  <p className="text-xs text-slate-400">
+                    Configure external Demo URL and Live Product Website URLs. Leave Demo URL empty to fall back to Request Product Demo (/contact).
+                  </p>
+                </div>
+              </div>
+              <span className="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">
+                External Links Only
+              </span>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-5 text-xs">
+              {(formData.businessProducts || []).map((product, idx) => {
+                const updateProductField = (field: "demoUrl" | "liveUrl" | "ctaLabel", value: string) => {
+                  const next = [...(formData.businessProducts || [])];
+                  next[idx] = { ...next[idx], [field]: value };
+                  setFormData({ ...formData, businessProducts: next });
+                };
+
+                return (
+                  <div
+                    key={product.id}
+                    className="p-4 rounded-xl bg-[#070d1e] border border-slate-800 space-y-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <div className="font-bold text-white text-sm">{product.name}</div>
+                        <div className="text-[11px] text-slate-400 font-mono">{product.tagline}</div>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {product.id}
+                      </span>
+                    </div>
+
+                    <div>
+                      <label className="text-slate-400 font-semibold block mb-1">
+                        Demo URL (https://...)
+                      </label>
+                      <input
+                        type="url"
+                        value={product.demoUrl}
+                        onChange={(e) => updateProductField("demoUrl", e.target.value)}
+                        placeholder="https://demo.example.com (blank = Request Product Demo)"
+                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-slate-400 font-semibold block mb-1">
+                        Live Product Website URL (optional, https://...)
+                      </label>
+                      <input
+                        type="url"
+                        value={product.liveUrl}
+                        onChange={(e) => updateProductField("liveUrl", e.target.value)}
+                        placeholder="https://product.example.com"
+                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-slate-400 font-semibold block mb-1">
+                        Demo Button Label (when Demo URL is set)
+                      </label>
+                      <input
+                        type="text"
+                        value={product.ctaLabel}
+                        onChange={(e) => updateProductField("ctaLabel", e.target.value)}
+                        placeholder="View Live Demo"
+                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </AdminCard>
+
           {/* Submit Button */}
           <div className="flex justify-end sticky bottom-6 z-20">
             <button
