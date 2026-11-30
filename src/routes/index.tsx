@@ -7,7 +7,6 @@ import { BusinessSoftwareSection } from "@/components/site/BusinessSoftwareSecti
 import { Services } from "@/components/site/Services";
 import { PortfolioShowcase } from "@/components/site/PortfolioShowcase";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
-import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { CustomQuoteSection } from "@/components/site/CustomQuoteSection";
 import { Process } from "@/components/site/Process";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -45,7 +44,6 @@ function Index() {
           <Services />
           <PortfolioShowcase isPreview={true} />
           <WhyChooseUs />
-          <TestimonialsSection />
           <CustomQuoteSection />
           <Process />
           <ContactForm />

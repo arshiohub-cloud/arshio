@@ -380,8 +380,8 @@ export function Hero() {
               <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Targeted Lead Pipelines</div>
             </div>
             <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-lg sm:text-xl font-extrabold text-amber-300 font-display">100% Ownership</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">No Proprietary Lock-In</div>
+              <div className="text-lg sm:text-xl font-extrabold text-amber-300 font-display">Workflow Integration</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Tailored to Your Stack</div>
             </div>
           </div>
         </motion.div>

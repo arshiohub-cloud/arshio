@@ -30,7 +30,7 @@ export function EstimatorBannerCTA() {
               Get Free Proposal <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/pricing"
+              to="/contact"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-[#131f37] hover:bg-[#1a2948] border border-slate-700 transition-all"
             >
               View Pricing Tiers

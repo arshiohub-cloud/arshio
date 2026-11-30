@@ -37,8 +37,7 @@ export function Footer() {
                 />
               </Link>
               <p className="mt-4 text-sm text-white/50 leading-relaxed max-w-xs">
-                Design-led digital products that scale your business. Senior talent,
-                transparent pricing, real results.
+                AI automation and business software built for growing teams. Tailored proposals, clear project scope, and transparent communication.
               </p>
               {/* Newsletter */}
               <form

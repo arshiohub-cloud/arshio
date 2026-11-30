@@ -150,7 +150,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                       {item.id}.arshio.dev
                     </span>
                     <span className="text-[10px] font-mono font-semibold text-[#27e2c4] bg-[#27e2c4]/10 px-2 py-0.5 rounded border border-[#27e2c4]/20">
-                      Production
+                      Showcase
                     </span>
                   </div>
 
@@ -241,7 +241,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                   <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                     <div>
                       <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2">
-                        Client: <span className="text-slate-200">{item.client}</span>
+                        Demonstration: <span className="text-slate-200">Capability Blueprint</span>
                       </div>
                       <h3 className="text-lg sm:text-2xl font-extrabold text-white group-hover:text-[#27e2c4] transition-colors leading-snug">
                         {item.title}
@@ -251,23 +251,18 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
                       </p>
                     </div>
 
-                    {/* Metrics & Action */}
+                    {/* Architecture & Action */}
                     <div className="pt-5 border-t border-slate-800/80 space-y-4">
                       <div className="flex items-center justify-between flex-wrap gap-4">
-                        <div className="flex items-center gap-5">
-                          {item.metrics.map((m, idx) => (
-                            <div key={idx} className="flex flex-col">
-                              <span className="text-[11px] text-slate-400 font-medium">{m.label}</span>
-                              <span className="text-lg font-black text-[#27e2c4]">{m.value}</span>
-                            </div>
-                          ))}
-                        </div>
+                        <span className="text-xs font-mono text-slate-400">
+                          Sample Architecture Preview
+                        </span>
 
                         <button
                           onClick={() => setActiveCaseStudy(item)}
                           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#27e2c4] hover:text-[#5eead4] hover:underline cursor-pointer"
                         >
-                          View Case Study <ArrowRight className="w-3.5 h-3.5" />
+                          View Architecture <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
@@ -296,7 +291,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
               to="/portfolio"
               className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] px-7 py-3.5 rounded-xl shadow-lg shadow-[#27e2c4]/20 transition-all hover:scale-105"
             >
-              Explore All 12+ Case Studies <ArrowRight className="w-5 h-5" />
+              Explore Capability Showcases <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
         )}
@@ -321,19 +316,13 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
               <h3 className="text-xl sm:text-3xl font-extrabold text-white leading-tight">
                 {activeCaseStudy.title}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400">Client: {activeCaseStudy.client}</p>
+              <p className="text-xs sm:text-sm text-slate-400">Demonstration Blueprint</p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 p-4 rounded-2xl bg-[#070d1e] border border-slate-800">
-              {activeCaseStudy.metrics.map((m, idx) => (
-                <div key={idx} className="flex flex-col">
-                  <span className="text-xs text-slate-400">{m.label}</span>
-                  <span className="text-lg sm:text-xl font-extrabold text-[#27e2c4]">{m.value}</span>
-                </div>
-              ))}
-              <div className="flex flex-col col-span-2 sm:col-span-1">
+            <div className="p-4 rounded-2xl bg-[#070d1e] border border-slate-800">
+              <div className="flex flex-col">
                 <span className="text-xs text-slate-400">Tech Stack</span>
-                <span className="text-xs font-mono text-slate-200 mt-1 truncate">{activeCaseStudy.tags.join(", ")}</span>
+                <span className="text-xs font-mono text-slate-200 mt-1">{activeCaseStudy.tags.join(", ")}</span>
               </div>
             </div>
 
