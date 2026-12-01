@@ -86,7 +86,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   availabilityBadge: "Accepting New Projects & ERP Audits",
   isAcceptingProjects: true,
   slotsRemaining: 4,
-  responseTimeSLA: "Guaranteed 24-Hour Response",
+  responseTimeSLA: "Prompt Business-Day Response",
   stats: {
     projectsDelivered: 50,
     clientRating: 4.9,
@@ -126,7 +126,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     titleAccent: "Zero Lock-In.",
     subtitle:
       "We are not a faceless outsourcing body shop, and we don’t pad meetings with layers of non-technical account managers. We are a tight collective of senior engineers, product designers, and growth directors.",
-    guarantee: "100% Commercial IP Ownership, Zero Proprietary Lock-In, and 30-Day Post-Launch SLA Warranty.",
+    guarantee: "Clear IP ownership terms, agreed project milestones, and a 30-day post-launch support window.",
   },
   aboutPage: {
     badge: "WHO WE ARE",
@@ -139,7 +139,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     badge: "TRANSPARENT VALUE",
     title: "Simple, Predictable Engagement Models",
     titleAccent: "With Zero Hidden Fees.",
-    subtitle: "Transparent milestone pricing with fixed deliverables and 100% IP ownership.",
+    subtitle: "Tailored proposals with clear project scope and agreed IP ownership terms.",
   },
   businessProducts: [
     {

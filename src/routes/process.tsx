@@ -83,27 +83,27 @@ const PROCESS_STEPS = [
   {
     step: "04",
     icon: Rocket,
-    title: "Production Launch, SLA Guarantee & Growth",
-    subtitle: "Zero-downtime deployment backed by ongoing retainer support.",
-    desc: "We deploy your product to cloud infrastructure (Vercel, AWS, Docker), optimize search performance (SEO), setup analytics, and back your product with a 99.2% on-time SLA guarantee.",
+    title: "Production Launch, Handover & Growth",
+    subtitle: "Smooth deployment backed by agreed post-launch support.",
+    desc: "We deploy your product to cloud infrastructure (Vercel, AWS, Docker), configure analytics and SEO fundamentals, and provide post-launch support as defined in your project agreement.",
     timeline: "Week 9+",
     deliverables: [
       "Zero-Downtime Cloud Deployment",
-      "Complete Source Code & Asset Ownership",
+      "Source Code & Asset Handover",
       "Admin Analytics & User Dashboards",
-      "Post-Launch Warranty & Growth Support",
+      "Post-Launch Support & Growth Handover",
     ],
   },
 ];
 
 const FAQS = [
   {
-    q: "How do you guarantee on-time project delivery?",
-    a: "Every project at Arshio starts with a locked Technical Blueprint (Phase 01) and clear 14-day sprint milestones. You review live staging builds every week, preventing end-of-project surprises.",
+    q: "How do you keep project delivery on schedule?",
+    a: "Every project at Arshio starts with a clear Technical Blueprint (Phase 01) and agreed sprint milestones. You review live staging builds regularly so scope, delivery expectations, and progress stay aligned.",
   },
   {
     q: "Who owns the code, design files, and database IP?",
-    a: "You retain 100% full ownership of all source code, Figma design files, database schemas, and intellectual property upon project completion. No proprietary lock-in.",
+    a: "IP ownership, source code transfer, and usage rights are clearly defined in your project agreement upon milestone completion, with no proprietary lock-in.",
   },
   {
     q: "Can you integrate with our existing ERP, CRM, or payment gateways?",
@@ -111,7 +111,7 @@ const FAQS = [
   },
   {
     q: "What happens after launch?",
-    a: "We offer dedicated post-launch SLA maintenance retainers, continuous feature development, speed optimizations, and ongoing digital marketing support.",
+    a: "We offer ongoing maintenance retainers, continuous feature development, performance optimizations, and digital marketing support tailored to your project agreement.",
   },
 ];
 
@@ -202,7 +202,7 @@ function ProcessPage() {
 
                         <div className="pt-4 border-t border-slate-800/80 space-y-3">
                           <div className="text-xs font-bold text-[#27e2c4] uppercase tracking-wider flex items-center gap-2">
-                            <FileCheck className="w-4 h-4" /> Guaranteed Deliverables You Receive:
+                            <FileCheck className="w-4 h-4" /> Key Deliverables You Receive:
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {s.deliverables.map((item) => (

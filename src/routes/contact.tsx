@@ -36,7 +36,7 @@ function ContactPage() {
           <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> {settings.responseTimeSLA || "Fast 24-Hour Response Time"}
+                <Sparkles className="w-3.5 h-3.5" /> {settings.responseTimeSLA || "Prompt Business-Day Response"}
               </div>
               <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
                 Let's Build Something <br />
@@ -62,7 +62,7 @@ function ContactPage() {
                   <a href={`mailto:${settings.email}`} className="text-base font-bold text-white mt-1 hover:text-[#27e2c4] transition block">
                     {settings.email}
                   </a>
-                  <div className="text-xs text-[#27e2c4] mt-0.5">Response within 4 hours</div>
+                  <div className="text-xs text-[#27e2c4] mt-0.5">Prompt business-hour reply</div>
                 </div>
               </div>
 

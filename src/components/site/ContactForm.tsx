@@ -40,7 +40,7 @@ export function ContactForm() {
             </span>
           </h2>
           <p className="mt-4 text-slate-400 text-base leading-relaxed max-w-md">
-            Schedule a free consultation call or send us your brief. We'll analyze your requirements and get back within 24 hours.
+            Schedule a free consultation call or send us your brief. We&apos;ll review your requirements and follow up promptly.
           </p>
 
           <ul className="mt-8 space-y-4">
@@ -149,7 +149,7 @@ export function ContactForm() {
 
           {sent && (
             <p className="text-sm font-semibold text-[#27e2c4] text-center pt-2">
-              ✓ Thanks for reaching out! We will be in touch within 24 hours.
+              ✓ Thanks for reaching out! Our team will review your inquiry and follow up promptly.
             </p>
           )}
           {errorMsg && (
