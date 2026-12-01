@@ -31,16 +31,16 @@ export function ContactForm() {
       >
         <div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Let's Work Together
+            <Sparkles className="w-3.5 h-3.5" /> Request a Tailored Proposal
           </div>
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Ready to Start Your <br />
+            Ready to Automate &amp; <br />
             <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-              Next Big Project?
+              Streamline Operations?
             </span>
           </h2>
           <p className="mt-4 text-slate-400 text-base leading-relaxed max-w-md">
-            Schedule a free consultation call or send us your brief. We&apos;ll review your requirements and follow up promptly.
+            Tell us whether you need AI customer assistants, workflow automation, or one of our four business software systems. We&apos;ll review your scope and follow up promptly.
           </p>
 
           <ul className="mt-8 space-y-4">

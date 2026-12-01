@@ -357,7 +357,7 @@ export function Hero() {
           </p>
 
           {/* Infinite Capability Marquee */}
-          <div className="relative w-full overflow-hidden py-2 mb-10">
+          <div className="relative w-full overflow-hidden py-2">
             {/* Edge Fade Masks */}
             <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-36 bg-gradient-to-r from-[#070d1e] to-transparent z-10 pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-36 bg-gradient-to-l from-[#070d1e] to-transparent z-10 pointer-events-none" />
@@ -378,26 +378,6 @@ export function Hero() {
                   </span>
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* Symmetrical 4-Card Capability Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
-            <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-lg sm:text-xl font-extrabold text-white font-display">AI Automation</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Conversations &amp; Leads</div>
-            </div>
-            <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-lg sm:text-xl font-extrabold text-[#27e2c4] font-display">Business Software</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Industry-Focused Systems</div>
-            </div>
-            <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-lg sm:text-xl font-extrabold text-sky-400 font-display">Digital Growth</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Targeted Lead Pipelines</div>
-            </div>
-            <div className="bg-[#0b132b]/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 text-center backdrop-blur-md hover:border-[#27e2c4]/40 hover:shadow-[0_0_25px_rgba(39,226,196,0.1)] transition-all">
-              <div className="text-lg sm:text-xl font-extrabold text-amber-300 font-display">Workflow Integration</div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase mt-1 tracking-wider">Tailored to Your Stack</div>
             </div>
           </div>
         </motion.div>

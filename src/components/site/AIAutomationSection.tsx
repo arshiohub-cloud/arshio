@@ -6,13 +6,14 @@ const AI_SERVICES = [
   {
     icon: Bot,
     num: "01 / 03",
+    badge: "Flagship",
     title: "WhatsApp & Messenger AI Assistant",
-    desc: "An AI-powered customer assistant that helps businesses respond to customer questions, share relevant information, and handle routine conversations.",
+    desc: "Always-on messaging assistant trained on your catalog, FAQs, and business policies to answer inquiries instantly.",
     bullets: [
-      "Automated customer responses.",
-      "Product and service information.",
-      "Customer inquiry handling.",
-      "Human handoff when needed.",
+      "Instant replies to product & service FAQs",
+      "Structured pricing & availability sharing",
+      "Context-aware conversation memory",
+      "Smooth human handoff when escalation is needed",
     ],
     ctaLabel: "Explore AI Assistant",
     to: "/ai-whatsapp-assistant" as const,
@@ -20,13 +21,14 @@ const AI_SERVICES = [
   {
     icon: CalendarCheck,
     num: "02 / 03",
+    badge: null,
     title: "AI Lead & Appointment Assistant",
-    desc: "Capture inquiries, qualify potential customers, and help manage appointment requests with intelligent automation.",
+    desc: "Capture prospect details, qualify intent automatically, and guide visitors toward confirmed consultation or booking requests.",
     bullets: [
-      "Lead qualification.",
-      "Inquiry handling.",
-      "Appointment request assistance.",
-      "Organized lead information.",
+      "Guided lead qualification questions",
+      "Intent tagging & contact data capture",
+      "Appointment slot request handling",
+      "Clean lead summaries for your sales team",
     ],
     ctaLabel: "Explore Lead Automation",
     to: "/ai-lead-automation" as const,
@@ -34,13 +36,14 @@ const AI_SERVICES = [
   {
     icon: Workflow,
     num: "03 / 03",
+    badge: null,
     title: "Workflow Automation",
-    desc: "Reduce repetitive business tasks and make everyday processes more efficient through practical automation.",
+    desc: "Eliminate manual copy-paste work by connecting your inquiry channels, notifications, and internal task handoffs.",
     bullets: [
-      "Workflow automation.",
-      "Repetitive task reduction.",
-      "Business process assistance.",
-      "Custom automation opportunities.",
+      "Automated inquiry routing & team alerts",
+      "Follow-up reminders & status updates",
+      "Form-to-spreadsheet or CRM sync",
+      "Custom rules tailored to your operations",
     ],
     ctaLabel: "Explore Workflow Automation",
     to: "/workflow-automation" as const,
@@ -120,7 +123,14 @@ export function AIAutomationSection() {
                       >
                         <Icon size={24} color="#27e2c4" />
                       </div>
-                      <span className="text-xs font-mono text-slate-500 font-semibold">{item.num}</span>
+                      <div className="flex items-center gap-2">
+                        {item.badge && (
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#27e2c4] bg-[#27e2c4]/10 border border-[#27e2c4]/30 px-2.5 py-0.5 rounded-full">
+                            {item.badge}
+                          </span>
+                        )}
+                        <span className="text-xs font-mono text-slate-500 font-semibold">{item.num}</span>
+                      </div>
                     </div>
 
                     <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#27e2c4] transition-colors leading-snug">

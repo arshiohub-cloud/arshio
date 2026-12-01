@@ -43,16 +43,16 @@ export function BusinessSoftwareSection() {
       <div ref={ref} className="fade-up relative max-w-7xl mx-auto px-4 sm:px-6">
         <header className="max-w-3xl mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
-            <Layers className="w-3.5 h-3.5" /> BUSINESS SOFTWARE
+            <Layers className="w-3.5 h-3.5" /> 4 INDEPENDENT BUSINESS PLATFORMS
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Powerful Business Systems.{" "}
+            Dedicated Business Software.{" "}
             <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-              Built for the Way You Work.
+              Built for Your Industry.
             </span>
           </h2>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-            Explore purpose-built business software designed to simplify operations, improve visibility, and help businesses manage their daily work.
+            Four standalone software products—each independently architected for its own sector with no forced bundle or shared database. Adopt only the system your operation needs.
           </p>
         </header>
 

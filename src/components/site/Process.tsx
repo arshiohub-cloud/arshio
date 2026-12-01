@@ -4,26 +4,26 @@ const steps = [
   {
     icon: Search,
     num: "01",
-    title: "Discovery & Strategy",
-    desc: "We analyze your business goals, target audience, and competition to map a clear creative and technical roadmap.",
+    title: "Discover",
+    desc: "We review your customer inquiry channels, daily bottlenecks, and operational goals to identify where AI or dedicated software creates real impact.",
   },
   {
     icon: Palette,
     num: "02",
-    title: "UI/UX & Creative Prototype",
-    desc: "Crafting wireframes, Figma prototypes, and high-impact visual designs before writing a single line of code.",
+    title: "Plan",
+    desc: "You receive a clear scope, integration checklist, and tailored proposal covering exact deliverables and rollout milestones.",
   },
   {
     icon: Code,
     num: "03",
-    title: "Production & Development",
-    desc: "Building blazing-fast web/mobile code, high-resolution 4K video editing, or data-driven ad funnels.",
+    title: "Build",
+    desc: "We configure your AI assistants, automate repetitive workflows, or set up and customize your chosen business software platform.",
   },
   {
     icon: Rocket,
     num: "04",
-    title: "Launch & Scaled Growth",
-    desc: "Rigorous quality assurance, deployment, and performance tracking to maximize your business ROI.",
+    title: "Launch & Support",
+    desc: "After testing and team walkthroughs, we go live and provide post-launch support to keep operations running smoothly.",
   },
 ];
 
@@ -39,7 +39,7 @@ export function Process() {
             Our 4-Step Working <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">Process</span>
           </h2>
           <p className="mt-4 text-slate-400 text-base">
-            A transparent, agile, and results-driven methodology to deliver top-tier client outcomes on time.
+            A structured, quote-first delivery workflow designed for clarity from initial discovery through launch.
           </p>
         </div>
 

@@ -4,26 +4,26 @@ import { useSiteSettings } from "@/lib/cms-store";
 const DIFFERENTIATORS = [
   {
     icon: Users,
-    title: "1-on-1 Direct Senior Access",
-    desc: "No non-technical account managers or junior outsourcing. You collaborate directly with senior UI/UX directors, lead full-stack engineers, and creative producers who build your product.",
-    badge: "Senior Talent Only",
+    title: "Direct Access to Senior Builders",
+    desc: "Work directly with the engineers and product specialists configuring your AI assistants or deploying your business software—no layers of non-technical account managers.",
+    badge: "Direct Collaboration",
   },
   {
     icon: Clock,
-    title: "1 to 3 Week Agile Sprints",
-    desc: "We work in rapid 14-day production cycles with weekly staging previews. You test live deployed builds in real time on staging URLs rather than waiting months for a big reveal.",
+    title: "Iterative Sprint Delivery",
+    desc: "We build and configure in focused sprint cycles with live staging reviews, so your team can test workflows and software modules early rather than waiting months.",
     badge: "Milestone-Based",
   },
   {
     icon: Award,
-    title: "Tailored Scope & Clear SRS",
-    desc: "Before writing a single line of code, we deliver a clear Technical Blueprint with transparent deliverables and custom proposal milestones.",
-    badge: "Tailored Proposal",
+    title: "Tailored Scope & Clear Proposal",
+    desc: "Every project starts with a written scope document outlining deliverables, client-specific integration boundaries, and custom quote milestones before build begins.",
+    badge: "Quote-First",
   },
   {
     icon: Lock,
     title: "Clear IP Ownership Terms",
-    desc: "Source code, design files, and deliverables are transferred under clear, agreed project terms with no proprietary lock-in.",
+    desc: "Custom deliverables, configurations, and source code are governed by clear, agreed contract terms with no hidden platform lock-in.",
     badge: "Agreement-Backed",
   },
 ];
