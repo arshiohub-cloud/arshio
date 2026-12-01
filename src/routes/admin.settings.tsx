@@ -613,9 +613,9 @@ function SettingsAndCMSPage() {
 
             <div className="grid md:grid-cols-2 gap-5 text-xs">
               {(formData.businessProducts || []).map((product, idx) => {
-                const updateProductField = (field: "demo_url" | "live_url" | "description", value: string) => {
+                const updateProduct = (patch: Partial<(typeof formData.businessProducts)[number]>) => {
                   const next = [...(formData.businessProducts || [])];
-                  next[idx] = { ...next[idx], [field]: value };
+                  next[idx] = { ...next[idx], ...patch };
                   setFormData({ ...formData, businessProducts: next });
                 };
 
@@ -629,9 +629,26 @@ function SettingsAndCMSPage() {
                         <div className="font-bold text-white text-sm">{product.name}</div>
                         <div className="text-[11px] text-slate-400 font-mono">{product.tagline}</div>
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                        {product.id}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <label className="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={product.published !== false}
+                            onChange={(e) => updateProduct({ published: e.target.checked })}
+                            className="rounded border-slate-700 bg-[#0b132b] text-[#27e2c4]"
+                          />
+                          <span>Published</span>
+                        </label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={20}
+                          aria-label={`${product.name} display order`}
+                          value={product.displayOrder ?? idx + 1}
+                          onChange={(e) => updateProduct({ displayOrder: Number(e.target.value) || idx + 1 })}
+                          className="w-12 px-2 py-1 rounded bg-[#0b132b] border border-slate-800 text-slate-200 font-mono text-center"
+                        />
+                      </div>
                     </div>
 
                     <div>
@@ -641,7 +658,80 @@ function SettingsAndCMSPage() {
                       <input
                         type="text"
                         value={product.description}
-                        onChange={(e) => updateProductField("description", e.target.value)}
+                        onChange={(e) => updateProduct({ description: e.target.value })}
+                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-slate-400 font-semibold block mb-1">
+                        Full Description
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={product.fullDescription || ""}
+                        onChange={(e) => updateProduct({ fullDescription: e.target.value })}
+                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                      />
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-slate-400 font-semibold block mb-1">
+                          Key Features (1 per line)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={(product.features || []).join("\n")}
+                          onChange={(e) =>
+                            updateProduct({
+                              features: e.target.value
+                                .split("\n")
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            })
+                          }
+                          className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 font-semibold block mb-1">
+                          Benefits (1 per line)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={(product.benefits || []).join("\n")}
+                          onChange={(e) =>
+                            updateProduct({
+                              benefits: e.target.value
+                                .split("\n")
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            })
+                          }
+                          className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-slate-400 font-semibold block mb-1">
+                        FAQs (format: Question | Answer, 1 per line)
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={(product.faqs || []).map((f) => `${f.q} | ${f.a}`).join("\n")}
+                        onChange={(e) =>
+                          updateProduct({
+                            faqs: e.target.value
+                              .split("\n")
+                              .map((line) => {
+                                const [q, ...rest] = line.split("|");
+                                return { q: (q || "").trim(), a: rest.join("|").trim() };
+                              })
+                              .filter((f) => f.q && f.a),
+                          })
+                        }
                         className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
                       />
                     </div>
@@ -653,7 +743,7 @@ function SettingsAndCMSPage() {
                       <input
                         type="url"
                         value={product.demo_url}
-                        onChange={(e) => updateProductField("demo_url", e.target.value)}
+                        onChange={(e) => updateProduct({ demo_url: e.target.value })}
                         placeholder="https://demo.example.com (blank = hidden)"
                         className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
                       />
@@ -666,7 +756,7 @@ function SettingsAndCMSPage() {
                       <input
                         type="url"
                         value={product.live_url}
-                        onChange={(e) => updateProductField("live_url", e.target.value)}
+                        onChange={(e) => updateProduct({ live_url: e.target.value })}
                         placeholder="https://product.example.com"
                         className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
                       />
