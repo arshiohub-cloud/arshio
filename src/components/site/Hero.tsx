@@ -310,12 +310,12 @@ export function Hero() {
                           {activeProject.secondaryMetric}
                         </span>
 
-                        {/* View Case Study CTA Link */}
+                        {/* Flagship / Capabilities CTA Link */}
                         <Link
-                          to="/portfolio"
+                          to={activeProject.id === "whatsapp-messenger-ai" ? "/ai-whatsapp-assistant" : "/ai-automation"}
                           className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white hover:text-[#27e2c4] bg-white/10 hover:bg-white/15 px-3.5 py-2 rounded-xl border border-white/10 backdrop-blur-md transition-all group/link"
                         >
-                          <span>Explore Case Study</span>
+                          <span>{activeProject.id === "whatsapp-messenger-ai" ? "Explore Flagship Assistant" : "Explore AI Automation"}</span>
                           <ArrowUpRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                         </Link>
                       </div>

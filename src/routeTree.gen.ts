@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiAutomationRouteImport } from './routes/ai-automation'
+import { Route as AiWhatsappAssistantRouteImport } from './routes/ai-whatsapp-assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -48,6 +50,16 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiAutomationRoute = AiAutomationRouteImport.update({
+  id: '/ai-automation',
+  path: '/ai-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiWhatsappAssistantRoute = AiWhatsappAssistantRouteImport.update({
+  id: '/ai-whatsapp-assistant',
+  path: '/ai-whatsapp-assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -173,6 +185,8 @@ const AuthenticatedAppEngagementsIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-automation': typeof AiAutomationRoute
+  '/ai-whatsapp-assistant': typeof AiWhatsappAssistantRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
@@ -200,6 +214,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-automation': typeof AiAutomationRoute
+  '/ai-whatsapp-assistant': typeof AiWhatsappAssistantRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
@@ -229,6 +245,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/ai-automation': typeof AiAutomationRoute
+  '/ai-whatsapp-assistant': typeof AiWhatsappAssistantRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
@@ -258,6 +276,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-automation'
+    | '/ai-whatsapp-assistant'
     | '/auth'
     | '/careers'
     | '/contact'
@@ -285,6 +305,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ai-automation'
+    | '/ai-whatsapp-assistant'
     | '/auth'
     | '/careers'
     | '/contact'
@@ -313,6 +335,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/ai-automation'
+    | '/ai-whatsapp-assistant'
     | '/auth'
     | '/careers'
     | '/contact'
@@ -342,6 +366,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AiAutomationRoute: typeof AiAutomationRoute
+  AiWhatsappAssistantRoute: typeof AiWhatsappAssistantRoute
   AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
@@ -382,6 +408,20 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-automation': {
+      id: '/ai-automation'
+      path: '/ai-automation'
+      fullPath: '/ai-automation'
+      preLoaderRoute: typeof AiAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-whatsapp-assistant': {
+      id: '/ai-whatsapp-assistant'
+      path: '/ai-whatsapp-assistant'
+      fullPath: '/ai-whatsapp-assistant'
+      preLoaderRoute: typeof AiWhatsappAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -582,6 +622,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AiAutomationRoute: AiAutomationRoute,
+  AiWhatsappAssistantRoute: AiWhatsappAssistantRoute,
   AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,

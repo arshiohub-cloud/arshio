@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, MessageSquare, Sparkles } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 
-export function CustomQuoteSection() {
+export function CustomQuoteSection({ secondaryTo }: { secondaryTo?: "/contact" }) {
   const ref = useFadeIn<HTMLDivElement>();
 
   return (
@@ -42,13 +42,23 @@ export function CustomQuoteSection() {
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
 
-            <a
-              href="#contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-white/90 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#27e2c4]/40 backdrop-blur-xl px-7 py-4 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <MessageSquare className="w-4 h-4 text-[#27e2c4]" />
-              <span>Contact Arshio</span>
-            </a>
+            {secondaryTo ? (
+              <Link
+                to={secondaryTo}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-white/90 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#27e2c4]/40 backdrop-blur-xl px-7 py-4 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <MessageSquare className="w-4 h-4 text-[#27e2c4]" />
+                <span>Contact Arshio</span>
+              </Link>
+            ) : (
+              <a
+                href="#contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold text-white/90 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#27e2c4]/40 backdrop-blur-xl px-7 py-4 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <MessageSquare className="w-4 h-4 text-[#27e2c4]" />
+                <span>Contact Arshio</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

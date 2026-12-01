@@ -15,6 +15,7 @@ const AI_SERVICES = [
       "Human handoff when needed.",
     ],
     ctaLabel: "Explore AI Assistant",
+    to: "/ai-whatsapp-assistant" as const,
   },
   {
     icon: CalendarCheck,
@@ -28,6 +29,7 @@ const AI_SERVICES = [
       "Organized lead information.",
     ],
     ctaLabel: "Explore Lead Automation",
+    to: "/ai-automation" as const,
   },
   {
     icon: Workflow,
@@ -41,6 +43,7 @@ const AI_SERVICES = [
       "Custom automation opportunities.",
     ],
     ctaLabel: "Discuss Your Workflow",
+    to: "/contact" as const,
   },
 ];
 
@@ -63,19 +66,29 @@ export function AIAutomationSection() {
       />
 
       <div ref={ref} className="fade-up relative max-w-7xl mx-auto px-4 sm:px-6">
-        <header className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
-            <Sparkles className="w-3.5 h-3.5" /> INTELLIGENT BUSINESS AUTOMATION
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
+              <Sparkles className="w-3.5 h-3.5" /> INTELLIGENT BUSINESS AUTOMATION
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              Let AI Handle the Repetitive Work.{" "}
+              <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
+                Focus on Growing Your Business.
+              </span>
+            </h2>
+            <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              From customer conversations to lead qualification and appointment handling, Arshio helps businesses automate important workflows with practical AI assistants.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Let AI Handle the Repetitive Work.{" "}
-            <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-              Focus on Growing Your Business.
-            </span>
-          </h2>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-            From customer conversations to lead qualification and appointment handling, Arshio helps businesses automate important workflows with practical AI assistants.
-          </p>
+
+          <Link
+            to="/ai-automation"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#27e2c4] hover:text-[#5eead4] shrink-0 transition-colors"
+          >
+            <span>Explore AI Automation</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -131,7 +144,7 @@ export function AIAutomationSection() {
 
                   <div className="mt-8 pt-5 border-t border-white/10">
                     <Link
-                      to="/contact"
+                      to={item.to}
                       className="inline-flex items-center gap-2 text-sm font-bold text-[#27e2c4] hover:text-[#5eead4] transition-colors"
                     >
                       <span>{item.ctaLabel}</span>
