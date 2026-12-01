@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play, Radar, Sparkles } from "lucide-react";
-import { projects } from "@/data/projects";
+import { PROJECTS, type ProjectItem } from "@/data/projects";
+
+type ShowcaseProject = ProjectItem & {
+  name: string;
+  desc: string;
+  url: string;
+};
+
+const projects: ShowcaseProject[] = PROJECTS.map((item) => ({
+  ...item,
+  name: item.title,
+  desc: item.description,
+  url: item.image,
+}));
 
 const ACCENTS = ["#a78bfa", "#67e8f9", "#f472b6", "#fbbf24", "#34d399", "#c084fc"];
 

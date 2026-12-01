@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -35,11 +36,16 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error }: ErrorComponentProps) {
   console.error("Root Route Error:", error);
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
+
+  const errorMessage =
+    error instanceof Error
+      ? error.message
+      : "An unexpected error occurred. Please try refreshing.";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#070d1e] px-4 text-white">
@@ -48,7 +54,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           Something went wrong
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          {error?.message || "An unexpected error occurred. Please try refreshing."}
+          {errorMessage}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button

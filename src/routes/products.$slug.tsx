@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Building2,
@@ -9,6 +10,7 @@ import {
   Info,
   Layers,
   MessageSquare,
+  RefreshCw,
   Scissors,
   ShoppingBag,
   Sparkles,
@@ -18,7 +20,7 @@ import { TopBar } from "@/components/site/TopBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
-import { useSiteSettings } from "@/lib/cms-store";
+import { usePublishedProduct } from "@/lib/products-cms";
 import { usePageMeta } from "@/lib/use-page-meta";
 import {
   Accordion,
@@ -50,20 +52,87 @@ export const Route = createFileRoute("/products/$slug")({
 
 function ProductDetailPage() {
   const { slug } = Route.useParams();
-  const [settings] = useSiteSettings();
-  const product = settings.businessProducts.find(
-    (p) => p.id === slug && p.published !== false
-  );
+  const { product, otherProducts, loading, error, reload } = usePublishedProduct(slug);
 
   usePageMeta({
-    title: product ? `${product.name} | Arshio` : "Product Not Found | Arshio",
+    title: product
+      ? `${product.name} | Arshio`
+      : error
+      ? "Unable to Load Product | Arshio"
+      : loading
+      ? "Loading Product | Arshio"
+      : "Product Not Found | Arshio",
     description: product
       ? `${product.positioning} ${product.description}`
       : "Explore Arshio's purpose-built business software platforms.",
     canonicalUrl: product
-      ? `https://arshio.com/products/${product.id}`
-      : "https://arshio.com/",
+      ? `https://arshio.com/products/${product.slug}`
+      : `https://arshio.com/products/${slug}`,
   });
+
+  if (loading) {
+    return (
+      <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
+        <AmbientBackground />
+        <div className="relative z-10">
+          <TopBar />
+          <Navbar />
+          <main className="max-w-6xl mx-auto px-4 sm:px-6 py-24 space-y-8">
+            <div className="h-6 w-40 rounded bg-slate-800/80 animate-pulse" />
+            <div className="h-12 w-2/3 rounded bg-slate-800/80 animate-pulse" />
+            <div className="h-6 w-1/2 rounded bg-slate-800/60 animate-pulse" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="h-44 rounded-2xl bg-[#0b132b]/80 border border-slate-800 animate-pulse" />
+              ))}
+            </div>
+          </main>
+          <Footer />
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
+        <AmbientBackground />
+        <div className="relative z-10">
+          <TopBar />
+          <Navbar />
+          <main className="max-w-3xl mx-auto px-4 sm:px-6 py-28 text-center">
+            <div className="rounded-3xl bg-[#0b132b]/90 border border-rose-500/30 p-8 sm:p-12 space-y-5">
+              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mx-auto">
+                <AlertTriangle className="w-6 h-6" />
+              </div>
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
+                Unable to Load Product Details
+              </h1>
+              <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+                We could not reach the shared product catalog right now ({error}). Please retry or contact our team directly.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => void reload()}
+                  className="inline-flex items-center gap-2 text-sm font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] px-6 py-3 rounded-xl transition-all cursor-pointer"
+                >
+                  <RefreshCw className="w-4 h-4" /> Retry
+                </button>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 px-6 py-3 rounded-xl transition-colors"
+                >
+                  Contact Arshio
+                </Link>
+              </div>
+            </div>
+          </main>
+          <Footer />
+        </div>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -78,7 +147,7 @@ function ProductDetailPage() {
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-white">Product Not Found</h1>
             <p className="mt-4 text-slate-300 text-base max-w-xl mx-auto">
-              The requested software product could not be found or is currently unavailable. Return to the homepage to explore our business software offerings.
+              The requested software product is unpublished or does not exist. Return to the homepage to explore our available business software offerings.
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Link
@@ -95,15 +164,11 @@ function ProductDetailPage() {
     );
   }
 
-  const Icon = PRODUCT_ICONS[product.id] || Layers;
+  const Icon = PRODUCT_ICONS[product.slug] || Layers;
   const demoHref = product.demo_url?.trim();
   const liveHref = product.live_url?.trim();
   const hasValidDemo = Boolean(demoHref && /^https?:\/\//i.test(demoHref));
   const hasValidLive = Boolean(liveHref && /^https?:\/\//i.test(liveHref));
-
-  const otherProducts = settings.businessProducts
-    .filter((p) => p.id !== product.id && p.published !== false)
-    .sort((a, b) => (a.displayOrder ?? 99) - (b.displayOrder ?? 99));
 
   return (
     <div className="relative min-h-screen bg-[#070d1e] text-white overflow-hidden">
@@ -149,7 +214,7 @@ function ProductDetailPage() {
                   </p>
 
                   <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                    {product.fullDescription || product.description}
+                    {product.full_description || product.description}
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -163,7 +228,7 @@ function ProductDetailPage() {
 
                     {hasValidDemo && (
                       <a
-                        href={demoHref}
+                        href={demoHref!}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-[#27e2c4]/40 px-6 py-3.5 rounded-full transition-colors"
@@ -183,7 +248,7 @@ function ProductDetailPage() {
                         <Icon className="w-6 h-6" />
                       </div>
                       <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
-                        {product.productCategory}
+                        {product.product_category}
                       </span>
                     </div>
 
@@ -241,7 +306,7 @@ function ProductDetailPage() {
             </div>
           </section>
 
-          {/* C. Key Features (Organized Categories) */}
+          {/* C. Key Features */}
           <section className="py-16 sm:py-24 border-b border-white/5">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
               <div className="max-w-2xl mb-10">
@@ -254,7 +319,7 @@ function ProductDetailPage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {product.featureCategories.map((cat) => (
+                {product.feature_categories.map((cat) => (
                   <div
                     key={cat.category}
                     className="rounded-2xl bg-[#0b132b] border border-slate-800/80 p-6 space-y-4"
@@ -278,7 +343,7 @@ function ProductDetailPage() {
             </div>
           </section>
 
-          {/* D. How It Works (Illustrative Workflow) */}
+          {/* D. How It Works */}
           <section className="py-16 sm:py-24 border-b border-white/5">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
               <div className="max-w-2xl mb-10">
@@ -291,7 +356,7 @@ function ProductDetailPage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {product.workflowSteps.map((st) => (
+                {product.workflow_steps.map((st) => (
                   <div
                     key={st.step}
                     className="rounded-2xl bg-[#0b132b] border border-slate-800/80 p-6 space-y-2.5"
@@ -308,14 +373,13 @@ function ProductDetailPage() {
           {/* E. Who It Is For & F. Benefits */}
           <section className="py-16 sm:py-24 border-b border-white/5">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Who It Is For */}
               <div className="rounded-3xl bg-[#0b132b] border border-slate-800/80 p-6 sm:p-8 space-y-5">
                 <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#27e2c4] font-bold">
                   <Users className="w-4 h-4" /> Who It Is For
                 </div>
                 <h2 className="text-2xl font-extrabold text-white">Target Businesses &amp; Teams</h2>
                 <ul className="space-y-3">
-                  {product.targetAudience.map((aud) => (
+                  {product.target_audience.map((aud) => (
                     <li key={aud} className="flex items-start gap-3 text-sm text-slate-200">
                       <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
                         <Check className="w-3 h-3 text-[#27e2c4] stroke-[3]" />
@@ -326,7 +390,6 @@ function ProductDetailPage() {
                 </ul>
               </div>
 
-              {/* Practical Benefits */}
               <div className="rounded-3xl bg-[#0b132b] border border-slate-800/80 p-6 sm:p-8 space-y-5">
                 <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#27e2c4] font-bold">
                   <Sparkles className="w-4 h-4" /> Practical Benefits
@@ -367,7 +430,7 @@ function ProductDetailPage() {
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   {hasValidDemo && (
                     <a
-                      href={demoHref}
+                      href={demoHref!}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-sm font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] px-7 py-3.5 rounded-full transition-all"
@@ -379,7 +442,7 @@ function ProductDetailPage() {
 
                   {hasValidLive && (
                     <a
-                      href={liveHref}
+                      href={liveHref!}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#27e2c4]/40 px-6 py-3.5 rounded-full transition-colors"
@@ -473,9 +536,9 @@ function ProductDetailPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                   {otherProducts.map((item) => (
                     <Link
-                      key={item.id}
+                      key={item.slug}
                       to="/products/$slug"
-                      params={{ slug: item.id }}
+                      params={{ slug: item.slug }}
                       className="rounded-2xl bg-[#0b132b]/80 border border-slate-800/80 hover:border-[#27e2c4]/40 p-5 transition-all group"
                     >
                       <div className="text-[11px] font-mono uppercase tracking-wider text-[#27e2c4] mb-1">

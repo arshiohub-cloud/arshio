@@ -14,6 +14,78 @@ export type Database = {
   }
   public: {
     Tables: {
+      cms_products: {
+        Row: {
+          benefits: Json
+          created_at: string
+          demo_url: string | null
+          description: string
+          display_order: number
+          faqs: Json
+          feature_categories: Json
+          features: Json
+          full_description: string
+          id: string
+          live_url: string | null
+          name: string
+          positioning: string
+          problems: Json
+          product_category: string
+          published: boolean
+          slug: string
+          tagline: string
+          target_audience: Json
+          updated_at: string
+          workflow_steps: Json
+        }
+        Insert: {
+          benefits?: Json
+          created_at?: string
+          demo_url?: string | null
+          description?: string
+          display_order?: number
+          faqs?: Json
+          feature_categories?: Json
+          features?: Json
+          full_description?: string
+          id?: string
+          live_url?: string | null
+          name: string
+          positioning?: string
+          problems?: Json
+          product_category?: string
+          published?: boolean
+          slug: string
+          tagline?: string
+          target_audience?: Json
+          updated_at?: string
+          workflow_steps?: Json
+        }
+        Update: {
+          benefits?: Json
+          created_at?: string
+          demo_url?: string | null
+          description?: string
+          display_order?: number
+          faqs?: Json
+          feature_categories?: Json
+          features?: Json
+          full_description?: string
+          id?: string
+          live_url?: string | null
+          name?: string
+          positioning?: string
+          problems?: Json
+          product_category?: string
+          published?: boolean
+          slug?: string
+          tagline?: string
+          target_audience?: Json
+          updated_at?: string
+          workflow_steps?: Json
+        }
+        Relationships: []
+      }
       audit_bookings: {
         Row: {
           company: string | null

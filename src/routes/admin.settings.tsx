@@ -3,6 +3,14 @@ import { useState, useEffect } from "react";
 import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
 import { useSiteSettings, type SiteSettings } from "@/lib/cms-store";
 import { usePortfolioProjects } from "@/lib/projects-store";
+import {
+  clearLocalProductCache,
+  fetchAdminProducts,
+  inspectLocalProductDiffs,
+  saveAdminProduct,
+  type CmsProductRecord,
+  type LocalProductDiff,
+} from "@/lib/products-cms";
 import { supabase } from "@/integrations/supabase/client";
 import { type ProjectItem, type ProjectCategory } from "@/data/projects";
 import { requireAdminSession } from "@/lib/admin-auth-guard";
@@ -87,6 +95,93 @@ function SettingsAndCMSPage() {
   const [pw2, setPw2] = useState("");
   const [pwMsg, setPwMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [pwSaving, setPwSaving] = useState(false);
+
+  // Shared Supabase Business Software Products CMS state
+  const [cmsProducts, setCmsProducts] = useState<CmsProductRecord[]>([]);
+  const [cmsProductsLoading, setCmsProductsLoading] = useState(true);
+  const [cmsProductsError, setCmsProductsError] = useState<string | null>(null);
+  const [savingProductId, setSavingProductId] = useState<string | null>(null);
+  const [productStatusMap, setProductStatusMap] = useState<
+    Record<string, { kind: "ok" | "err"; text: string }>
+  >({});
+  const [localDiffs, setLocalDiffs] = useState<LocalProductDiff[]>([]);
+  const [importingLocal, setImportingLocal] = useState(false);
+
+  const loadRemoteProducts = async () => {
+    setCmsProductsLoading(true);
+    setCmsProductsError(null);
+    try {
+      const rows = await fetchAdminProducts();
+      setCmsProducts(rows);
+      setLocalDiffs(inspectLocalProductDiffs(rows));
+    } catch (err) {
+      setCmsProductsError(
+        err instanceof Error ? err.message : "Unable to load products from Supabase."
+      );
+    } finally {
+      setCmsProductsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadRemoteProducts();
+  }, []);
+
+  const handleSaveSupabaseProduct = async (product: CmsProductRecord) => {
+    setSavingProductId(product.id);
+    setProductStatusMap((prev) => {
+      const next = { ...prev };
+      delete next[product.id];
+      return next;
+    });
+    try {
+      const updated = await saveAdminProduct(product);
+      setCmsProducts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      setProductStatusMap((prev) => ({
+        ...prev,
+        [product.id]: { kind: "ok", text: "Saved to Supabase." },
+      }));
+    } catch (err) {
+      setProductStatusMap((prev) => ({
+        ...prev,
+        [product.id]: {
+          kind: "err",
+          text: err instanceof Error ? err.message : "Failed to save product to Supabase.",
+        },
+      }));
+    } finally {
+      setSavingProductId(null);
+    }
+  };
+
+  const handleImportLocalDiffs = async () => {
+    if (localDiffs.length === 0) return;
+    setImportingLocal(true);
+    try {
+      for (const diff of localDiffs) {
+        const remote = cmsProducts.find((p) => p.slug === diff.slug);
+        if (!remote) continue;
+        const merged: CmsProductRecord = {
+          ...remote,
+          description: diff.localProduct.description || remote.description,
+          full_description: diff.localProduct.fullDescription || remote.full_description,
+          demo_url: diff.localProduct.demo_url?.trim() || null,
+          live_url: diff.localProduct.live_url?.trim() || null,
+          published: diff.localProduct.published ?? remote.published,
+          display_order: diff.localProduct.displayOrder ?? remote.display_order,
+        };
+        await saveAdminProduct(merged);
+      }
+      clearLocalProductCache();
+      await loadRemoteProducts();
+    } catch (err) {
+      setCmsProductsError(
+        err instanceof Error ? err.message : "Failed to import local product edits."
+      );
+    } finally {
+      setImportingLocal(false);
+    }
+  };
 
   // Sync formData with settings when loaded
   useEffect(() => {
@@ -592,179 +687,272 @@ function SettingsAndCMSPage() {
             </div>
           </AdminCard>
 
-          {/* Section 4: Independent Business Software Products */}
+          {/* Section 4: Shared Supabase Business Software Products CMS */}
           <AdminCard className="p-6 sm:p-8">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6 flex-wrap gap-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">Independent Business Software Products</h3>
+                  <h3 className="text-base font-bold text-white">
+                    Shared Business Software Products (Supabase CMS)
+                  </h3>
                   <p className="text-xs text-slate-400">
-                    Configure external demo_url and optional live_url links. Leave demo_url blank to hide the Demo button.
+                    Saved directly to Supabase <code className="text-cyan-400">cms_products</code> and visible across devices when published.
                   </p>
                 </div>
               </div>
-              <span className="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">
-                External Links Only
-              </span>
+              <button
+                type="button"
+                onClick={() => void loadRemoteProducts()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-slate-800 cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Refresh from Supabase
+              </button>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-5 text-xs">
-              {(formData.businessProducts || []).map((product, idx) => {
-                const updateProduct = (patch: Partial<(typeof formData.businessProducts)[number]>) => {
-                  const next = [...(formData.businessProducts || [])];
-                  next[idx] = { ...next[idx], ...patch };
-                  setFormData({ ...formData, businessProducts: next });
-                };
+            {localDiffs.length > 0 && (
+              <div className="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs space-y-2">
+                <div className="font-bold text-amber-300">
+                  Unsynced Local Browser Product Edits Detected ({localDiffs.length})
+                </div>
+                <p className="text-slate-300">
+                  Differs from Supabase:{" "}
+                  {localDiffs.map((d) => `${d.name} (${d.changedFields.join(", ")})`).join(" • ")}
+                </p>
+                <button
+                  type="button"
+                  disabled={importingLocal}
+                  onClick={() => void handleImportLocalDiffs()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 disabled:opacity-60 cursor-pointer"
+                >
+                  {importingLocal ? "Importing..." : "Import Local Edits to Supabase"}
+                </button>
+              </div>
+            )}
 
-                return (
-                  <div
-                    key={product.id}
-                    className="p-4 rounded-xl bg-[#070d1e] border border-slate-800 space-y-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <div className="font-bold text-white text-sm">{product.name}</div>
-                        <div className="text-[11px] text-slate-400 font-mono">{product.tagline}</div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <label className="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+            {cmsProductsLoading ? (
+              <div className="py-8 text-center text-xs text-slate-400">
+                Loading shared product catalog from Supabase...
+              </div>
+            ) : cmsProductsError ? (
+              <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-2">
+                <div className="font-bold">Could not load Supabase products</div>
+                <div>{cmsProductsError}</div>
+                <button
+                  type="button"
+                  onClick={() => void loadRemoteProducts()}
+                  className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-white font-semibold cursor-pointer"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : cmsProducts.length === 0 ? (
+              <div className="py-8 text-center text-xs text-slate-400">
+                No records found in <code className="text-cyan-400">cms_products</code>. Run the Supabase migration to seed the four products.
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 gap-5 text-xs">
+                {cmsProducts.map((product, idx) => {
+                  const updateProduct = (patch: Partial<CmsProductRecord>) => {
+                    setCmsProducts((prev) =>
+                      prev.map((item, i) => (i === idx ? { ...item, ...patch } : item))
+                    );
+                  };
+                  const status = productStatusMap[product.id];
+                  const isSaving = savingProductId === product.id;
+
+                  return (
+                    <div
+                      key={product.id}
+                      className="p-4 rounded-xl bg-[#070d1e] border border-slate-800 space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex-1 min-w-0">
                           <input
-                            type="checkbox"
-                            checked={product.published !== false}
-                            onChange={(e) => updateProduct({ published: e.target.checked })}
-                            className="rounded border-slate-700 bg-[#0b132b] text-[#27e2c4]"
+                            type="text"
+                            aria-label={`${product.name} name`}
+                            value={product.name}
+                            onChange={(e) => updateProduct({ name: e.target.value })}
+                            className="w-full font-bold text-white text-sm bg-transparent border-b border-transparent focus:border-[#27e2c4]/50 focus:outline-none"
                           />
-                          <span>Published</span>
+                          <div className="text-[11px] text-slate-400 font-mono">{product.slug}</div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <label className="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={product.published}
+                              onChange={(e) => updateProduct({ published: e.target.checked })}
+                              className="rounded border-slate-700 bg-[#0b132b] text-[#27e2c4]"
+                            />
+                            <span>Published</span>
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            max={100}
+                            aria-label={`${product.name} display order`}
+                            value={product.display_order}
+                            onChange={(e) =>
+                              updateProduct({ display_order: Number(e.target.value) || 0 })
+                            }
+                            className="w-12 px-2 py-1 rounded bg-[#0b132b] border border-slate-800 text-slate-200 font-mono text-center"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-slate-400 font-semibold block mb-1">
+                          Value Proposition (Positioning)
                         </label>
                         <input
-                          type="number"
-                          min={1}
-                          max={20}
-                          aria-label={`${product.name} display order`}
-                          value={product.displayOrder ?? idx + 1}
-                          onChange={(e) => updateProduct({ displayOrder: Number(e.target.value) || idx + 1 })}
-                          className="w-12 px-2 py-1 rounded bg-[#0b132b] border border-slate-800 text-slate-200 font-mono text-center"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="text-slate-400 font-semibold block mb-1">
-                        Short Description
-                      </label>
-                      <input
-                        type="text"
-                        value={product.description}
-                        onChange={(e) => updateProduct({ description: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="text-slate-400 font-semibold block mb-1">
-                        Full Description
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={product.fullDescription || ""}
-                        onChange={(e) => updateProduct({ fullDescription: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
-                      />
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="text-slate-400 font-semibold block mb-1">
-                          Key Features (1 per line)
-                        </label>
-                        <textarea
-                          rows={3}
-                          value={(product.features || []).join("\n")}
-                          onChange={(e) =>
-                            updateProduct({
-                              features: e.target.value
-                                .split("\n")
-                                .map((s) => s.trim())
-                                .filter(Boolean),
-                            })
-                          }
+                          type="text"
+                          value={product.positioning}
+                          onChange={(e) => updateProduct({ positioning: e.target.value })}
                           className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
                         />
                       </div>
+
                       <div>
                         <label className="text-slate-400 font-semibold block mb-1">
-                          Benefits (1 per line)
+                          Short Description
                         </label>
-                        <textarea
-                          rows={3}
-                          value={(product.benefits || []).join("\n")}
-                          onChange={(e) =>
-                            updateProduct({
-                              benefits: e.target.value
-                                .split("\n")
-                                .map((s) => s.trim())
-                                .filter(Boolean),
-                            })
-                          }
+                        <input
+                          type="text"
+                          value={product.description}
+                          onChange={(e) => updateProduct({ description: e.target.value })}
                           className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
                         />
                       </div>
-                    </div>
 
-                    <div>
-                      <label className="text-slate-400 font-semibold block mb-1">
-                        FAQs (format: Question | Answer, 1 per line)
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={(product.faqs || []).map((f) => `${f.q} | ${f.a}`).join("\n")}
-                        onChange={(e) =>
-                          updateProduct({
-                            faqs: e.target.value
-                              .split("\n")
-                              .map((line) => {
-                                const [q, ...rest] = line.split("|");
-                                return { q: (q || "").trim(), a: rest.join("|").trim() };
+                      <div>
+                        <label className="text-slate-400 font-semibold block mb-1">
+                          Full Description
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={product.full_description}
+                          onChange={(e) => updateProduct({ full_description: e.target.value })}
+                          className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                        />
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="text-slate-400 font-semibold block mb-1">
+                            Target Audience (1 per line)
+                          </label>
+                          <textarea
+                            rows={2}
+                            value={product.target_audience.join("\n")}
+                            onChange={(e) =>
+                              updateProduct({
+                                target_audience: e.target.value
+                                  .split("\n")
+                                  .map((s) => s.trim())
+                                  .filter(Boolean),
                               })
-                              .filter((f) => f.q && f.a),
-                          })
-                        }
-                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
-                      />
-                    </div>
+                            }
+                            className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-slate-400 font-semibold block mb-1">
+                            Benefits (1 per line)
+                          </label>
+                          <textarea
+                            rows={2}
+                            value={product.benefits.join("\n")}
+                            onChange={(e) =>
+                              updateProduct({
+                                benefits: e.target.value
+                                  .split("\n")
+                                  .map((s) => s.trim())
+                                  .filter(Boolean),
+                              })
+                            }
+                            className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                          />
+                        </div>
+                      </div>
 
-                    <div>
-                      <label className="text-slate-400 font-semibold block mb-1">
-                        demo_url (https://...)
-                      </label>
-                      <input
-                        type="url"
-                        value={product.demo_url}
-                        onChange={(e) => updateProduct({ demo_url: e.target.value })}
-                        placeholder="https://demo.example.com (blank = hidden)"
-                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
-                      />
-                    </div>
+                      <div>
+                        <label className="text-slate-400 font-semibold block mb-1">
+                          FAQs (Question | Answer, 1 per line)
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={product.faqs.map((f) => `${f.q} | ${f.a}`).join("\n")}
+                          onChange={(e) =>
+                            updateProduct({
+                              faqs: e.target.value
+                                .split("\n")
+                                .map((line) => {
+                                  const [q, ...rest] = line.split("|");
+                                  return { q: (q || "").trim(), a: rest.join("|").trim() };
+                                })
+                                .filter((f) => f.q && f.a),
+                            })
+                          }
+                          className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-slate-200 focus:outline-none focus:border-[#27e2c4]/50"
+                        />
+                      </div>
 
-                    <div>
-                      <label className="text-slate-400 font-semibold block mb-1">
-                        live_url (optional, https://...)
-                      </label>
-                      <input
-                        type="url"
-                        value={product.live_url}
-                        onChange={(e) => updateProduct({ live_url: e.target.value })}
-                        placeholder="https://product.example.com"
-                        className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
-                      />
+                      <div className="grid sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="text-slate-400 font-semibold block mb-1">
+                            demo_url (https://...)
+                          </label>
+                          <input
+                            type="url"
+                            value={product.demo_url || ""}
+                            onChange={(e) => updateProduct({ demo_url: e.target.value })}
+                            placeholder="https://demo.example.com"
+                            className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-slate-400 font-semibold block mb-1">
+                            live_url (https://...)
+                          </label>
+                          <input
+                            type="url"
+                            value={product.live_url || ""}
+                            onChange={(e) => updateProduct({ live_url: e.target.value })}
+                            placeholder="https://product.example.com"
+                            className="w-full px-3 py-2 rounded-lg bg-[#0b132b] border border-slate-800 text-white font-mono focus:outline-none focus:border-[#27e2c4]/50"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-2 flex items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          disabled={isSaving}
+                          onClick={() => void handleSaveSupabaseProduct(product)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#27e2c4] text-[#070d1e] font-bold hover:bg-[#1fd6b9] disabled:opacity-60 cursor-pointer"
+                        >
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{isSaving ? "Saving..." : "Save to Supabase"}</span>
+                        </button>
+
+                        {status && (
+                          <span
+                            className={`text-[11px] font-semibold ${
+                              status.kind === "ok" ? "text-emerald-400" : "text-rose-400"
+                            }`}
+                          >
+                            {status.text}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </AdminCard>
 
           {/* Submit Button */}
