@@ -227,14 +227,15 @@ export function Hero() {
               </div>
 
               {/* Clean Minimal Project Tabs */}
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-1">
+              <div className="flex flex-wrap items-center gap-1.5 py-1">
                 {FEATURED_WORKS.map((work, idx) => {
                   const isActive = activeProjectIdx === idx;
                   return (
                     <button
                       key={work.id}
+                      type="button"
                       onClick={() => setActiveProjectIdx(idx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
+                      className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                         isActive
                           ? "bg-[#27e2c4] text-slate-950 font-bold shadow-sm shadow-[#27e2c4]/20"
                           : "text-slate-400 hover:text-white hover:bg-white/5"
