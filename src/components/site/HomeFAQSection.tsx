@@ -4,24 +4,20 @@ import { useFadeIn } from "@/hooks/use-fade-in";
 
 const HOME_FAQS = [
   {
-    q: "How does Arshio price AI automation and business software projects?",
-    a: "We follow a quote-first model rather than rigid public packages. After reviewing your workflow, channels, and feature scope, we provide a tailored proposal with clear deliverables and milestones.",
+    q: "How does Arshio scope and price a project?",
+    a: "We use a quote-first model rather than fixed public packages. After reviewing your workflow, channels, and feature requirements, we prepare a tailored proposal with clear scope and milestones.",
   },
   {
-    q: "Are the four business software products connected to each other?",
-    a: "No. E-commerce + POS, Parlour / Salon Management, Real Estate ERP, and Manufacturing ERP are four independent software platforms. Each is deployed for its own business use case with no shared database or forced bundle.",
+    q: "How are AI assistants tailored to our business?",
+    a: "Each assistant is configured around your approved product details, FAQs, lead qualification questions, and human handoff rules—with live channel integrations planned around supported APIs.",
   },
   {
-    q: "Can we test a product demo before committing?",
-    a: "Yes. When a public demo URL is published for a product, you can launch it directly from the product card or product page. Otherwise, you can request a guided walkthrough tailored to your workflow.",
+    q: "Can you work alongside our existing tools or spreadsheets?",
+    a: "Yes. During discovery, we review how your team currently tracks inquiries or operations and plan practical workflow handoffs or integrations where supported.",
   },
   {
-    q: "How do WhatsApp and Messenger AI integrations work?",
-    a: "We configure the assistant around your product catalog, FAQs, lead qualification questions, and human handoff rules. Live messaging channel connections depend on supported APIs and client-specific account setup.",
-  },
-  {
-    q: "How are IP ownership and confidentiality handled?",
-    a: "All intellectual property rights, custom deliverables, and confidentiality terms are clearly defined in your project agreement before development begins.",
+    q: "How are delivery expectations, support, and IP ownership handled?",
+    a: "Timelines, support scope, confidentiality, and IP ownership terms are defined clearly in your written project agreement before implementation starts.",
   },
 ];
 

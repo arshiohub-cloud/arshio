@@ -108,13 +108,13 @@ export function DemosShowcaseSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Illustrative AI Conversation Preview */}
-          <div className="lg:col-span-6 rounded-3xl bg-[#0b132b]/90 border border-slate-800/80 p-6 sm:p-7 flex flex-col justify-between shadow-xl">
+          <div className="lg:col-span-6 rounded-3xl bg-[#0b132b]/90 border border-slate-800/80 p-4 sm:p-7 flex flex-col justify-between shadow-xl">
             <div>
-              <div className="flex items-center justify-between gap-3 flex-wrap mb-5">
+              <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
                 <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-400/25 px-2.5 py-1 rounded-md">
                   <Bot className="w-3.5 h-3.5" /> Illustrative Demonstration
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   {AI_DEMOS.map((demo, idx) => (
                     <button
                       key={demo.id}
@@ -134,7 +134,7 @@ export function DemosShowcaseSection() {
 
               <div className="text-xs font-mono text-slate-400 mb-3">{activeDemo.channel}</div>
 
-              <div className="space-y-3 bg-[#070d1e] border border-slate-800/90 rounded-2xl p-4 sm:p-5">
+              <div className="space-y-3 bg-[#070d1e] border border-slate-800/90 rounded-2xl p-3.5 sm:p-5">
                 {activeDemo.messages.map((m, i) => {
                   const isAi = m.sender === "Arshio AI";
                   return (
@@ -146,7 +146,7 @@ export function DemosShowcaseSection() {
                         {m.sender}
                       </span>
                       <div
-                        className={`max-w-[90%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                        className={`max-w-[92%] sm:max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
                           isAi
                             ? "bg-[#131f37] border border-[#27e2c4]/25 text-slate-100"
                             : "bg-[#27e2c4]/15 border border-[#27e2c4]/30 text-white"
@@ -160,20 +160,25 @@ export function DemosShowcaseSection() {
               </div>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-white/10">
-              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-[#27e2c4] mb-2">
-                <UserCheck className="w-3.5 h-3.5" /> Structured Lead Output (Example)
+            <div className="mt-5 pt-4 border-t border-white/10 space-y-3">
+              <div>
+                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-[#27e2c4] mb-2">
+                  <UserCheck className="w-3.5 h-3.5" /> Structured Lead Output (Example)
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {activeDemo.extracted.map((chip) => (
+                    <span
+                      key={chip}
+                      className="text-xs text-slate-200 bg-white/5 border border-white/10 px-2.5 py-1 rounded-lg"
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {activeDemo.extracted.map((chip) => (
-                  <span
-                    key={chip}
-                    className="text-xs text-slate-200 bg-white/5 border border-white/10 px-2.5 py-1 rounded-lg"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Illustrative conversation only. Live WhatsApp or Messenger connections depend on supported APIs and client-specific configuration.
+              </p>
             </div>
           </div>
 

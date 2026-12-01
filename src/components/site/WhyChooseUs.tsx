@@ -4,26 +4,26 @@ import { useSiteSettings } from "@/lib/cms-store";
 const DIFFERENTIATORS = [
   {
     icon: Users,
-    title: "Direct Access to Senior Builders",
-    desc: "Work directly with the engineers and product specialists configuring your AI assistants or deploying your business software—no layers of non-technical account managers.",
-    badge: "Direct Collaboration",
+    title: "Direct Communication",
+    desc: "Collaborate directly with the team planning and implementing your AI workflows or business software, without unnecessary middle layers.",
+    badge: "Direct Access",
   },
   {
     icon: Clock,
-    title: "Iterative Sprint Delivery",
-    desc: "We build and configure in focused sprint cycles with live staging reviews, so your team can test workflows and software modules early rather than waiting months.",
-    badge: "Milestone-Based",
+    title: "Business-Specific Planning",
+    desc: "We map your actual inquiry channels, team roles, and bottlenecks before configuring automation or recommending a software product.",
+    badge: "Tailored Scope",
   },
   {
     icon: Award,
-    title: "Tailored Scope & Clear Proposal",
-    desc: "Every project starts with a written scope document outlining deliverables, client-specific integration boundaries, and custom quote milestones before build begins.",
-    badge: "Quote-First",
+    title: "Practical Implementation",
+    desc: "Focused on usable systems your staff can run daily—whether that means guided AI replies, structured lead capture, or an industry-specific ERP.",
+    badge: "Built for Daily Use",
   },
   {
     icon: Lock,
-    title: "Clear IP Ownership Terms",
-    desc: "Custom deliverables, configurations, and source code are governed by clear, agreed contract terms with no hidden platform lock-in.",
+    title: "Human Oversight & Clear Terms",
+    desc: "AI workflows include human escalation paths, and project scope, support expectations, and IP ownership are defined clearly in your agreement.",
     badge: "Agreement-Backed",
   },
 ];
@@ -42,36 +42,36 @@ export function WhyChooseUs() {
           {/* Left: Bold Editorial Statement (Sticky on Desktop) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-mono font-semibold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5" /> {sec.badge || "Built for Discerning Founders"}
+              <ShieldCheck className="w-3.5 h-3.5" /> {sec.badge || "HOW WE WORK"}
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
-              {sec.title || "Senior Talent. Direct Access."} <br />
+              {sec.title || "Direct Collaboration."} <br />
               <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                {sec.titleAccent || "Zero Lock-In."}
+                {sec.titleAccent || "Practical Delivery."}
               </span>
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              {sec.subtitle || "We are not a faceless outsourcing body shop, and we don’t pad meetings with layers of non-technical account managers. We are a tight collective of senior engineers, product designers, and growth directors who treat your business like our own."}
+              {sec.subtitle || "You work directly with the team planning and building your AI workflows or business software—with clear scope, realistic expectations, and human oversight where it matters."}
             </p>
 
             <div className="p-5 rounded-2xl bg-[#0b132b] border border-slate-800 space-y-3">
               <div className="text-xs font-mono uppercase tracking-wider text-[#27e2c4] font-bold">
-                Our Delivery Approach
+                Our Working Approach
               </div>
               <div className="space-y-2 text-xs text-slate-300">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
-                  <span>Prompt response during business hours</span>
+                  <span>Direct communication with the builders</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
-                  <span>Direct communication channel with lead builders</span>
+                  <span>Clear written scope and realistic expectations</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#27e2c4] shrink-0" />
-                  <span>30-day post-launch support window</span>
+                  <span>Human oversight and escalation in AI workflows</span>
                 </div>
               </div>
             </div>

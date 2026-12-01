@@ -4,62 +4,62 @@ import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSiteSettings } from "@/lib/cms-store";
 
-// Curated AI & Business Software capability previews for the interactive hero showcase
+// Illustrative AI & Business Software use-case previews for the interactive hero stage
 const FEATURED_WORKS = [
   {
     id: "whatsapp-messenger-ai",
     tabLabel: "WhatsApp & FB AI",
-    client: "Customer Communication",
-    discipline: "WhatsApp & Messenger AI Assistant",
-    title: "Automated Customer Replies & Inquiry Handling",
+    client: "Illustrative Preview",
+    discipline: "Retail & Service Inquiries",
+    title: "Answer Product Questions & Escalate Complex Requests",
     description:
-      "Respond to customer questions automatically on WhatsApp and Messenger, share product and service details, and route conversations to your team when needed.",
+      "Example use case: An assistant configured with your catalog and FAQs replies to routine customer messages and hands off custom quotes to staff.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
-    metricValue: "24/7",
-    metricLabel: "Automated Replies",
-    secondaryMetric: "Human Handoff Ready",
+    metricValue: "Use Case",
+    metricLabel: "Customer Messaging",
+    secondaryMetric: "Human Handoff Supported",
     techStack: ["WhatsApp", "Messenger", "Product FAQ", "Team Escalation"],
   },
   {
     id: "lead-appointment-ai",
     tabLabel: "Lead & Booking AI",
-    client: "Lead & Scheduling",
-    discipline: "AI Lead & Appointment Assistant",
-    title: "Capture Inquiries & Qualify Prospects Automatically",
+    client: "Illustrative Preview",
+    discipline: "Salons, Clinics & B2B",
+    title: "Qualify Incoming Leads & Structure Booking Requests",
     description:
-      "Qualify incoming inquiries, organize key lead information, and assist customers with appointment requests without manual back-and-forth.",
+      "Example use case: Guided questions capture service interest, branch or location, and preferred timing before routing a clean summary to your team.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
-    metricValue: "AI",
+    metricValue: "Use Case",
     metricLabel: "Lead Qualification",
-    secondaryMetric: "Appointment Assistance",
+    secondaryMetric: "Appointment Requests",
     techStack: ["Lead Capture", "Qualification", "Booking Requests", "Organized Leads"],
   },
   {
     id: "workflow-automation",
     tabLabel: "Workflow AI",
-    client: "Operations Automation",
-    discipline: "Workflow Automation",
-    title: "Reduce Repetitive Tasks Across Daily Operations",
+    client: "Illustrative Preview",
+    discipline: "Internal Operations",
+    title: "Route Inquiries & Automate Repetitive Follow-Ups",
     description:
-      "Streamline everyday business processes with practical workflow automation tailored to how your team receives inquiries and manages tasks.",
+      "Example use case: Connect form submissions and inquiry statuses to internal notifications and spreadsheets to reduce manual copy-paste work.",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85",
-    metricValue: "Custom",
+    metricValue: "Use Case",
     metricLabel: "Process Workflows",
-    secondaryMetric: "Less Manual Work",
+    secondaryMetric: "Client-Specific Setup",
     techStack: ["Process Routing", "Task Automation", "Notifications", "Custom Flows"],
   },
   {
     id: "business-software-suite",
     tabLabel: "Business Software",
-    client: "4 Independent Platforms",
-    discipline: "Purpose-Built Business Systems",
+    client: "4 Independent Products",
+    discipline: "Standalone Industry Platforms",
     title: "E-commerce + POS, Parlour, Real Estate & Manufacturing ERP",
     description:
-      "Dedicated software platforms built to simplify daily operations across retail, salons, property development, and manufacturing.",
+      "Four separate software products built for distinct industries—each deployed independently around your team's daily workflow.",
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85",
     metricValue: "4",
-    metricLabel: "Software Products",
-    secondaryMetric: "Independent Systems",
+    metricLabel: "Independent Systems",
+    secondaryMetric: "No Forced Bundle",
     techStack: ["E-commerce + POS", "Parlour / Salon", "Real Estate ERP", "Manufacturing ERP"],
   },
 ];
@@ -222,7 +222,7 @@ export function Hero() {
                 <span className="h-3 w-3 rounded-full bg-amber-500/70 inline-block" />
                 <span className="h-3 w-3 rounded-full bg-emerald-500/70 inline-block" />
                 <span className="ml-2 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 hidden sm:inline">
-                  AI &amp; Software Capabilities
+                  Illustrative Capability Preview
                 </span>
               </div>
 

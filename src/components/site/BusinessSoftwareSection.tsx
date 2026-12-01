@@ -111,13 +111,16 @@ export function BusinessSoftwareSection() {
               const hasValidDemo = Boolean(demoHref && /^https?:\/\//i.test(demoHref));
               const hasValidLive = Boolean(liveHref && /^https?:\/\//i.test(liveHref));
 
+              const audienceText =
+                product.target_audience?.[0] || product.positioning || product.tagline;
+
               return (
                 <div
                   key={product.slug}
                   className="group relative overflow-hidden rounded-3xl bg-[#0b132b] border border-slate-800/80 transition-all duration-300 hover:border-[#27e2c4]/40 hover:-translate-y-1 shadow-xl flex flex-col justify-between p-6 sm:p-8"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-4 mb-6">
+                    <div className="flex items-start justify-between gap-4 mb-5">
                       <div
                         className="flex items-center justify-center rounded-2xl transition-transform duration-500 group-hover:scale-110 shrink-0"
                         style={{
@@ -138,12 +141,15 @@ export function BusinessSoftwareSection() {
                     <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#27e2c4] transition-colors">
                       {product.name}
                     </h3>
+                    <div className="mt-1.5 text-xs font-mono text-[#27e2c4]/90">
+                      For: {audienceText}
+                    </div>
                     <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
                       {product.description}
                     </p>
 
                     <ul className="mt-5 space-y-2">
-                      {product.features.map((f) => (
+                      {product.features.slice(0, 3).map((f) => (
                         <li key={f} className="flex items-start gap-2.5 text-sm text-slate-200">
                           <span className="mt-0.5 w-4 h-4 rounded-full bg-[#27e2c4]/15 border border-[#27e2c4]/40 flex items-center justify-center shrink-0 p-0.5">
                             <Check className="w-3 h-3 text-[#27e2c4] stroke-[3]" />
@@ -164,7 +170,7 @@ export function BusinessSoftwareSection() {
                       <ArrowRight className="w-4 h-4" />
                     </Link>
 
-                    {hasValidDemo && (
+                    {hasValidDemo ? (
                       <a
                         href={demoHref!}
                         target="_blank"
@@ -174,6 +180,13 @@ export function BusinessSoftwareSection() {
                         <span>View Demo</span>
                         <ExternalLink className="w-3.5 h-3.5 text-[#27e2c4]" />
                       </a>
+                    ) : (
+                      <Link
+                        to="/contact"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#27e2c4]/40 px-4 py-2.5 rounded-xl transition-colors"
+                      >
+                        <span>Request Demo</span>
+                      </Link>
                     )}
 
                     {hasValidLive && (

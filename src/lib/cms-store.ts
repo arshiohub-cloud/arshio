@@ -132,12 +132,12 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
       "Supporting growth capabilities—Search Engine Optimization, Paid Advertising, Lead Generation, and Digital Marketing Strategy—built to feed your AI and software systems.",
   },
   whyChooseUsSection: {
-    badge: "BUILT FOR DISCERNING FOUNDERS",
-    title: "Senior Talent. Direct Access.",
-    titleAccent: "Zero Lock-In.",
+    badge: "HOW WE WORK",
+    title: "Direct Collaboration.",
+    titleAccent: "Practical Delivery.",
     subtitle:
-      "We are not a faceless outsourcing body shop, and we don’t pad meetings with layers of non-technical account managers. We are a tight collective of senior engineers, product designers, and growth directors.",
-    guarantee: "Clear IP ownership terms, agreed project milestones, and a 30-day post-launch support window.",
+      "You work directly with the team planning and building your AI workflows or business software—with clear scope, realistic expectations, and human oversight where it matters.",
+    guarantee: "Written project scope, agreed milestones, and IP ownership terms defined in your agreement.",
   },
   aboutPage: {
     badge: "WHO WE ARE",
