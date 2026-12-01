@@ -96,8 +96,8 @@ const CORE_CATEGORIES = [
       "Appointment request assistance",
       "Cleaner sales & consultation handoff",
     ],
-    ctaLabel: "Request a Custom Quote",
-    to: "/contact" as const,
+    ctaLabel: "Explore Lead Automation",
+    to: "/ai-lead-automation" as const,
   },
   {
     badge: "Operations",
@@ -110,8 +110,8 @@ const CORE_CATEGORIES = [
       "Structured data handoff",
       "Custom process automation opportunities",
     ],
-    ctaLabel: "Discuss Your Workflow",
-    to: "/contact" as const,
+    ctaLabel: "Explore Workflow Automation",
+    to: "/workflow-automation" as const,
   },
 ];
 

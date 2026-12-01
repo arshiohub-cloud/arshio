@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiAutomationRouteImport } from './routes/ai-automation'
+import { Route as AiLeadAutomationRouteImport } from './routes/ai-lead-automation'
 import { Route as AiWhatsappAssistantRouteImport } from './routes/ai-whatsapp-assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CareersRouteImport } from './routes/careers'
@@ -22,6 +23,7 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as WorkflowAutomationRouteImport } from './routes/workflow-automation'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as AdminEmailRouteImport } from './routes/admin.email'
@@ -55,6 +57,11 @@ const AboutRoute = AboutRouteImport.update({
 const AiAutomationRoute = AiAutomationRouteImport.update({
   id: '/ai-automation',
   path: '/ai-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiLeadAutomationRoute = AiLeadAutomationRouteImport.update({
+  id: '/ai-lead-automation',
+  path: '/ai-lead-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiWhatsappAssistantRoute = AiWhatsappAssistantRouteImport.update({
@@ -100,6 +107,11 @@ const ProcessRoute = ProcessRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkflowAutomationRoute = WorkflowAutomationRouteImport.update({
+  id: '/workflow-automation',
+  path: '/workflow-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -186,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-automation': typeof AiAutomationRoute
+  '/ai-lead-automation': typeof AiLeadAutomationRoute
   '/ai-whatsapp-assistant': typeof AiWhatsappAssistantRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
@@ -195,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/workflow-automation': typeof WorkflowAutomationRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
   '/admin/engagements': typeof AdminEngagementsRouteWithChildren
@@ -215,6 +229,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-automation': typeof AiAutomationRoute
+  '/ai-lead-automation': typeof AiLeadAutomationRoute
   '/ai-whatsapp-assistant': typeof AiWhatsappAssistantRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
@@ -224,6 +239,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/workflow-automation': typeof WorkflowAutomationRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
   '/admin/engagements': typeof AdminEngagementsRouteWithChildren
@@ -246,6 +262,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/ai-automation': typeof AiAutomationRoute
+  '/ai-lead-automation': typeof AiLeadAutomationRoute
   '/ai-whatsapp-assistant': typeof AiWhatsappAssistantRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
@@ -255,6 +272,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/workflow-automation': typeof WorkflowAutomationRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
   '/admin/engagements': typeof AdminEngagementsRouteWithChildren
@@ -277,6 +295,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-automation'
+    | '/ai-lead-automation'
     | '/ai-whatsapp-assistant'
     | '/auth'
     | '/careers'
@@ -286,6 +305,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/process'
     | '/services'
+    | '/workflow-automation'
     | '/admin/dashboard'
     | '/admin/email'
     | '/admin/engagements'
@@ -306,6 +326,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-automation'
+    | '/ai-lead-automation'
     | '/ai-whatsapp-assistant'
     | '/auth'
     | '/careers'
@@ -315,6 +336,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/process'
     | '/services'
+    | '/workflow-automation'
     | '/admin/dashboard'
     | '/admin/email'
     | '/admin/engagements'
@@ -336,6 +358,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/ai-automation'
+    | '/ai-lead-automation'
     | '/ai-whatsapp-assistant'
     | '/auth'
     | '/careers'
@@ -345,6 +368,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/process'
     | '/services'
+    | '/workflow-automation'
     | '/admin/dashboard'
     | '/admin/email'
     | '/admin/engagements'
@@ -367,6 +391,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AiAutomationRoute: typeof AiAutomationRoute
+  AiLeadAutomationRoute: typeof AiLeadAutomationRoute
   AiWhatsappAssistantRoute: typeof AiWhatsappAssistantRoute
   AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
@@ -376,6 +401,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
+  WorkflowAutomationRoute: typeof WorkflowAutomationRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminEmailRoute: typeof AdminEmailRoute
   AdminEngagementsRoute: typeof AdminEngagementsRouteWithChildren
@@ -415,6 +441,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-automation'
       fullPath: '/ai-automation'
       preLoaderRoute: typeof AiAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-lead-automation': {
+      id: '/ai-lead-automation'
+      path: '/ai-lead-automation'
+      fullPath: '/ai-lead-automation'
+      preLoaderRoute: typeof AiLeadAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-whatsapp-assistant': {
@@ -478,6 +511,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workflow-automation': {
+      id: '/workflow-automation'
+      path: '/workflow-automation'
+      fullPath: '/workflow-automation'
+      preLoaderRoute: typeof WorkflowAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -623,6 +663,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AiAutomationRoute: AiAutomationRoute,
+  AiLeadAutomationRoute: AiLeadAutomationRoute,
   AiWhatsappAssistantRoute: AiWhatsappAssistantRoute,
   AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
@@ -632,6 +673,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
+  WorkflowAutomationRoute: WorkflowAutomationRoute,
   AdminDashboardRoute: AdminDashboardRoute,
   AdminEmailRoute: AdminEmailRoute,
   AdminEngagementsRoute: AdminEngagementsRouteWithChildren,

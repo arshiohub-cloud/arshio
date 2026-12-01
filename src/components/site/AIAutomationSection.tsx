@@ -29,7 +29,7 @@ const AI_SERVICES = [
       "Organized lead information.",
     ],
     ctaLabel: "Explore Lead Automation",
-    to: "/ai-automation" as const,
+    to: "/ai-lead-automation" as const,
   },
   {
     icon: Workflow,
@@ -42,8 +42,8 @@ const AI_SERVICES = [
       "Business process assistance.",
       "Custom automation opportunities.",
     ],
-    ctaLabel: "Discuss Your Workflow",
-    to: "/contact" as const,
+    ctaLabel: "Explore Workflow Automation",
+    to: "/workflow-automation" as const,
   },
 ];
 
