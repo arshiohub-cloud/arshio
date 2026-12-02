@@ -39,24 +39,15 @@ export function Footer() {
               <p className="mt-4 text-sm text-white/50 leading-relaxed max-w-xs">
                 AI automation and business software built for growing teams. Tailored proposals, clear project scope, and transparent communication.
               </p>
-              {/* Newsletter */}
-              <form
-                onSubmit={(e) => e.preventDefault()}
-                className="mt-6 flex gap-2"
-              >
-                <input
-                  type="email"
-                  placeholder="Your email"
-                  className="flex-1 rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#2DE0C6]/40 focus:ring-1 focus:ring-[#2DE0C6]/20 transition-colors"
-                />
-                <button
-                  type="submit"
-                  className="rounded-lg bg-[#2DE0C6] px-3 py-2 text-sm font-semibold text-[#050A18] hover:bg-[#2DE0C6]/90 transition-colors"
-                  aria-label="Subscribe to newsletter"
+              <div className="mt-6">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#2DE0C6] px-4 py-2 text-xs sm:text-sm font-semibold text-[#050A18] hover:bg-[#2DE0C6]/90 transition-colors"
                 >
+                  <span>Request a Consultation</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
-              </form>
+                </Link>
+              </div>
             </div>
 
             {/* Col 2: Quick Links */}
@@ -147,9 +138,9 @@ export function Footer() {
           <p className="text-xs text-white/30">
             &copy; {new Date().getFullYear()} Arshio Digital Agency. All rights reserved.
           </p>
-          <div className="flex gap-4 text-xs text-white/30">
-            <a href="#" className="hover:text-white/60 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white/60 transition-colors">Terms of Service</a>
+          <div className="flex gap-4 text-xs text-white/50">
+            <Link to="/privacy" className="hover:text-[#2DE0C6] transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-[#2DE0C6] transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

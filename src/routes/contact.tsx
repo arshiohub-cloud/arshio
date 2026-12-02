@@ -12,8 +12,8 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { title: "Contact Us — Book a Free Discovery Call | Arshio Digital Agency" },
       { name: "description", content: "Get in touch with Arshio Digital Agency. Book a free 30-minute discovery call for Custom ERP, Web Development, Mobile Apps, UI/UX, and Digital Marketing." },
-      { property: "og:title", content: "Contact Arshio Digital Agency" },
-      { property: "og:description", content: "Let's build your next digital asset. Fast 24-hour response." },
+      { property: "og:title", content: "Contact Arshio" },
+      { property: "og:description", content: "Get in touch with Arshio for AI automation and business software tailored to your workflow." },
     ],
   }),
   component: ContactPage,

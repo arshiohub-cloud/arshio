@@ -21,8 +21,10 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EstimatorRouteImport } from './routes/estimator'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkflowAutomationRouteImport } from './routes/workflow-automation'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
@@ -99,6 +101,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProcessRoute = ProcessRouteImport.update({
   id: '/process',
   path: '/process',
@@ -107,6 +114,11 @@ const ProcessRoute = ProcessRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkflowAutomationRoute = WorkflowAutomationRouteImport.update({
@@ -206,8 +218,10 @@ export interface FileRoutesByFullPath {
   '/estimator': typeof EstimatorRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/workflow-automation': typeof WorkflowAutomationRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
@@ -237,8 +251,10 @@ export interface FileRoutesByTo {
   '/estimator': typeof EstimatorRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/workflow-automation': typeof WorkflowAutomationRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
@@ -270,8 +286,10 @@ export interface FileRoutesById {
   '/estimator': typeof EstimatorRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
   '/workflow-automation': typeof WorkflowAutomationRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/email': typeof AdminEmailRoute
@@ -303,8 +321,10 @@ export interface FileRouteTypes {
     | '/estimator'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
     | '/process'
     | '/services'
+    | '/terms'
     | '/workflow-automation'
     | '/admin/dashboard'
     | '/admin/email'
@@ -334,8 +354,10 @@ export interface FileRouteTypes {
     | '/estimator'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
     | '/process'
     | '/services'
+    | '/terms'
     | '/workflow-automation'
     | '/admin/dashboard'
     | '/admin/email'
@@ -366,8 +388,10 @@ export interface FileRouteTypes {
     | '/estimator'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
     | '/process'
     | '/services'
+    | '/terms'
     | '/workflow-automation'
     | '/admin/dashboard'
     | '/admin/email'
@@ -399,8 +423,10 @@ export interface RootRouteChildren {
   EstimatorRoute: typeof EstimatorRoute
   PortfolioRoute: typeof PortfolioRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
+  TermsRoute: typeof TermsRoute
   WorkflowAutomationRoute: typeof WorkflowAutomationRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminEmailRoute: typeof AdminEmailRoute
@@ -499,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/process': {
       id: '/process'
       path: '/process'
@@ -511,6 +544,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workflow-automation': {
@@ -671,8 +711,10 @@ const rootRouteChildren: RootRouteChildren = {
   EstimatorRoute: EstimatorRoute,
   PortfolioRoute: PortfolioRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
+  TermsRoute: TermsRoute,
   WorkflowAutomationRoute: WorkflowAutomationRoute,
   AdminDashboardRoute: AdminDashboardRoute,
   AdminEmailRoute: AdminEmailRoute,

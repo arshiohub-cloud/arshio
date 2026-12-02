@@ -1298,7 +1298,9 @@ function SettingsAndCMSPage() {
 
             <div className="p-3 rounded-xl bg-[#070d1e] border border-slate-800 font-mono text-[11px] truncate">
               <div className="text-slate-500 text-[10px] uppercase">Supabase Endpoint</div>
-              <div className="text-slate-300 mt-0.5">https://crnxteiwdkruuwfhxkni.supabase.co</div>
+              <div className="text-slate-300 mt-0.5">
+                {import.meta.env.VITE_SUPABASE_URL || "https://hirbsttkmeevqnwibsfe.supabase.co"}
+              </div>
             </div>
           </div>
         </AdminCard>

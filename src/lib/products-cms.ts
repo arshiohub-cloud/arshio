@@ -150,25 +150,58 @@ async function tryApiFetch<T>(
   }
 }
 
-export async function fetchPublishedProducts(): Promise<CmsProductRecord[]> {
-  const apiRes = await tryApiFetch<{ products?: Record<string, unknown>[] }>("/api/cms-products");
-  if (apiRes.available) {
-    if (apiRes.error) throw new Error(apiRes.error);
-    return (apiRes.data?.products ?? []).map(mapRow);
+let publishedCache: { data: CmsProductRecord[]; timestamp: number } | null = null;
+let publishedInFlight: Promise<CmsProductRecord[]> | null = null;
+const PUBLISHED_CACHE_TTL_MS = 30_000;
+
+export function invalidatePublishedProductsCache(): void {
+  publishedCache = null;
+  publishedInFlight = null;
+}
+
+export async function fetchPublishedProducts(forceRefresh = false): Promise<CmsProductRecord[]> {
+  if (
+    !forceRefresh &&
+    publishedCache &&
+    Date.now() - publishedCache.timestamp < PUBLISHED_CACHE_TTL_MS
+  ) {
+    return publishedCache.data;
   }
 
-  const { data, error } = await supabase
-    .from("cms_products")
-    .select("*")
-    .eq("published", true)
-    .order("display_order", { ascending: true })
-    .order("created_at", { ascending: true });
-
-  if (error) {
-    throw new Error(error.message || "Unable to load published products from Supabase.");
+  if (!forceRefresh && publishedInFlight) {
+    return publishedInFlight;
   }
 
-  return (data ?? []).map((row) => mapRow(row as unknown as Record<string, unknown>));
+  publishedInFlight = (async () => {
+    try {
+      const apiRes = await tryApiFetch<{ products?: Record<string, unknown>[] }>("/api/cms-products");
+      if (apiRes.available) {
+        if (apiRes.error) throw new Error(apiRes.error);
+        const mapped = (apiRes.data?.products ?? []).map(mapRow);
+        publishedCache = { data: mapped, timestamp: Date.now() };
+        return mapped;
+      }
+
+      const { data, error } = await supabase
+        .from("cms_products")
+        .select("*")
+        .eq("published", true)
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        throw new Error(error.message || "Unable to load published products from Supabase.");
+      }
+
+      const mapped = (data ?? []).map((row) => mapRow(row as unknown as Record<string, unknown>));
+      publishedCache = { data: mapped, timestamp: Date.now() };
+      return mapped;
+    } finally {
+      publishedInFlight = null;
+    }
+  })();
+
+  return publishedInFlight;
 }
 
 export async function fetchPublishedProductBySlug(slug: string): Promise<CmsProductRecord | null> {
@@ -254,6 +287,7 @@ export async function saveAdminProduct(product: CmsProductRecord): Promise<CmsPr
   if (apiRes.available) {
     if (apiRes.error) throw new Error(apiRes.error);
     if (!apiRes.data?.product) throw new Error("Server did not return updated product.");
+    invalidatePublishedProductsCache();
     return mapRow(apiRes.data.product);
   }
 
@@ -271,6 +305,7 @@ export async function saveAdminProduct(product: CmsProductRecord): Promise<CmsPr
     throw new Error(error.message || "Failed to save product to Supabase.");
   }
 
+  invalidatePublishedProductsCache();
   return mapRow(data as unknown as Record<string, unknown>);
 }
 
@@ -296,6 +331,7 @@ export async function createAdminProduct(
   if (apiRes.available) {
     if (apiRes.error) throw new Error(apiRes.error);
     if (!apiRes.data?.product) throw new Error("Server did not return created product.");
+    invalidatePublishedProductsCache();
     return mapRow(apiRes.data.product);
   }
 
@@ -312,6 +348,7 @@ export async function createAdminProduct(
     throw new Error(error.message || "Failed to create product in Supabase.");
   }
 
+  invalidatePublishedProductsCache();
   return mapRow(data as unknown as Record<string, unknown>);
 }
 
@@ -329,6 +366,7 @@ export async function deleteAdminProduct(id: string): Promise<void> {
 
   if (apiRes.available) {
     if (apiRes.error) throw new Error(apiRes.error);
+    invalidatePublishedProductsCache();
     return;
   }
 
@@ -336,6 +374,7 @@ export async function deleteAdminProduct(id: string): Promise<void> {
   if (error) {
     throw new Error(error.message || "Failed to delete product from Supabase.");
   }
+  invalidatePublishedProductsCache();
 }
 
 export type LocalProductDiff = {
@@ -407,11 +446,11 @@ export function usePublishedProducts() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (forceRefresh = false) => {
     setLoading(true);
     setError(null);
     try {
-      const rows = await fetchPublishedProducts();
+      const rows = await fetchPublishedProducts(forceRefresh);
       setProducts(rows);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load business software products.");
@@ -421,10 +460,10 @@ export function usePublishedProducts() {
   }, []);
 
   useEffect(() => {
-    void load();
+    void load(false);
   }, [load]);
 
-  return { products, loading, error, reload: load };
+  return { products, loading, error, reload: () => load(true) };
 }
 
 export function usePublishedProduct(slug: string) {
@@ -433,11 +472,11 @@ export function usePublishedProduct(slug: string) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (forceRefresh = false) => {
     setLoading(true);
     setError(null);
     try {
-      const rows = await fetchPublishedProducts();
+      const rows = await fetchPublishedProducts(forceRefresh);
       const match = rows.find((p) => p.slug === slug) ?? null;
       setProduct(match);
       setOtherProducts(rows.filter((p) => p.slug !== slug));
@@ -449,8 +488,8 @@ export function usePublishedProduct(slug: string) {
   }, [slug]);
 
   useEffect(() => {
-    void load();
+    void load(false);
   }, [load]);
 
-  return { product, otherProducts, loading, error, reload: load };
+  return { product, otherProducts, loading, error, reload: () => load(true) };
 }
