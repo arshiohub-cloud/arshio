@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSiteSettings } from "@/lib/cms-store";
+import { useCapabilityPreviews } from "@/lib/previews-cms";
 
 // Illustrative AI & Business Software use-case previews for the interactive hero stage
 const FEATURED_WORKS = [
@@ -79,12 +80,21 @@ const CAPABILITY_MARQUEE = [
 
 export function Hero() {
   const [settings] = useSiteSettings();
+  const { previews: cmsPreviews } = useCapabilityPreviews();
   const hero = settings.hero;
   const prefersReduced = useReducedMotion();
 
   // Active featured flagship project
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
-  const activeProject = FEATURED_WORKS[activeProjectIdx];
+  const baseProject = FEATURED_WORKS[activeProjectIdx];
+  const matchedCmsPreview = cmsPreviews.find(
+    (p) => p.tab_key === baseProject.id && p.published && p.image_url
+  );
+  const activeProject = {
+    ...baseProject,
+    image: matchedCmsPreview?.image_url || baseProject.image,
+    imageAlt: matchedCmsPreview?.alt_text?.trim() || baseProject.title,
+  };
 
   // Subtle interactive mouse spotlight on hover
   const stageRef = useRef<HTMLDivElement>(null);
@@ -261,7 +271,7 @@ export function Hero() {
                 >
                   <img
                     src={activeProject.image}
-                    alt={activeProject.title}
+                    alt={activeProject.imageAlt}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   {/* Subtle Cinematic Vignette Overlay */}

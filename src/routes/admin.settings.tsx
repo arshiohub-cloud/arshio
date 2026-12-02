@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
+import { CapabilityPreviewsAdminSection } from "@/components/admin/CapabilityPreviewsAdminSection";
 import { useSiteSettings, type SiteSettings } from "@/lib/cms-store";
 import { usePortfolioProjects } from "@/lib/projects-store";
 import {
@@ -352,7 +353,8 @@ function SettingsAndCMSPage() {
       {/* TAB 1: PAGE SECTIONS CMS (HERO, SERVICES, WHY US, ABOUT, PRICING)           */}
       {/* ========================================================================= */}
       {activeTab === "cms" && (
-        <form onSubmit={handleSaveCMS} className="space-y-8 animate-fade-in">
+        <div className="space-y-8 animate-fade-in">
+          <form onSubmit={handleSaveCMS} className="space-y-8">
           {/* Section 1: Homepage Hero Section */}
           <AdminCard className="p-6 sm:p-8">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
@@ -966,6 +968,10 @@ function SettingsAndCMSPage() {
             </button>
           </div>
         </form>
+
+          {/* Section 5: Illustrative Capability Preview (Supabase Storage + DB) */}
+          <CapabilityPreviewsAdminSection />
+        </div>
       )}
 
       {/* ========================================================================= */}
