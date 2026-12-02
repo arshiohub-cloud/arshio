@@ -9,8 +9,8 @@ import {
   Info,
   Layers,
   ShieldCheck,
-  Sparkles,
   UserCheck,
+  Workflow,
   Wrench,
 } from "lucide-react";
 import { TopBar } from "@/components/site/TopBar";
@@ -111,7 +111,7 @@ const CAPABILITY_TIERS = [
   {
     badge: "Requires External Integration",
     badgeColor: "text-amber-300 bg-amber-400/10 border-amber-400/30",
-    icon: Sparkles,
+    icon: Workflow,
     title: "Requires External API / Tool Setup",
     desc: "Depends on connecting your chosen calendar, CRM, or notification channels during implementation.",
     items: [

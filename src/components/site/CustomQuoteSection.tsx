@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MessageSquare, Sparkles } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 
 export function CustomQuoteSection({ secondaryTo }: { secondaryTo?: "/contact" }) {
@@ -18,8 +18,8 @@ export function CustomQuoteSection({ secondaryTo }: { secondaryTo?: "/contact" }
 
       <div ref={ref} className="fade-up max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="relative rounded-3xl bg-[#0b132b]/90 border border-slate-800/90 p-8 sm:p-14 text-center backdrop-blur-xl shadow-[0_25px_80px_-20px_rgba(0,0,0,0.8),0_0_40px_rgba(39,226,196,0.08)] overflow-hidden">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-5 font-mono">
-            <Sparkles className="w-3.5 h-3.5" /> Tailored Solutions &amp; Proposals
+          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-5 font-mono">
+            Tailored Solutions &amp; Proposals
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-3xl mx-auto">

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function EstimatorBannerCTA() {
   return (
@@ -10,8 +10,8 @@ export function EstimatorBannerCTA() {
           <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#27e2c4]/10 blur-[100px] rounded-full pointer-events-none" />
 
           <div className="space-y-3 text-center md:text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#27e2c4]/10 text-[#27e2c4] border border-[#27e2c4]/30 text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" /> Zero-Obligation Strategy Session
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#27e2c4]/10 text-[#27e2c4] border border-[#27e2c4]/30 text-xs font-bold uppercase tracking-wider">
+              Zero-Obligation Strategy Session
             </div>
             <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug">
               Have a Project in Mind? <br />

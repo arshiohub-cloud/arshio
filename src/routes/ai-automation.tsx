@@ -7,7 +7,6 @@ import {
   Clock,
   Layers,
   MessageSquareOff,
-  Sparkles,
   Workflow,
   Zap,
 } from "lucide-react";
@@ -227,8 +226,8 @@ function AIAutomationPage() {
             />
 
             <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-mono font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> AI AUTOMATION STUDIO
+              <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-mono font-semibold uppercase tracking-wider mb-6">
+                AI AUTOMATION STUDIO
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white font-display">

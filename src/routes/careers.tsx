@@ -4,7 +4,6 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
 import {
-  Sparkles,
   Briefcase,
   Globe,
   DollarSign,
@@ -128,8 +127,8 @@ function CareersPage() {
           {/* Page Hero */}
           <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> Join Our Engineering & Creative Team
+              <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
+                Join Our Engineering & Creative Team
               </div>
               <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
                 Build High-Impact Assets. <br />

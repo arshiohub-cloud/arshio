@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, CalendarCheck, Check, Sparkles, Workflow } from "lucide-react";
+import { ArrowRight, Bot, CalendarCheck, Check, Workflow } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 
 const AI_SERVICES = [
@@ -71,8 +71,8 @@ export function AIAutomationSection() {
       <div ref={ref} className="fade-up relative max-w-7xl mx-auto px-4 sm:px-6">
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
-              <Sparkles className="w-3.5 h-3.5" /> INTELLIGENT BUSINESS AUTOMATION
+            <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
+              BUSINESS AUTOMATION
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
               Let AI Handle the Repetitive Work.{" "}

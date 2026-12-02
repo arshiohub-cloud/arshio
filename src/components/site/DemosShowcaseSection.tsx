@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Layers,
   MessageSquare,
-  Sparkles,
   UserCheck,
 } from "lucide-react";
 import { usePublishedProducts } from "@/lib/products-cms";
@@ -92,8 +91,8 @@ export function DemosShowcaseSection() {
 
       <div ref={ref} className="fade-up relative max-w-7xl mx-auto px-4 sm:px-6">
         <header className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
-            <Sparkles className="w-3.5 h-3.5" /> PRODUCT DEMOS &amp; PREVIEWS
+          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4 font-mono">
+            PRODUCT DEMOS &amp; PREVIEWS
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
             See How the Systems{" "}

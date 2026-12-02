@@ -1,4 +1,4 @@
-import { Star, ShieldCheck, CheckCircle2, Quote, Sparkles } from "lucide-react";
+import { Star, ShieldCheck, CheckCircle2, Quote } from "lucide-react";
 
 export type TestimonialItem = {
   id: string;
@@ -147,8 +147,8 @@ export function TestimonialsSection() {
 
         {/* Honest Preview Banner */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-slate-400">
-          <span className="text-[#27e2c4] bg-[#27e2c4]/10 px-3 py-1 rounded-full border border-[#27e2c4]/20 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" /> Placeholder Showcase — Verified Reviews Coming Soon
+          <span className="text-[#27e2c4] bg-[#27e2c4]/10 px-3 py-1 rounded-full border border-[#27e2c4]/20 inline-flex items-center">
+            Placeholder Showcase — Verified Reviews Coming Soon
           </span>
         </div>
       </div>

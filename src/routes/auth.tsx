@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Mail, Lock, User, Sparkles, Shield, UserRound } from "lucide-react";
+import { Mail, Lock, User, Shield, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
@@ -129,7 +129,7 @@ function AuthPage() {
               className="w-9 h-9 rounded-xl flex items-center justify-center"
               style={{ background: `linear-gradient(135deg, ${accentFrom}, ${accentTo})` }}
             >
-              <Sparkles className="w-4 h-4 text-[#091124]" />
+              <Shield className="w-4 h-4 text-[#091124]" />
             </div>
             <span className="font-semibold text-lg tracking-tight">Arshio</span>
           </div>

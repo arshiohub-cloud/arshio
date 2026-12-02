@@ -7,7 +7,7 @@ import { SERVICES } from "@/data/services";
 import { EstimatorBannerCTA } from "@/components/site/EstimatorBannerCTA";
 import { ContactForm } from "@/components/site/ContactForm";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
-import { ArrowRight, Check, Sparkles, ShieldCheck, Layers, FileCode, Clock } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck, Layers, FileCode, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Tech stack mappings for each service pillar to eliminate generic AI vibe
@@ -62,8 +62,8 @@ function ServicesPage() {
           {/* Page Hero */}
           <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> Full-Spectrum Digital Capabilities
+              <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
+                Full-Spectrum Digital Capabilities
               </div>
               <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
                 Six Specialized Pillars Built to <br />

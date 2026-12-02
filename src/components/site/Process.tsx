@@ -1,4 +1,4 @@
-import { Search, Palette, Code, Rocket, Sparkles } from "lucide-react";
+import { Search, Palette, Code, Rocket } from "lucide-react";
 
 const steps = [
   {
@@ -32,8 +32,8 @@ export function Process() {
     <section id="process" className="py-24 bg-transparent border-b border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Proven Workflow
+          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
+            Proven Workflow
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Our 4-Step Working <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">Process</span>

@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { ArrowRight, ArrowUpRight, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSiteSettings } from "@/lib/cms-store";

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Check, Send, Sparkles } from "lucide-react";
+import { Check, Send } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 import { submitInquiry } from "@/lib/inquiry-client";
 
@@ -30,8 +30,8 @@ export function ContactForm() {
         className="fade-up relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center"
       >
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Request a Tailored Proposal
+          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
+            Request a Tailored Proposal
           </div>
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
             Ready to Automate &amp; <br />

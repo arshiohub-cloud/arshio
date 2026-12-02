@@ -13,7 +13,6 @@ import {
   RefreshCw,
   Scissors,
   ShoppingBag,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { TopBar } from "@/components/site/TopBar";
@@ -201,8 +200,8 @@ function ProductDetailPage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-7 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-mono font-semibold uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5" /> {product.tagline}
+                  <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-mono font-semibold uppercase tracking-wider">
+                    {product.tagline}
                   </div>
 
                   <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight font-display">
@@ -391,8 +390,8 @@ function ProductDetailPage() {
               </div>
 
               <div className="rounded-3xl bg-[#0b132b] border border-slate-800/80 p-6 sm:p-8 space-y-5">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#27e2c4] font-bold">
-                  <Sparkles className="w-4 h-4" /> Practical Benefits
+                <div className="inline-flex items-center text-xs font-mono uppercase tracking-wider text-[#27e2c4] font-bold">
+                  Practical Benefits
                 </div>
                 <h2 className="text-2xl font-extrabold text-white">Operational Outcomes</h2>
                 <ul className="space-y-3">

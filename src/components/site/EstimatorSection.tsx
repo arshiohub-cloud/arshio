@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Sparkles, Check, Clock, ArrowRight, ShieldCheck, Layers, FileCode, Users, Zap } from "lucide-react";
+import { Check, Clock, ArrowRight, ShieldCheck, Layers, FileCode, Users, Zap } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 type Discipline = {
@@ -128,8 +128,8 @@ export function EstimatorSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Transparent Scope & Investment Guide
+          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-4">
+            Transparent Scope & Investment Guide
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Clear, Predictable <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">Investment.</span>

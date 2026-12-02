@@ -4,7 +4,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { ContactForm } from "@/components/site/ContactForm";
 import { AmbientBackground } from "@/components/site/AmbientBackground";
-import { Sparkles, Mail, Phone, MapPin, MessageSquare, Clock, ShieldCheck } from "lucide-react";
+import { Mail, Phone, MapPin, MessageSquare, Clock, ShieldCheck } from "lucide-react";
 import { useSiteSettings } from "@/lib/cms-store";
 
 export const Route = createFileRoute("/contact")({
@@ -35,8 +35,8 @@ function ContactPage() {
           {/* Page Hero */}
           <section className="relative py-20 md:py-28 bg-transparent border-b border-white/5 overflow-hidden text-center">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-3.5 h-3.5" /> {settings.responseTimeSLA || "Prompt Business-Day Response"}
+              <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-semibold uppercase tracking-wider mb-6">
+                {settings.responseTimeSLA || "Prompt Business-Day Response"}
               </div>
               <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
                 Let's Build Something <br />

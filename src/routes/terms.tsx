@@ -25,12 +25,14 @@ function TermsPage() {
         <TopBar />
         <Navbar />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-[#27e2c4] transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </Link>
+          <div>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-[#27e2c4] transition-colors mb-8"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Home
+            </Link>
+          </div>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#27e2c4]/30 bg-[#27e2c4]/10 text-[#27e2c4] text-xs font-mono font-semibold uppercase tracking-wider mb-5">
             <FileText className="w-3.5 h-3.5" /> Terms of Service
