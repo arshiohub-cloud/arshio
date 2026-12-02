@@ -8,12 +8,10 @@ import {
   ShieldCheck,
   Award,
   Users,
-  Code2,
   TrendingUp,
   ArrowRight,
   CheckCircle2,
   Cpu,
-  Palette,
   Terminal,
   Video,
 } from "lucide-react";
@@ -21,10 +19,10 @@ import {
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Arshio — Creative & Digital Software Agency" },
-      { name: "description", content: "Learn about Arshio Digital Agency. We are an all-in-one software development, UI/UX, video reels, and digital growth agency building scalable enterprise tools." },
-      { property: "og:title", content: "About Us — Arshio Digital Agency" },
-      { property: "og:description", content: "Custom ERP/CRM, Web Dev, Mobile Apps, UI/UX, Video Reels, Digital Marketing." },
+      { title: "About Arshio | AI Automation & Business Software" },
+      { name: "description", content: "Learn about Arshio. We help growing businesses automate customer communication, streamline workflows, and deploy dedicated business software." },
+      { property: "og:title", content: "About Arshio" },
+      { property: "og:description", content: "AI Automation, Custom Business Software, Workflow Automation, Web Development, and Digital Growth." },
     ],
   }),
   component: AboutPage,
@@ -56,27 +54,15 @@ const CORE_VALUES = [
 const TEAM_PILLARS = [
   {
     icon: Terminal,
-    role: "Full-Stack Software Engineers",
+    role: "Software & Automation Engineers",
     skills: ["Node.js", "Python", "PostgreSQL", "Next.js", "Docker"],
-    desc: "Architecting high-throughput custom ERPs, REST/GraphQL microservices, and sub-second web applications.",
-  },
-  {
-    icon: Palette,
-    role: "UI/UX & Product Design Directors",
-    skills: ["Figma", "Design Systems", "Mobile UI", "User Research"],
-    desc: "Crafting intuitive dark-mode interfaces, interactive mobile flows, and scalable brand component design systems.",
-  },
-  {
-    icon: Code2,
-    role: "Mobile App Developers",
-    skills: ["React Native", "Flutter", "iOS Swift", "Android Kotlin"],
-    desc: "Engineering high-performance cross-platform iOS & Android mobile applications with offline sync capability.",
+    desc: "Architecting custom business software, ERP systems, AI inquiry workflows, and web applications.",
   },
   {
     icon: Video,
     role: "Motion Editors & Growth Marketers",
     skills: ["Premiere Pro", "After Effects", "Meta Ads", "Google Ads"],
-    desc: "Creating viral short-form Reels, 3D product motion commercials, and ROI-focused digital performance campaigns.",
+    desc: "Creating commercial video reels and conversion-focused digital growth campaigns.",
   },
 ];
 
@@ -104,7 +90,7 @@ function AboutPage() {
                 </span>
               </h1>
               <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                Arshio is an all-in-one digital agency combining custom ERP software engineering, sub-second web applications, mobile apps, UI/UX design, motion reels, and performance marketing.
+                Arshio combines practical AI automation, independent business software products, custom web development, and digital growth systems for growing businesses.
               </p>
 
               {/* Capability Focus Bar */}

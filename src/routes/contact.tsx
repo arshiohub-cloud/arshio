@@ -10,8 +10,8 @@ import { useSiteSettings } from "@/lib/cms-store";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — Book a Free Discovery Call | Arshio Digital Agency" },
-      { name: "description", content: "Get in touch with Arshio Digital Agency. Book a free 30-minute discovery call for Custom ERP, Web Development, Mobile Apps, UI/UX, and Digital Marketing." },
+      { title: "Contact Us — Request a Consultation | Arshio" },
+      { name: "description", content: "Get in touch with Arshio for AI Automation, Custom Business Software, Workflow Automation, Web Development, and Digital Growth." },
       { property: "og:title", content: "Contact Arshio" },
       { property: "og:description", content: "Get in touch with Arshio for AI automation and business software tailored to your workflow." },
     ],

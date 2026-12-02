@@ -25,8 +25,8 @@ import {
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
-      { title: "Careers & Open Positions — Join Arshio Digital Agency" },
-      { name: "description", content: "Explore remote engineering, UI/UX design, motion graphics, and digital marketing careers at Arshio Digital Agency." },
+      { title: "Careers & Open Positions — Join Arshio" },
+      { name: "description", content: "Explore software engineering, AI automation, motion graphics, and digital growth careers at Arshio." },
       { property: "og:title", content: "Careers — Arshio Digital Agency" },
       { property: "og:description", content: "Build enterprise ERP software, web apps, and video reels with us." },
     ],
@@ -73,19 +73,6 @@ const OPEN_POSITIONS = [
     ],
   },
   {
-    id: "lead-uiux-designer",
-    title: "Lead UI/UX Product Designer",
-    type: "Full-Time",
-    location: "Remote (Global)",
-    department: "Design",
-    desc: "Designing dark-mode first enterprise software design systems, mobile app UI, and interactive Figma prototypes.",
-    requirements: [
-      "3+ years of UI/UX design experience for SaaS, web apps, or digital agencies.",
-      "Mastery of Figma, auto-layout, component design systems, and responsive wireframes.",
-      "Portfolio demonstrating clean typography, micro-interactions, and conversion-focused UX.",
-    ],
-  },
-  {
     id: "motion-video-editor",
     title: "Motion Graphics Artist & Reels Editor",
     type: "Full-Time / Contract",
@@ -108,7 +95,7 @@ const OPEN_POSITIONS = [
     requirements: [
       "3+ years managing paid ad budgets ($10K+/month) with proven ROAS track record.",
       "Deep understanding of GA4 analytics, Meta Pixel tracking, and ad copy testing.",
-      "Experience auditing conversion funnels and landing page UI/UX.",
+      "Experience auditing conversion funnels and landing page conversion flows.",
     ],
   },
 ];
@@ -137,7 +124,7 @@ function CareersPage() {
                 </span>
               </h1>
               <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                We are a remote-first collective of full-stack engineers, UI/UX directors, motion artists, and growth marketers building world-class products.
+                We are a remote-first collective of software engineers, automation specialists, motion artists, and growth marketers building practical business systems.
               </p>
             </div>
           </section>

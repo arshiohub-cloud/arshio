@@ -14,8 +14,6 @@ import { motion, AnimatePresence } from "framer-motion";
 const SERVICE_TECH_STACK: { [key: string]: string[] } = {
   "custom-software-erp-crm": ["Node.js", "Python", "PostgreSQL", "Docker", "AWS / Cloud", "REST / GraphQL APIs"],
   "web-development": ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Shopify", "Vercel"],
-  "mobile-app-development": ["React Native", "Flutter", "iOS App Store", "Google Play", "Firebase"],
-  "ui-ux-graphic-design": ["Figma", "Design Systems", "Wireframing", "User Research", "Adobe Suite"],
   "video-editing-motion": ["Adobe Premiere Pro", "After Effects", "Cinema 4D", "4K Mastering", "DaVinci Resolve"],
   "digital-marketing-growth": ["Meta Business Manager", "Google Ads PPC", "SEO & GEO", "Klaviyo", "GA4 Analytics"],
 };
@@ -23,10 +21,10 @@ const SERVICE_TECH_STACK: { [key: string]: string[] } = {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Our Services — Custom Software, ERP/CRM, Web & Mobile Apps | Arshio" },
-      { name: "description", content: "Explore Arshio's 6 core service pillars: Custom ERP/CRM Software, Web Development, Mobile Apps, UI/UX Design, Motion Video Editing, and Digital Marketing." },
-      { property: "og:title", content: "Core Services — Arshio Digital Agency" },
-      { property: "og:description", content: "Custom ERP/CRM, Web Dev, Mobile Apps, UI/UX, Video Reels, Digital Marketing." },
+      { title: "Services — AI Automation, Business Software & Web Development | Arshio" },
+      { name: "description", content: "Explore Arshio's core service offerings: AI Automation, Custom Business Software & ERP/CRM, Workflow Automation, Web Development, and Digital Growth." },
+      { property: "og:title", content: "Core Services — Arshio" },
+      { property: "og:description", content: "AI Automation, Custom Business Software, Workflow Automation, Web Development, and Digital Growth." },
     ],
   }),
   component: ServicesPage,
@@ -66,27 +64,27 @@ function ServicesPage() {
                 Full-Spectrum Digital Capabilities
               </div>
               <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Six Specialized Pillars Built to <br />
+                Focused Capabilities Built to <br />
                 <span className="bg-gradient-to-r from-[#27e2c4] via-[#5eead4] to-[#38bdf8] bg-clip-text text-transparent">
-                  Accelerate Your Business.
+                  Automate &amp; Grow Your Business.
                 </span>
               </h1>
               <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                From bespoke ERP & CRM platforms to pixel-perfect UI/UX, viral video reels, full-stack code, and ROI-driven marketing campaigns.
+                From custom business software and ERP/CRM platforms to web development, workflow automation, and performance growth campaigns.
               </p>
 
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <Link
-                  to="/pricing"
+                  to="/contact"
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-[#27e2c4] hover:bg-[#1fd6b9] shadow-lg shadow-[#27e2c4]/20 transition-all hover:scale-105"
                 >
-                  View Pricing & Tiers <ArrowRight className="w-4 h-4" />
+                  Request a Custom Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  to="/contact"
+                  to="/ai-automation"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-[#131f37] hover:bg-[#1a2948] border border-slate-800 transition-all"
                 >
-                  Book Discovery Call
+                  Explore AI Automation
                 </Link>
               </div>
             </div>

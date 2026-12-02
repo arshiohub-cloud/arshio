@@ -1,4 +1,4 @@
-import { Cpu, Code2, Smartphone, Palette, Clapperboard, TrendingUp, type LucideIcon } from "lucide-react";
+import { Cpu, Code2, Clapperboard, TrendingUp, type LucideIcon } from "lucide-react";
 
 export type ServiceItem = {
   slug: string;
@@ -38,34 +38,6 @@ export const SERVICES: ServiceItem[] = [
     ],
     tags: ["Web Dev", "Next.js", "E-Commerce"],
     accent: "#38bdf8",
-  },
-  {
-    slug: "mobile-app-development",
-    Icon: Smartphone,
-    title: "Mobile App Development",
-    desc: "Native and cross-platform iOS and Android mobile applications featuring intuitive UX, offline sync, and secure backend integration.",
-    bullets: [
-      "React Native & Flutter Mobile Apps",
-      "iOS App Store & Google Play Publishing",
-      "Enterprise & Consumer Companion Apps",
-      "Real-Time Push Notifications & Analytics",
-    ],
-    tags: ["Mobile App", "iOS", "Android"],
-    accent: "#f59e0b",
-  },
-  {
-    slug: "ui-ux-graphic-design",
-    Icon: Palette,
-    title: "UI/UX & Visual Graphic Design",
-    desc: "Converting complex ideas into visually stunning brand identities, interactive Figma prototypes, and high-converting graphic designs.",
-    bullets: [
-      "Figma UI/UX & Interactive Prototypes",
-      "Brand Identity Systems & Logos",
-      "Social Media Ad Visuals & Banners",
-      "Print, Packaging & Corporate Branding",
-    ],
-    tags: ["UI/UX", "Branding", "Design"],
-    accent: "#ec4899",
   },
   {
     slug: "video-editing-motion",

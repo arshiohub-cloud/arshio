@@ -10,10 +10,10 @@ import { ArrowRight, Award, ShieldCheck, CheckCircle2, TrendingUp } from "lucide
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio & Case Studies — Custom ERP, Web & Mobile Apps | Arshio" },
-      { name: "description", content: "Explore Arshio's real-world client case studies in Custom ERP Software, Next.js Web Dev, React Native Mobile Apps, UI/UX Design, Motion Reels, and Performance Marketing." },
-      { property: "og:title", content: "Client Case Studies & Portfolio — Arshio Digital Agency" },
-      { property: "og:description", content: "Custom ERP/CRM, Web Dev, Mobile Apps, UI/UX, Video Reels, Digital Marketing." },
+      { title: "Portfolio & Sample Architectures — Custom ERP & Web Platforms | Arshio" },
+      { name: "description", content: "Explore Arshio's sample builds and architectures in Custom ERP Software, Web Development, Video Reels, and Digital Growth." },
+      { property: "og:title", content: "Sample Builds & Portfolio — Arshio" },
+      { property: "og:description", content: "Custom ERP/CRM, Web Development, Video Reels, and Digital Growth." },
     ],
   }),
   component: PortfolioPage,
@@ -43,7 +43,7 @@ function PortfolioPage() {
                 </span>
               </h1>
               <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                Explore our portfolio of bespoke ERP platforms, high-converting web stores, cross-platform mobile apps, viral video reels, and performance growth campaigns.
+                Explore our sample builds across custom ERP platforms, web applications, commercial video reels, and performance growth campaigns.
               </p>
 
               {/* Capability Focus Bar */}
@@ -74,7 +74,7 @@ function PortfolioPage() {
                   </div>
                   <div>
                     <div className="text-base font-black text-white">Custom Engineering</div>
-                    <div className="text-xs text-slate-400">Web, Mobile &amp; ERP</div>
+                    <div className="text-xs text-slate-400">Web &amp; ERP Systems</div>
                   </div>
                 </div>
 

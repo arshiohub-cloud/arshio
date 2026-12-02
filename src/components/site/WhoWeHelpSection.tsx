@@ -6,7 +6,6 @@ import {
   Compass,
   Factory,
   Globe,
-  Palette,
   Scissors,
   ShoppingBag,
   TrendingUp,
@@ -55,12 +54,7 @@ const SUPPORTING_SERVICES = [
   {
     icon: Globe,
     title: "Custom Web & Portal Development",
-    desc: "Tailored web applications, client portals, and landing pages engineered for speed.",
-  },
-  {
-    icon: Palette,
-    title: "UI/UX & Product Design",
-    desc: "Clean interfaces, design systems, and clickable prototypes before engineering begins.",
+    desc: "Tailored web applications, client portals, and landing pages built for agreed project scopes.",
   },
   {
     icon: TrendingUp,
@@ -147,7 +141,7 @@ export function WhoWeHelpSection() {
                 Supporting Digital Capabilities
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
-                Websites, Design &amp; Growth Support When Needed
+                Websites &amp; Growth Support When Needed
               </h3>
             </div>
             <Link
@@ -159,7 +153,7 @@ export function WhoWeHelpSection() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {SUPPORTING_SERVICES.map((srv) => {
               const Icon = srv.icon;
               return (

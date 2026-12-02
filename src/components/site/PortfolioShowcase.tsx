@@ -9,8 +9,6 @@ const CATEGORIES: ProjectCategory[] = [
   "All",
   "Custom ERP & Software",
   "Web Development",
-  "Mobile Apps",
-  "UI/UX & Branding",
   "Video & Motion Reels",
   "Digital Growth Marketing",
 ];
@@ -25,7 +23,10 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
   const sectionRef = useRef<HTMLElement>(null);
 
   const filteredProjects = projects.filter(
-    (p) => activeCategory === "All" || p.category === activeCategory
+    (p) =>
+      p.category !== "Mobile Apps" &&
+      p.category !== "UI/UX & Branding" &&
+      (activeCategory === "All" || p.category === activeCategory)
   );
 
   // On homepage preview, show 4 if "All", or up to 2-4 if category is selected
@@ -72,7 +73,7 @@ export function PortfolioShowcase({ isPreview = false }: { isPreview?: boolean }
               </span>
             </h2>
             <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-              Explore representative demonstration builds and technical blueprints across custom ERP software, web applications, mobile apps, and digital growth systems.
+              Explore representative demonstration builds and technical blueprints across custom ERP software, web applications, and digital growth systems.
             </p>
           </div>
 

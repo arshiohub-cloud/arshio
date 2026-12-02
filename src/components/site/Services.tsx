@@ -35,7 +35,7 @@ export function Services() {
             </span>
           </h2>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-            {sec.subtitle || "From initial system architecture and dark-mode Figma prototypes to scalable cloud deployment and algorithm-optimized video reels."}
+            {sec.subtitle || "From custom business software and web applications to workflow automation and digital growth systems."}
           </p>
         </header>
 

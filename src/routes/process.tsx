@@ -27,8 +27,8 @@ import {
 export const Route = createFileRoute("/process")({
   head: () => ({
     meta: [
-      { title: "Our Agile Delivery Process — Transparent, Milestone-Driven | Arshio" },
-      { name: "description", content: "Explore Arshio's 4-step agency execution blueprint: Blueprint & Architecture, UI/UX Prototyping, Agile Code Sprints, and SLA-backed Cloud Deployment." },
+      { title: "Our Delivery Process — Structured & Milestone-Driven | Arshio" },
+      { name: "description", content: "Explore Arshio's 4-step delivery workflow: Discovery, Solution Planning & Scope, Build & Configuration, and Launch & Support." },
       { property: "og:title", content: "Our Process — Arshio Digital Agency" },
       { property: "og:description", content: "Transparent, milestone-driven digital product engineering." },
     ],
@@ -54,15 +54,15 @@ const PROCESS_STEPS = [
   {
     step: "02",
     icon: Layout,
-    title: "UI/UX Design Systems & Interactive Prototyping",
-    subtitle: "Crafting pixel-perfect human experiences that drive conversion.",
-    desc: "Our design team builds a dedicated Figma design system with high-fidelity wireframes, interactive user flows, and responsive mobile mockups. You test the clickable prototype before engineering begins.",
-    timeline: "Weeks 2 – 3",
+    title: "Solution Planning & Integration Blueprint",
+    subtitle: "Defining exact workflows, data flows, and rollout scope.",
+    desc: "We map your inquiry channels, software modules, and third-party integration requirements into a written scope and milestone plan before implementation begins.",
+    timeline: "Planning Phase",
     deliverables: [
-      "Figma Master Design System",
-      "Clickable Mobile & Web Prototypes",
-      "UX Usability Flow Map",
-      "Brand Color & Typography Tokens",
+      "Written Scope & Functional Spec",
+      "Workflow & Channel Routing Map",
+      "Integration Requirements Checklist",
+      "Tailored Proposal & Milestones",
     ],
   },
   {
@@ -138,7 +138,7 @@ function ProcessPage() {
                 </span>
               </h1>
               <p className="mt-5 text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
-                From initial architecture audit to interactive Figma prototypes, agile sprint commits, and zero-downtime cloud launches. No surprise fees, no missed deadlines.
+                From initial workflow discovery and written scope planning to agile implementation and launch support. Clear deliverables, zero guesswork.
               </p>
 
               <div className="mt-8 flex flex-wrap justify-center gap-4">
