@@ -4,6 +4,7 @@ import { NAV_LINKS, SOCIAL_LINKS } from "@/data/navigation";
 import { SERVICES } from "@/data/services";
 import { Reveal } from "./Reveal";
 import { useSiteSettings } from "@/lib/cms-store";
+import { useBrandAssets } from "@/lib/brand-assets-cms";
 
 const iconMap: Record<string, typeof Globe> = {
   linkedin: Linkedin,
@@ -17,6 +18,7 @@ const iconMap: Record<string, typeof Globe> = {
  */
 export function Footer() {
   const [settings] = useSiteSettings();
+  const { logoUrl } = useBrandAssets();
   return (
     <footer className="relative mt-0 overflow-hidden">
       {/* Top divider */}
@@ -29,11 +31,11 @@ export function Footer() {
             <div className="sm:col-span-2 lg:col-span-1">
               <Link to="/" className="inline-block group" aria-label="Arshio Home">
                 <img
-                  src="/arshio-logo.png?v=2"
+                  src={logoUrl}
                   alt="Arshio"
-                  width={140}
-                  height={44}
-                  className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  width={130}
+                  height={32}
+                  className="h-7 sm:h-8 w-auto max-w-[130px] object-contain transition-transform duration-300 group-hover:scale-105"
                 />
               </Link>
               <p className="mt-4 text-sm text-white/50 leading-relaxed max-w-xs">

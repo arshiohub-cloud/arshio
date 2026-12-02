@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      cms_brand_assets: {
+        Row: {
+          asset_key: string
+          created_at: string
+          id: string
+          image_url: string | null
+          label: string
+          storage_path: string | null
+          updated_at: string
+        }
+        Insert: {
+          asset_key: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          label: string
+          storage_path?: string | null
+          updated_at?: string
+        }
+        Update: {
+          asset_key?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          label?: string
+          storage_path?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       cms_capability_previews: {
         Row: {
           alt_text: string

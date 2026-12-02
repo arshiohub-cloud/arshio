@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { InteractiveLayer } from "../components/site/InteractiveLayer";
+import { useBrandAssets } from "../lib/brand-assets-cms";
 
 function NotFoundComponent() {
   return (
@@ -149,6 +150,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { faviconUrl, hasCustomFavicon } = useBrandAssets();
+
+  useEffect(() => {
+    const href = hasCustomFavicon ? faviconUrl : "/favicon-32x32.png?v=3";
+    const selectors = ['link[rel="icon"]', 'link[rel="shortcut icon"]', 'link[rel="apple-touch-icon"]'];
+    selectors.forEach((selector) => {
+      document.querySelectorAll<HTMLLinkElement>(selector).forEach((el) => {
+        el.href = href;
+      });
+    });
+  }, [faviconUrl, hasCustomFavicon]);
 
   return (
     <QueryClientProvider client={queryClient}>

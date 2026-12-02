@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
+import { BrandAssetsAdminSection } from "@/components/admin/BrandAssetsAdminSection";
 import { CapabilityPreviewsAdminSection } from "@/components/admin/CapabilityPreviewsAdminSection";
 import { useSiteSettings, type SiteSettings } from "@/lib/cms-store";
 import { usePortfolioProjects } from "@/lib/projects-store";
@@ -971,6 +972,9 @@ function SettingsAndCMSPage() {
 
           {/* Section 5: Illustrative Capability Preview (Supabase Storage + DB) */}
           <CapabilityPreviewsAdminSection />
+
+          {/* Section 6: Brand Logo & Favicon (Supabase Storage + DB) */}
+          <BrandAssetsAdminSection />
         </div>
       )}
 

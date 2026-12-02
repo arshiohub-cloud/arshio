@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, LayoutDashboard, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { useBrandAssets } from "@/lib/brand-assets-cms";
 
 const links = [
   { label: "Services", to: "/services" },
@@ -14,6 +15,7 @@ const links = [
 export function Navbar() {
   const [mobile, setMobile] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const { logoUrl } = useBrandAssets();
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
@@ -40,11 +42,11 @@ export function Navbar() {
         <div className="flex-1 flex items-center justify-start">
           <Link to="/" className="flex items-center group py-1.5" aria-label="Arshio Home">
             <img
-              src="/arshio-logo.png?v=2"
-              alt="Arshio Creative Agency"
-              width={160}
-              height={50}
-              className="h-10 sm:h-11 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_16px_rgba(39,226,196,0.25)]"
+              src={logoUrl}
+              alt="Arshio"
+              width={140}
+              height={32}
+              className="h-7 sm:h-8 w-auto max-w-[140px] object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_12px_rgba(39,226,196,0.2)]"
             />
           </Link>
         </div>
