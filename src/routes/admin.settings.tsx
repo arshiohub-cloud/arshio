@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
 import { BrandAssetsAdminSection } from "@/components/admin/BrandAssetsAdminSection";
 import { CapabilityPreviewsAdminSection } from "@/components/admin/CapabilityPreviewsAdminSection";
+import { SocialLinksAdminSection } from "@/components/admin/SocialLinksAdminSection";
 import { useSiteSettings, type SiteSettings } from "@/lib/cms-store";
 import { usePortfolioProjects } from "@/lib/projects-store";
 import {
@@ -1120,7 +1121,8 @@ function SettingsAndCMSPage() {
       {/* TAB 3: CONTACT & INTAKE CAPACITY                                          */}
       {/* ========================================================================= */}
       {activeTab === "contact" && (
-        <form onSubmit={handleSaveCMS} className="space-y-6 animate-fade-in max-w-4xl">
+        <div className="space-y-6 animate-fade-in max-w-4xl">
+          <form onSubmit={handleSaveCMS} className="space-y-6">
           <AdminCard className="p-6 sm:p-8">
             <h3 className="text-base font-bold text-white mb-4">Live Agency Availability</h3>
             <div className="space-y-4 text-xs">
@@ -1226,6 +1228,9 @@ function SettingsAndCMSPage() {
             </button>
           </div>
         </form>
+
+          <SocialLinksAdminSection />
+        </div>
       )}
 
       {/* ========================================================================= */}

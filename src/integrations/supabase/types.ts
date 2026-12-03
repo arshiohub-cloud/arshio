@@ -83,6 +83,39 @@ export type Database = {
         }
         Relationships: []
       }
+      cms_social_links: {
+        Row: {
+          created_at: string
+          display_order: number
+          enabled: boolean
+          id: string
+          label: string
+          platform: string
+          updated_at: string
+          url: string | null
+        }
+        Insert: {
+          created_at?: string
+          display_order?: number
+          enabled?: boolean
+          id?: string
+          label: string
+          platform: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          created_at?: string
+          display_order?: number
+          enabled?: boolean
+          id?: string
+          label?: string
+          platform?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
       cms_products: {
         Row: {
           benefits: Json

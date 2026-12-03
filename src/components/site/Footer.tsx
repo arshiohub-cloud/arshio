@@ -1,16 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Mail, Phone, MapPin, Linkedin, Instagram, Youtube, Globe } from "lucide-react";
-import { NAV_LINKS, SOCIAL_LINKS } from "@/data/navigation";
+import { ArrowRight, Mail, Phone, MapPin, Linkedin, Instagram, Youtube, Globe, Facebook, Share2 } from "lucide-react";
+import { NAV_LINKS } from "@/data/navigation";
 import { SERVICES } from "@/data/services";
 import { Reveal } from "./Reveal";
 import { useSiteSettings } from "@/lib/cms-store";
 import { useBrandAssets } from "@/lib/brand-assets-cms";
+import { usePublishedSocialLinks } from "@/lib/social-links-cms";
 
 const iconMap: Record<string, typeof Globe> = {
   linkedin: Linkedin,
+  facebook: Facebook,
   instagram: Instagram,
   youtube: Youtube,
-  globe: Globe,
+  x: Share2,
+  website: Globe,
 };
 
 /**
@@ -19,6 +22,7 @@ const iconMap: Record<string, typeof Globe> = {
 export function Footer() {
   const [settings] = useSiteSettings();
   const { logoUrl } = useBrandAssets();
+  const { links: socialLinks } = usePublishedSocialLinks();
   return (
     <footer className="relative mt-0 overflow-hidden">
       {/* Top divider */}
@@ -114,23 +118,26 @@ export function Footer() {
                 </li>
               </ul>
               {/* Social Icons */}
-              <div className="mt-5 flex gap-3">
-                {SOCIAL_LINKS.map((social) => {
-                  const Icon = iconMap[social.icon] || Globe;
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center h-9 w-9 rounded-lg bg-white/5 border border-white/8 text-white/50 hover:text-[#2DE0C6] hover:border-[#2DE0C6]/30 transition-all"
-                      aria-label={social.label}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  );
-                })}
-              </div>
+              {socialLinks.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {socialLinks.map((social) => {
+                    if (!social.url) return null;
+                    const Icon = iconMap[social.platform] || Globe;
+                    return (
+                      <a
+                        key={social.platform}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center h-9 w-9 rounded-lg bg-white/5 border border-white/8 text-white/50 hover:text-[#2DE0C6] hover:border-[#2DE0C6]/30 transition-all"
+                        aria-label={social.label}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </Reveal>
