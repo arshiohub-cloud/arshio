@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import {
   Mail,
   Send,
@@ -12,7 +11,7 @@ import {
   LayoutTemplate,
 } from "lucide-react";
 import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
-import { writeEmail, suggestSubjects } from "@/lib/admin-ai.functions";
+import { writeEmail, suggestSubjects } from "@/lib/admin-ai-client";
 import { requireAdminSession } from "@/lib/admin-auth-guard";
 
 type EmailSearch = { to?: string; name?: string; context?: string };
@@ -217,8 +216,6 @@ function TemplatesList({
 }
 
 function Compose({ template, prefill }: { template: Template; prefill?: EmailSearch }) {
-  const write = useServerFn(writeEmail);
-  const subjectFn = useServerFn(suggestSubjects);
   const [to, setTo] = useState(prefill?.to ?? "");
   const [subject, setSubject] = useState(
     prefill?.name ? `Re: your inquiry with Arshio Agency` : template.subject,
@@ -253,7 +250,7 @@ function Compose({ template, prefill }: { template: Template; prefill?: EmailSea
     setBusy("write");
     setError(null);
     try {
-      const res = await write({ data: { goal, recipient: to } });
+      const res = await writeEmail({ goal, recipient: to });
       setBody(res.body);
     } catch (e) {
       setError(e instanceof Error ? e.message : "AI failed");
@@ -268,7 +265,7 @@ function Compose({ template, prefill }: { template: Template; prefill?: EmailSea
     setBusy("subject");
     setError(null);
     try {
-      const res = await subjectFn({ data: { context: ctx } });
+      const res = await suggestSubjects({ context: ctx });
       setSubjects(res.subjects);
     } catch (e) {
       setError(e instanceof Error ? e.message : "AI failed");

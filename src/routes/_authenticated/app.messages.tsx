@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app/AppShell";
-import { listMyEngagements } from "@/lib/engagements.functions";
+import { listMyEngagements } from "@/lib/engagements-client";
 import { MessageSquare, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/messages")({
@@ -11,11 +10,10 @@ export const Route = createFileRoute("/_authenticated/app/messages")({
 });
 
 function Messages() {
-  const fetchList = useServerFn(listMyEngagements);
   const [list, setList] = useState<any[]>([]);
   useEffect(() => {
-    fetchList().then(setList).catch(console.error);
-  }, [fetchList]);
+    listMyEngagements().then(setList).catch(console.error);
+  }, []);
   return (
     <AppShell title="Messages">
       <div className="max-w-3xl">

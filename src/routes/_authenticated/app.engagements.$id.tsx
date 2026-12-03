@@ -1,8 +1,7 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app/AppShell";
-import { getEngagement, sendMessage } from "@/lib/engagements.functions";
+import { getEngagement, sendMessage } from "@/lib/engagements-client";
 import { ArrowLeft, Send, CheckCircle2, Circle, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/engagements/$id")({
@@ -30,13 +29,11 @@ const statusLabel: Record<string, string> = {
 
 function EngagementDetail() {
   const { id } = useParams({ from: "/_authenticated/app/engagements/$id" });
-  const fetchDetail = useServerFn(getEngagement);
-  const send = useServerFn(sendMessage);
   const [data, setData] = useState<any>(null);
   const [msg, setMsg] = useState("");
   const [sending, setSending] = useState(false);
 
-  const refresh = () => fetchDetail({ data: { id } }).then(setData).catch(console.error);
+  const refresh = () => getEngagement({ id }).then(setData).catch(console.error);
   useEffect(() => {
     refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -47,7 +44,7 @@ function EngagementDetail() {
     if (!msg.trim()) return;
     setSending(true);
     try {
-      await send({ data: { engagementId: id, body: msg } });
+      await sendMessage({ engagementId: id, body: msg });
       setMsg("");
       await refresh();
     } finally {

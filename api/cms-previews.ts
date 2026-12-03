@@ -142,7 +142,8 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
         .order("created_at", { ascending: true });
 
       if (error) {
-        res.status(500).json({ ok: false, error: error.message });
+        console.error("[cms-previews] Failed to fetch previews:", error.message);
+        res.status(500).json({ ok: false, error: "Failed to load capability previews." });
         return;
       }
       res.status(200).json({ ok: true, previews: data ?? [] });
@@ -161,7 +162,8 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
       .order("created_at", { ascending: true });
 
     if (error) {
-      res.status(500).json({ ok: false, error: error.message });
+      console.error("[cms-previews] Failed to create preview:", error.message);
+      res.status(500).json({ ok: false, error: "Failed to save capability preview." });
       return;
     }
 
@@ -213,7 +215,8 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
     .single();
 
   if (error) {
-    res.status(500).json({ ok: false, error: error.message });
+    console.error("[cms-previews] Failed to update preview:", error.message);
+    res.status(500).json({ ok: false, error: "Failed to update capability preview." });
     return;
   }
 
@@ -222,10 +225,11 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
       .from("capability-previews")
       .remove([remove_storage_path]);
     if (removeErr) {
+      console.error("[cms-previews] Failed to clean up previous storage file:", removeErr.message);
       res.status(200).json({
         ok: true,
         preview: data,
-        warning: `Saved preview, but failed to clean up previous file: ${removeErr.message}`,
+        warning: "Saved preview, but failed to clean up the previous storage file.",
       });
       return;
     }

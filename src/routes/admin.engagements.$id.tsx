@@ -1,5 +1,4 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
@@ -9,7 +8,7 @@ import {
   adminToggleMilestone,
   adminUpdateEngagement,
   sendMessage,
-} from "@/lib/engagements.functions";
+} from "@/lib/engagements-client";
 import { ArrowLeft, Plus, CheckCircle2, Circle } from "lucide-react";
 import { requireAdminSession } from "@/lib/admin-auth-guard";
 
@@ -21,12 +20,6 @@ export const Route = createFileRoute("/admin/engagements/$id")({
 
 function AdminEngagementDetail() {
   const { id } = useParams({ from: "/admin/engagements/$id" });
-  const fetchDetail = useServerFn(getEngagement);
-  const addUpdate = useServerFn(adminAddUpdate);
-  const addMilestone = useServerFn(adminAddMilestone);
-  const toggleMs = useServerFn(adminToggleMilestone);
-  const updateEng = useServerFn(adminUpdateEngagement);
-  const send = useServerFn(sendMessage);
   const [data, setData] = useState<any>(null);
   const [update, setUpdate] = useState("");
   const [milestone, setMilestone] = useState("");
@@ -34,7 +27,7 @@ function AdminEngagementDetail() {
 
   const refresh = async () => {
     try {
-      const res = await fetchDetail({ data: { id } });
+      const res = await getEngagement({ id });
       setData(res);
     } catch {
       // Resilient fallback
@@ -82,7 +75,7 @@ function AdminEngagementDetail() {
         <select
           value={engagement.status}
           onChange={async (e) => {
-            await updateEng({ data: { id, status: e.target.value as any } });
+            await adminUpdateEngagement({ id, status: e.target.value as any });
             refresh();
           }}
           className="h-9 px-3 rounded-lg bg-white/5 border border-white/10 text-sm"
@@ -106,7 +99,7 @@ function AdminEngagementDetail() {
             onSubmit={async (e) => {
               e.preventDefault();
               if (!update.trim()) return;
-              await addUpdate({ data: { engagementId: id, body: update } });
+              await adminAddUpdate({ engagementId: id, body: update });
               setUpdate("");
               refresh();
             }}
@@ -137,8 +130,10 @@ function AdminEngagementDetail() {
             onSubmit={async (e) => {
               e.preventDefault();
               if (!milestone.trim()) return;
-              await addMilestone({
-                data: { engagementId: id, label: milestone, sort_order: milestones.length },
+              await adminAddMilestone({
+                engagementId: id,
+                label: milestone,
+                sortOrder: milestones.length,
               });
               setMilestone("");
               refresh();
@@ -159,7 +154,7 @@ function AdminEngagementDetail() {
               <li key={m.id} className="flex items-start gap-2 text-sm">
                 <button
                   onClick={async () => {
-                    await toggleMs({ data: { id: m.id, done: !m.done } });
+                    await adminToggleMilestone({ id: m.id, done: !m.done });
                     refresh();
                   }}
                 >
@@ -194,7 +189,7 @@ function AdminEngagementDetail() {
             onSubmit={async (e) => {
               e.preventDefault();
               if (!reply.trim()) return;
-              await send({ data: { engagementId: id, body: reply } });
+              await sendMessage({ engagementId: id, body: reply });
               setReply("");
               refresh();
             }}

@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -12,7 +11,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
 import { supabase } from "@/integrations/supabase/client";
-import { getMyDashboard, seedMyDemoEngagement } from "@/lib/engagements.functions";
+import { getMyDashboard } from "@/lib/engagements-client";
 
 export const Route = createFileRoute("/_authenticated/app/")({
   head: () => ({
@@ -48,7 +47,6 @@ const statusStyle: Record<string, string> = {
 };
 
 function AppHome() {
-  const fetchDash = useServerFn(getMyDashboard);
   const [data, setData] = useState<any>(null);
   const [err, setErr] = useState<string | null>(null);
   const [firstName, setFirstName] = useState<string>("there");
@@ -58,10 +56,10 @@ function AppHome() {
       const email = data.session?.user.email ?? "";
       if (email) setFirstName(email.split("@")[0].split(".")[0]);
     });
-    fetchDash()
+    getMyDashboard()
       .then(setData)
       .catch((e) => setErr(e.message));
-  }, [fetchDash]);
+  }, []);
 
   if (!data) {
     return (
@@ -96,7 +94,6 @@ function AppHome() {
             >
               Book AI Audit <ArrowRight className="w-4 h-4" />
             </Link>
-            <LoadDemoButton onDone={() => window.location.reload()} />
           </div>
         </div>
       </AppShell>
@@ -295,37 +292,5 @@ function AppHome() {
         </section>
       </div>
     </AppShell>
-  );
-}
-
-function LoadDemoButton({ onDone }: { onDone: () => void }) {
-  const seed = useServerFn(seedMyDemoEngagement);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-
-  const run = async () => {
-    setBusy(true);
-    setErr(null);
-    try {
-      await seed();
-      onDone();
-    } catch (e: any) {
-      setErr(e?.message ?? "Failed to load demo data");
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="flex flex-col items-center gap-1.5">
-      <button
-        onClick={run}
-        disabled={busy}
-        className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 px-4 py-2 text-sm font-medium disabled:opacity-50"
-      >
-        <Sparkles className="w-4 h-4" />
-        {busy ? "Loading demo…" : "Load demo data"}
-      </button>
-      {err && <div className="text-xs text-red-400">{err}</div>}
-    </div>
   );
 }

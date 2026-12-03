@@ -222,11 +222,12 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
       return;
     }
 
-    const id = typeof rawBody.id === "string" ? rawBody.id.trim() : "";
-    if (!id) {
-      res.status(400).json({ ok: false, error: "Product ID is required for deletion." });
+    const parsedId = z.string().uuid().safeParse(typeof rawBody.id === "string" ? rawBody.id.trim() : "");
+    if (!parsedId.success) {
+      res.status(400).json({ ok: false, error: "A valid product ID (UUID) is required for deletion." });
       return;
     }
+    const id = parsedId.data;
 
     const { error } = await writeClient.from("cms_products").delete().eq("id", id);
     if (error) {
