@@ -1,5 +1,41 @@
 import { createClient } from "@supabase/supabase-js";
-import { InquirySchema } from "../src/lib/crm/adapter";
+import { z } from "zod";
+
+function sanitizeText(value: string): string {
+  return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/[<>]/g, "")
+    .trim();
+}
+
+const InquirySchema = z.object({
+  name: z
+    .string()
+    .transform(sanitizeText)
+    .pipe(z.string().min(1, "Name is required.").max(200, "Name is too long.")),
+  email: z
+    .string()
+    .transform((v) => sanitizeText(v).toLowerCase())
+    .pipe(z.string().email("Please enter a valid email address.").max(320)),
+  phone: z
+    .string()
+    .nullable()
+    .optional()
+    .transform((v) => (v ? sanitizeText(v).slice(0, 40) : null)),
+  company: z
+    .string()
+    .nullable()
+    .optional()
+    .transform((v) => (v ? sanitizeText(v).slice(0, 200) : null)),
+  subject: z
+    .string()
+    .transform(sanitizeText)
+    .pipe(z.string().min(1, "Subject is required.").max(200, "Subject is too long.")),
+  message: z
+    .string()
+    .transform(sanitizeText)
+    .pipe(z.string().min(1, "Message is required.").max(5000, "Message is too long.")),
+});
 
 type ServerlessRequest = {
   method?: string;
