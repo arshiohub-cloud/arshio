@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiAutomationRouteImport } from './routes/ai-automation'
 import { Route as AiLeadAutomationRouteImport } from './routes/ai-lead-automation'
@@ -35,20 +34,11 @@ import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
-import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
-import { Route as AuthenticatedAppDocumentsRouteImport } from './routes/_authenticated/app.documents'
-import { Route as AuthenticatedAppMessagesRouteImport } from './routes/_authenticated/app.messages'
-import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/app.settings'
 import { Route as AdminEngagementsIdRouteImport } from './routes/admin.engagements.$id'
-import { Route as AuthenticatedAppEngagementsIdRouteImport } from './routes/_authenticated/app.engagements.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -171,40 +161,11 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
-  id: '/app/',
-  path: '/app/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAppDocumentsRoute =
-  AuthenticatedAppDocumentsRouteImport.update({
-    id: '/app/documents',
-    path: '/app/documents',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAppMessagesRoute =
-  AuthenticatedAppMessagesRouteImport.update({
-    id: '/app/messages',
-    path: '/app/messages',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAppSettingsRoute =
-  AuthenticatedAppSettingsRouteImport.update({
-    id: '/app/settings',
-    path: '/app/settings',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AdminEngagementsIdRoute = AdminEngagementsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => AdminEngagementsRoute,
 } as any)
-const AuthenticatedAppEngagementsIdRoute =
-  AuthenticatedAppEngagementsIdRouteImport.update({
-    id: '/app/engagements/$id',
-    path: '/app/engagements/$id',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -232,12 +193,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/': typeof AdminIndexRoute
-  '/app/documents': typeof AuthenticatedAppDocumentsRoute
-  '/app/messages': typeof AuthenticatedAppMessagesRoute
-  '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/admin/engagements/$id': typeof AdminEngagementsIdRoute
-  '/app/': typeof AuthenticatedAppIndexRoute
-  '/app/engagements/$id': typeof AuthenticatedAppEngagementsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -265,17 +221,11 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin': typeof AdminIndexRoute
-  '/app/documents': typeof AuthenticatedAppDocumentsRoute
-  '/app/messages': typeof AuthenticatedAppMessagesRoute
-  '/app/settings': typeof AuthenticatedAppSettingsRoute
   '/admin/engagements/$id': typeof AdminEngagementsIdRoute
-  '/app': typeof AuthenticatedAppIndexRoute
-  '/app/engagements/$id': typeof AuthenticatedAppEngagementsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/ai-automation': typeof AiAutomationRoute
   '/ai-lead-automation': typeof AiLeadAutomationRoute
@@ -300,12 +250,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/admin/': typeof AdminIndexRoute
-  '/_authenticated/app/documents': typeof AuthenticatedAppDocumentsRoute
-  '/_authenticated/app/messages': typeof AuthenticatedAppMessagesRoute
-  '/_authenticated/app/settings': typeof AuthenticatedAppSettingsRoute
   '/admin/engagements/$id': typeof AdminEngagementsIdRoute
-  '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
-  '/_authenticated/app/engagements/$id': typeof AuthenticatedAppEngagementsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -335,12 +280,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/products/$slug'
     | '/admin/'
-    | '/app/documents'
-    | '/app/messages'
-    | '/app/settings'
     | '/admin/engagements/$id'
-    | '/app/'
-    | '/app/engagements/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -368,16 +308,10 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/products/$slug'
     | '/admin'
-    | '/app/documents'
-    | '/app/messages'
-    | '/app/settings'
     | '/admin/engagements/$id'
-    | '/app'
-    | '/app/engagements/$id'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
     | '/about'
     | '/ai-automation'
     | '/ai-lead-automation'
@@ -402,17 +336,11 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/products/$slug'
     | '/admin/'
-    | '/_authenticated/app/documents'
-    | '/_authenticated/app/messages'
-    | '/_authenticated/app/settings'
     | '/admin/engagements/$id'
-    | '/_authenticated/app/'
-    | '/_authenticated/app/engagements/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AiAutomationRoute: typeof AiAutomationRoute
   AiLeadAutomationRoute: typeof AiLeadAutomationRoute
@@ -446,13 +374,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -623,34 +544,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/app/': {
-      id: '/_authenticated/app/'
-      path: '/app'
-      fullPath: '/app/'
-      preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/app/documents': {
-      id: '/_authenticated/app/documents'
-      path: '/app/documents'
-      fullPath: '/app/documents'
-      preLoaderRoute: typeof AuthenticatedAppDocumentsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/app/messages': {
-      id: '/_authenticated/app/messages'
-      path: '/app/messages'
-      fullPath: '/app/messages'
-      preLoaderRoute: typeof AuthenticatedAppMessagesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/app/settings': {
-      id: '/_authenticated/app/settings'
-      path: '/app/settings'
-      fullPath: '/app/settings'
-      preLoaderRoute: typeof AuthenticatedAppSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/admin/engagements/$id': {
       id: '/admin/engagements/$id'
       path: '/$id'
@@ -658,34 +551,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEngagementsIdRouteImport
       parentRoute: typeof AdminEngagementsRoute
     }
-    '/_authenticated/app/engagements/$id': {
-      id: '/_authenticated/app/engagements/$id'
-      path: '/app/engagements/$id'
-      fullPath: '/app/engagements/$id'
-      preLoaderRoute: typeof AuthenticatedAppEngagementsIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
   }
 }
-
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAppDocumentsRoute: typeof AuthenticatedAppDocumentsRoute
-  AuthenticatedAppMessagesRoute: typeof AuthenticatedAppMessagesRoute
-  AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
-  AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
-  AuthenticatedAppEngagementsIdRoute: typeof AuthenticatedAppEngagementsIdRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAppDocumentsRoute: AuthenticatedAppDocumentsRoute,
-  AuthenticatedAppMessagesRoute: AuthenticatedAppMessagesRoute,
-  AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
-  AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
-  AuthenticatedAppEngagementsIdRoute: AuthenticatedAppEngagementsIdRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface AdminEngagementsRouteChildren {
   AdminEngagementsIdRoute: typeof AdminEngagementsIdRoute
@@ -700,7 +567,6 @@ const AdminEngagementsRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AiAutomationRoute: AiAutomationRoute,
   AiLeadAutomationRoute: AiLeadAutomationRoute,

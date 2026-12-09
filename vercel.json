@@ -10,6 +10,16 @@
       "source": "/estimator",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/app",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/app/(.*)",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

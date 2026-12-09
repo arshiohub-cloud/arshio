@@ -34,7 +34,7 @@ function AuthPage() {
       supabase
         .rpc("has_role", { _user_id: data.user.id, _role: "admin" })
         .then(({ data: isAdmin }) => {
-          navigate({ to: isAdmin ? "/admin/dashboard" : "/app", replace: true });
+          navigate({ to: isAdmin ? "/admin/dashboard" : "/", replace: true });
         });
     });
   }, [navigate]);
@@ -82,7 +82,7 @@ function AuthPage() {
           email: email.trim().toLowerCase(),
           password,
           options: {
-            emailRedirectTo: window.location.origin + "/app",
+            emailRedirectTo: window.location.origin + "/",
             data: { full_name: name },
           },
         });
@@ -96,7 +96,7 @@ function AuthPage() {
           setInfo("Account created. Please check your email and sign in.");
           setMode("signin");
         } else {
-          navigate({ to: "/app" });
+          navigate({ to: "/" });
         }
       } else {
         const { error: signInErr } = await supabase.auth.signInWithPassword({
