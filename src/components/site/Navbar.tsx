@@ -14,13 +14,33 @@ const links = [
 
 export function Navbar() {
   const [mobile, setMobile] = useState(false);
-  const [signedIn, setSignedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const { logoUrl } = useBrandAssets();
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setSignedIn(!!session));
-    return () => sub.subscription.unsubscribe();
+    let mounted = true;
+    const syncAdminState = async (userId?: string) => {
+      if (!userId) {
+        if (mounted) setIsAdmin(false);
+        return;
+      }
+      const { data } = await supabase.rpc("has_role", {
+        _user_id: userId,
+        _role: "admin",
+      });
+      if (mounted) setIsAdmin(Boolean(data));
+    };
+
+    supabase.auth.getSession().then(({ data }) => {
+      void syncAdminState(data.session?.user?.id);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      void syncAdminState(session?.user?.id);
+    });
+    return () => {
+      mounted = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   // Prevent background scroll when mobile menu is active
@@ -69,9 +89,9 @@ export function Navbar() {
 
         {/* Right: Desktop CTA Action (Right-Aligned, Balanced) */}
         <div className="hidden lg:flex flex-1 items-center justify-end gap-3">
-          {signedIn && (
+          {isAdmin && (
             <Link
-              to="/app"
+              to="/admin/dashboard"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-slate-800 bg-[#0b132b] hover:bg-[#131f37] transition-all whitespace-nowrap"
             >
               <LayoutDashboard className="w-3.5 h-3.5 text-[#27e2c4]" /> Portal
@@ -112,13 +132,13 @@ export function Navbar() {
             </Link>
           ))}
           <div className="pt-3 space-y-3">
-            {signedIn && (
+            {isAdmin && (
               <Link
-                to="/app"
+                to="/admin/dashboard"
                 onClick={() => setMobile(false)}
                 className="flex items-center justify-center gap-2 text-sm font-semibold text-white py-3 rounded-xl border border-slate-800 bg-[#0b132b]"
               >
-                <LayoutDashboard className="w-4 h-4 text-[#27e2c4]" /> Client Portal
+                <LayoutDashboard className="w-4 h-4 text-[#27e2c4]" /> Admin Portal
               </Link>
             )}
             <Link
