@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 
 export type BusinessProductItem = {
   id: string;
@@ -529,23 +531,33 @@ function mergeBusinessProducts(saved: unknown): BusinessProductItem[] {
   });
 }
 
+function mergeSiteSettings(parsed?: Partial<SiteSettings> | null): SiteSettings {
+  if (!parsed || typeof parsed !== "object") {
+    return {
+      ...DEFAULT_SITE_SETTINGS,
+      businessProducts: mergeBusinessProducts(undefined),
+    };
+  }
+  return {
+    ...DEFAULT_SITE_SETTINGS,
+    ...parsed,
+    hero: { ...DEFAULT_SITE_SETTINGS.hero, ...(parsed.hero || {}) },
+    servicesSection: { ...DEFAULT_SITE_SETTINGS.servicesSection, ...(parsed.servicesSection || {}) },
+    whyChooseUsSection: { ...DEFAULT_SITE_SETTINGS.whyChooseUsSection, ...(parsed.whyChooseUsSection || {}) },
+    aboutPage: { ...DEFAULT_SITE_SETTINGS.aboutPage, ...(parsed.aboutPage || {}) },
+    pricingSection: { ...DEFAULT_SITE_SETTINGS.pricingSection, ...(parsed.pricingSection || {}) },
+    stats: { ...DEFAULT_SITE_SETTINGS.stats, ...(parsed.stats || {}) },
+    businessProducts: mergeBusinessProducts(parsed.businessProducts),
+  };
+}
+
 function initSettings() {
   if (typeof window === "undefined") return;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      currentSettings = {
-        ...DEFAULT_SITE_SETTINGS,
-        ...parsed,
-        hero: { ...DEFAULT_SITE_SETTINGS.hero, ...(parsed.hero || {}) },
-        servicesSection: { ...DEFAULT_SITE_SETTINGS.servicesSection, ...(parsed.servicesSection || {}) },
-        whyChooseUsSection: { ...DEFAULT_SITE_SETTINGS.whyChooseUsSection, ...(parsed.whyChooseUsSection || {}) },
-        aboutPage: { ...DEFAULT_SITE_SETTINGS.aboutPage, ...(parsed.aboutPage || {}) },
-        pricingSection: { ...DEFAULT_SITE_SETTINGS.pricingSection, ...(parsed.pricingSection || {}) },
-        stats: { ...DEFAULT_SITE_SETTINGS.stats, ...(parsed.stats || {}) },
-        businessProducts: mergeBusinessProducts(parsed.businessProducts),
-      };
+      currentSettings = mergeSiteSettings(parsed);
     }
   } catch (e) {
     console.error("Failed to load settings from storage:", e);
@@ -555,12 +567,72 @@ function initSettings() {
 // Initial load
 initSettings();
 
-export function getSiteSettings(): SiteSettings {
-  return currentSettings;
+const SETTINGS_CACHE_TTL_MS = 30_000;
+let remoteSettingsFetchedAt = 0;
+let remoteSettingsInFlight: Promise<SiteSettings> | null = null;
+
+function notifySettingsListeners(next: SiteSettings) {
+  currentSettings = next;
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentSettings));
+      window.dispatchEvent(new CustomEvent("arshio_settings_updated", { detail: currentSettings }));
+    } catch (e) {
+      console.error("Failed to cache site settings:", e);
+    }
+  }
+  listeners.forEach((fn) => fn(currentSettings));
 }
 
-export function saveSiteSettings(newSettings: Partial<SiteSettings>): SiteSettings {
-  currentSettings = {
+export function invalidateSiteSettingsCache(): void {
+  remoteSettingsFetchedAt = 0;
+  remoteSettingsInFlight = null;
+}
+
+export async function fetchRemoteSiteSettings(forceRefresh = false): Promise<SiteSettings> {
+  if (
+    !forceRefresh &&
+    remoteSettingsFetchedAt > 0 &&
+    Date.now() - remoteSettingsFetchedAt < SETTINGS_CACHE_TTL_MS
+  ) {
+    return currentSettings;
+  }
+  if (!forceRefresh && remoteSettingsInFlight) {
+    return remoteSettingsInFlight;
+  }
+
+  remoteSettingsInFlight = (async () => {
+    try {
+      const { data, error } = await supabase
+        .from("cms_site_settings")
+        .select("settings")
+        .eq("settings_key", "default")
+        .maybeSingle();
+
+      if (error) {
+        throw new Error(error.message || "Unable to load site settings from Supabase.");
+      }
+
+      if (data?.settings && typeof data.settings === "object" && !Array.isArray(data.settings)) {
+        const merged = mergeSiteSettings(data.settings as Partial<SiteSettings>);
+        remoteSettingsFetchedAt = Date.now();
+        notifySettingsListeners(merged);
+      } else {
+        remoteSettingsFetchedAt = Date.now();
+      }
+      return currentSettings;
+    } finally {
+      remoteSettingsInFlight = null;
+    }
+  })();
+
+  return remoteSettingsInFlight;
+}
+
+export async function saveSiteSettingsToSupabase(
+  newSettings: Partial<SiteSettings>
+): Promise<SiteSettings> {
+  const mergedInput = mergeSiteSettings({
     ...currentSettings,
     ...newSettings,
     hero: { ...currentSettings.hero, ...(newSettings.hero || {}) },
@@ -568,17 +640,52 @@ export function saveSiteSettings(newSettings: Partial<SiteSettings>): SiteSettin
     whyChooseUsSection: { ...currentSettings.whyChooseUsSection, ...(newSettings.whyChooseUsSection || {}) },
     aboutPage: { ...currentSettings.aboutPage, ...(newSettings.aboutPage || {}) },
     pricingSection: { ...currentSettings.pricingSection, ...(newSettings.pricingSection || {}) },
-  };
-  if (typeof window !== "undefined") {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentSettings));
-      window.dispatchEvent(new CustomEvent("arshio_settings_updated", { detail: currentSettings }));
-    } catch (e) {
-      console.error("Failed to save site settings:", e);
-    }
+    stats: { ...currentSettings.stats, ...(newSettings.stats || {}) },
+  });
+
+  const { data, error } = await supabase
+    .from("cms_site_settings")
+    .upsert(
+      {
+        settings_key: "default",
+        settings: mergedInput as unknown as Json,
+      },
+      { onConflict: "settings_key" }
+    )
+    .select("settings")
+    .single();
+
+  if (error) {
+    throw new Error(error.message || "Failed to save settings to Supabase.");
   }
-  listeners.forEach((fn) => fn(currentSettings));
+
+  const saved = mergeSiteSettings(
+    (data?.settings && typeof data.settings === "object" && !Array.isArray(data.settings)
+      ? (data.settings as Partial<SiteSettings>)
+      : mergedInput)
+  );
+  remoteSettingsFetchedAt = Date.now();
+  notifySettingsListeners(saved);
+  return saved;
+}
+
+export function getSiteSettings(): SiteSettings {
   return currentSettings;
+}
+
+export function saveSiteSettings(newSettings: Partial<SiteSettings>): SiteSettings {
+  const next = mergeSiteSettings({
+    ...currentSettings,
+    ...newSettings,
+    hero: { ...currentSettings.hero, ...(newSettings.hero || {}) },
+    servicesSection: { ...currentSettings.servicesSection, ...(newSettings.servicesSection || {}) },
+    whyChooseUsSection: { ...currentSettings.whyChooseUsSection, ...(newSettings.whyChooseUsSection || {}) },
+    aboutPage: { ...currentSettings.aboutPage, ...(newSettings.aboutPage || {}) },
+    pricingSection: { ...currentSettings.pricingSection, ...(newSettings.pricingSection || {}) },
+    stats: { ...currentSettings.stats, ...(newSettings.stats || {}) },
+  });
+  notifySettingsListeners(next);
+  return next;
 }
 
 export function useSiteSettings(): [SiteSettings, (newSettings: Partial<SiteSettings>) => void] {
@@ -587,6 +694,9 @@ export function useSiteSettings(): [SiteSettings, (newSettings: Partial<SiteSett
   useEffect(() => {
     initSettings();
     setSettings(currentSettings);
+    void fetchRemoteSiteSettings().catch((err) => {
+      console.error("Failed to fetch remote site settings:", err);
+    });
 
     const handler = (s: SiteSettings) => setSettings(s);
     listeners.add(handler);

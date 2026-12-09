@@ -83,6 +83,30 @@ export type Database = {
         }
         Relationships: []
       }
+      cms_site_settings: {
+        Row: {
+          created_at: string
+          id: string
+          settings: Json
+          settings_key: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          settings?: Json
+          settings_key?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          settings?: Json
+          settings_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       cms_social_links: {
         Row: {
           created_at: string

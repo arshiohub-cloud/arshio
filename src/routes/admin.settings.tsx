@@ -4,7 +4,7 @@ import { AdminShell, AdminCard } from "@/components/admin/AdminShell";
 import { BrandAssetsAdminSection } from "@/components/admin/BrandAssetsAdminSection";
 import { CapabilityPreviewsAdminSection } from "@/components/admin/CapabilityPreviewsAdminSection";
 import { SocialLinksAdminSection } from "@/components/admin/SocialLinksAdminSection";
-import { useSiteSettings, type SiteSettings } from "@/lib/cms-store";
+import { saveSiteSettingsToSupabase, useSiteSettings, type SiteSettings } from "@/lib/cms-store";
 import { usePortfolioProjects } from "@/lib/projects-store";
 import {
   clearLocalProductCache,
@@ -71,6 +71,8 @@ function SettingsAndCMSPage() {
 
   const [formData, setFormData] = useState<SiteSettings>({ ...settings });
   const [savedNotice, setSavedNotice] = useState(false);
+  const [cmsSaving, setCmsSaving] = useState(false);
+  const [cmsSaveStatus, setCmsSaveStatus] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [projectSearch, setProjectSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
@@ -191,11 +193,24 @@ function SettingsAndCMSPage() {
     setFormData(settings);
   }, [settings]);
 
-  const handleSaveCMS = (e: React.FormEvent) => {
+  const handleSaveCMS = async (e: React.FormEvent) => {
     e.preventDefault();
-    saveSettings(formData);
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 3000);
+    setCmsSaving(true);
+    setCmsSaveStatus(null);
+    try {
+      const saved = await saveSiteSettingsToSupabase(formData);
+      setFormData(saved);
+      setSavedNotice(true);
+      setCmsSaveStatus({ kind: "ok", text: "Saved to Supabase." });
+      setTimeout(() => setSavedNotice(false), 3000);
+    } catch (err) {
+      setCmsSaveStatus({
+        kind: "err",
+        text: err instanceof Error ? err.message : "Failed to save settings to Supabase.",
+      });
+    } finally {
+      setCmsSaving(false);
+    }
   };
 
   const handleOpenAddProject = () => {
@@ -1219,12 +1234,25 @@ function SettingsAndCMSPage() {
             </div>
           </AdminCard>
 
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            {cmsSaveStatus && (
+              <span
+                role="status"
+                className={`text-xs font-semibold px-3 py-1.5 rounded-lg border ${
+                  cmsSaveStatus.kind === "ok"
+                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                    : "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                }`}
+              >
+                {cmsSaveStatus.text}
+              </span>
+            )}
             <button
               type="submit"
-              className="px-6 py-3 rounded-xl bg-[#27e2c4] text-[#070d1e] font-extrabold text-xs hover:bg-[#27e2c4]/90 shadow-lg"
+              disabled={cmsSaving}
+              className="px-6 py-3 rounded-xl bg-[#27e2c4] text-[#070d1e] font-extrabold text-xs hover:bg-[#27e2c4]/90 shadow-lg disabled:opacity-60 cursor-pointer"
             >
-              Save Contact Settings
+              {cmsSaving ? "Saving..." : "Save Contact Settings"}
             </button>
           </div>
         </form>
